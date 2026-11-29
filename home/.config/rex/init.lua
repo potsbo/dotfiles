@@ -207,7 +207,10 @@ rex.action({
       checked(rex.block.call("com.superlogical.terminal", "write", { data = "\27q" .. "cd " .. shell_quote(dir) .. "\r" }))
       return { moved = true, dir = dir }
     end
-    return checked(rex.session.new_window({ focus = true, layout = terminal(dir) }))
+    local window = checked(rex.session.new_window({ focus = true, layout = terminal(dir) }))
+    -- server 側で active にするだけではアプリの表示が新しいタブへ移らないので、アプリにも選ばせる。
+    rex.invoke("session.select", { session_id = ctx.session_id, window_id = window.window_id })
+    return window
   end,
 })
 
