@@ -134,6 +134,66 @@ rex.action({
   end,
 })
 
+-- ghq の repo を Rex の picker で選んで移る (docs/keymap.md E14)。Rex 外の端末では
+-- .zshrc の _cd_repo (fzf) が同じキーを受ける。
+-- ghq は aqua 管理で Rex server の PATH に無いので、.zshenv が PATH を組む zsh 経由で呼ぶ。
+local function repo_items()
+  local result = checked(rex.exec({ "zsh", "-c", "ghq list --full-path" }))
+  assert(result.ok, "ghq list failed: " .. (result.stderr or ""))
+  local home = os.getenv("HOME")
+  local github = home .. "/src/github.com/"
+  local items = {}
+  for dir in result.stdout:gmatch("[^\n]+") do
+    local title
+    if dir:sub(1, #github) == github then
+      title = dir:sub(#github + 1)
+    elseif dir:sub(1, #home + 1) == home .. "/" then
+      title = "~" .. dir:sub(#home + 1)
+    else
+      title = dir
+    end
+    -- worktree の .git はファイルなので HEAD が開けない。
+    local head = io.open(dir .. "/.git/HEAD")
+    if head then
+      head:close()
+    end
+    items[#items + 1] = { id = dir, title = title, icon = head and "folder" or "branch" }
+  end
+  return items
+end
+
+local function shell_quote(s)
+  return "'" .. s:gsub("'", [['\'']]) .. "'"
+end
+
+rex.action({
+  name = "cd_repo",
+  title = "Go to Repository…",
+  run = function()
+    local process = checked(rex.block.call("com.superlogical.terminal", "process", {}))
+    local answer, err = rex.ui.pick({ title = "cd", items = repo_items() })
+    if answer == nil then
+      if tostring(err):match("cancel") then
+        return { moved = false }
+      end
+      -- "unsupported" は接続中のどのアプリも prompt (API revision 17) を出せないとき。
+      error("repo picker unavailable: " .. tostring(err))
+    end
+    -- 戻り値の形は文書に無い。ID の文字列か ID の配列を受け、それ以外は形を出して落とす。
+    local dir = type(answer) == "string" and answer or (answer.ids or answer)[1]
+    assert(type(dir) == "string", "unexpected pick result: " .. rex.json.encode(answer))
+    -- 前面がシェルならプロンプトで待っている。cd を打ち込み、precmd (direnv / starship) を
+    -- 通常のコマンドと同じく走らせる。ESC q (push-line) で打ちかけの行を次のプロンプトへ退避する。
+    -- それ以外 (nvim、claude、ssh など) に打ち込むとそのプログラムへの入力になるので新規タブにする。
+    if ((process.foreground or {}).name) == "zsh" then
+      checked(rex.block.call("com.superlogical.terminal", "write", { data = "\27q" .. "cd " .. shell_quote(dir) .. "\r" }))
+      return { moved = true, dir = dir }
+    end
+    return checked(rex.session.new_window({ focus = true, layout = terminal(dir) }))
+  end,
+})
+
+rex.bind("ctrl+]", "cd_repo")
 rex.bind("shift+cmd+n", "cwd_float")
 rex.bind("cmd+d", "cwd_split", { direction = "right" })
 rex.bind("shift+cmd+d", "cwd_split", { direction = "down" })

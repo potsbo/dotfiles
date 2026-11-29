@@ -137,6 +137,7 @@ done
 unset _starship
 
 # C-] で ghq の repo (worktree 含む) を選んで cd する。
+# Rex ではアプリの picker を使う init.lua の cd_repo が先に C-] を取るので、これは Rex 外の端末用。
 # cd を widget の中で直接せず BUFFER に積んで accept-line するのは、precmd
 # (direnv / starship) を通常のコマンドと同じく走らせるため。
 # 表示は ~/src/github.com/ を GitHub アイコン (nf-cod-github, U+EA84) に、他の $HOME 配下を
