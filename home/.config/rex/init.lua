@@ -162,6 +162,18 @@ local function repo_items()
   return items
 end
 
+-- 別ホストの pane で押したとき、アプリは手元の server に action を送り、pane のホストを
+-- ctx.server で渡す。rex.session / rex.block.call はそちらへ届くが rex.exec は手元で走るので、
+-- 一覧はこの action を pane のホストの server で走らせて受け取る。picker はアプリの返答を
+-- 待つ間に中継の 10 秒制限を越えるので、向こうでは出さず手元で出す。
+rex.action({
+  name = "repo_list",
+  title = "List Repositories",
+  run = function()
+    return { items = repo_items() }
+  end,
+})
+
 local function shell_quote(s)
   return "'" .. s:gsub("'", [['\'']]) .. "'"
 end
@@ -169,9 +181,15 @@ end
 rex.action({
   name = "cd_repo",
   title = "Go to Repository…",
-  run = function()
+  run = function(ctx)
     local process = checked(rex.block.call("com.superlogical.terminal", "process", {}))
-    local answer, err = rex.ui.pick({ title = "cd", items = repo_items() })
+    local items
+    if ctx.server then
+      items = checked(rex.server(ctx.server).call("client.action", { action = "repo_list" })).result.items
+    else
+      items = repo_items()
+    end
+    local answer, err = rex.ui.pick({ title = "cd", items = items })
     if answer == nil then
       if tostring(err):match("cancel") then
         return { moved = false }
