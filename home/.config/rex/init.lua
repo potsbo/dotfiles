@@ -244,24 +244,23 @@ rex.set("resume.trust.nvim", {
 -- 入れていないもの:
 -- - watch / viddy / task / uv run / npx: 渡したコマンドを走らせるので、引数を any で受けると何でも
 --   起こし直すことになる。
--- - man / bat / glow <file>: pager を子として開くので、前面の less が親の下で動き、Rex は戻さない。
---   glow <file> は -p を付けなければ描いて終わる。
+-- - man / bat: pager を子として開くので、前面の less が親の下で動き、Rex は戻さない。
 -- - bandwhich / trip: sudo の下で動かすもので、Rex は戻さない。
+-- - codex / lazygit / glow / gh-dash / ghui / hunk: 自分で報告するようになる見込みがある (codex は
+--   OSC 7501 に追随してきた、lazygit #6251、glow と gh-dash の bubbletea は v2.2.0 で対応、ghui と
+--   hunk の opentui は #2213)。報告し始めたら、Rex が rule を持っている codex 以外は、報告する
+--   コマンドを信用する rule をここに足す。
 local any_path = rex.match.under("/")
 local detect_rules = {
   btop = { command = { "btop" } },
   top = { command = { "top" } },
   htop = { command = { "htop" } },
   macmon = { command = { "macmon" } },
-  lazygit = { command = { "lazygit" } },
-  ["gh-dash"] = { command = { "gh-dash" } },
-  ghui = { command = { "ghui" } },
   tuicr = { command = { "tuicr" } },
   ncdu = { command = { "ncdu" } },
   ["ncdu-path"] = { command = { "ncdu", any_path } },
   yazi = { command = { "yazi" } },
   ["yazi-path"] = { command = { "yazi", any_path } },
-  glow = { command = { "glow" } },
   leaf = { command = { "leaf" } },
   ["leaf-path"] = { command = { "leaf", any_path } },
   ["csvlens-path"] = { command = { "csvlens", any_path } },
@@ -290,11 +289,6 @@ local detect_rules = {
       ["-k"] = "keep",
     },
   },
-  ["hunk-diff"] = { command = { "hunk", "diff" }, flags = { ["--staged"] = "keep" } },
-  ["hunk-diff-target"] = { command = { "hunk", "diff", rex.match.any } },
-  ["hunk-show"] = { command = { "hunk", "show" } },
-  ["hunk-log"] = { command = { "hunk", "log" } },
-  ["hunk-open"] = { command = { "hunk", "open", any_path } },
   ssh = {
     command = { "ssh", rex.match.any },
     flags = { ["-A"] = "keep", ["-p"] = { "keep", values = 1 } },
@@ -308,8 +302,6 @@ local detect_rules = {
     command = { "psql", rex.match.any },
     flags = { ["-h"] = { "keep", values = 1 }, ["-p"] = { "keep", values = 1 }, ["-U"] = { "keep", values = 1 } },
   },
-  -- codex は報告しない。会話は戻らず、同じ場所で新しい会話として起きる。
-  ["codex-new"] = { command = { "codex" } },
   ["npm-run-dev"] = { command = { "npm run dev" }, run = { "npm", "run", "dev" }, dir = "~/src" },
 }
 for name, rule in pairs(detect_rules) do
