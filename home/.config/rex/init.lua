@@ -202,15 +202,21 @@ rex.action({
     assert(type(dir) == "string", "unexpected pick result: " .. rex.json.encode(answer))
     -- 前面がシェルならプロンプトで待っている。cd を打ち込み、precmd (direnv / starship) を
     -- 通常のコマンドと同じく走らせる。ESC q (push-line) で打ちかけの行を次のプロンプトへ退避する。
-    -- それ以外 (nvim、claude、ssh など) に打ち込むとそのプログラムへの入力になるので新規タブにする。
     if ((process.foreground or {}).name) == "zsh" then
       checked(rex.block.call("com.superlogical.terminal", "write", { data = "\27q" .. "cd " .. shell_quote(dir) .. "\r" }))
       return { moved = true, dir = dir }
     end
-    local window = checked(rex.session.new_window({ focus = true, layout = terminal(dir) }))
-    -- server 側で active にするだけではアプリの表示が新しいタブへ移らないので、アプリにも選ばせる。
-    rex.invoke("session.select", { session_id = ctx.session_id, window_id = window.window_id })
-    return window
+    -- それ以外 (nvim、claude、ssh など) に打ち込むとそのプログラムへの入力になるので、右に分割して開く。
+    -- focus は移さない。picker を閉じたアプリはキーを押した pane へ focus を戻し、新しい pane に
+    -- focus を渡しても (picker の前に開いても、タブにしても) 表示は元の pane に残る。server 側だけ
+    -- focus を移すとアプリの表示とずれるので、元の pane に置いたままにする。
+    return checked(rex.session.new_split({
+      anchor_id = ctx.block_id,
+      direction = "horizontal",
+      side = "after",
+      focus = false,
+      layout = terminal(dir),
+    }))
   end,
 })
 
