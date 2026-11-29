@@ -246,9 +246,8 @@ rex.set("resume.trust.nvim", {
 --   起こし直すことになる。
 -- - man / bat: pager を子として開くので、前面の less が親の下で動き、Rex は戻さない。
 -- - bandwhich / trip: sudo の下で動かすもので、Rex は戻さない。
--- - codex / glow / gh-dash / ghui / hunk: 自分で報告するようになる見込みがある (codex は OSC 7501 に
---   追随してきた、glow と gh-dash の bubbletea は v2.2.0 で対応、ghui と hunk の opentui は #2213)。
---   報告し始めたら、Rex が rule を持っている codex 以外は、報告するコマンドを信用する rule をここに足す。
+-- - codex: 自分で報告するようになる見込みがある (OSC 7501 には素早く追随してきた)。報告すれば Rex が
+--   持っている rule (codex resume <uuid>) で戻る。detect で起こすと会話は戻らず、新しい会話になる。
 local any_path = rex.match.under("/")
 local detect_rules = {
   btop = { command = { "btop" } },
@@ -258,6 +257,18 @@ local detect_rules = {
   -- 自分で報告するのは当面待てない。maintainer は Rex 以外の端末 (ghostty) が対応するまで入れないと
   -- 言っている: https://github.com/jesseduffield/lazygit/issues/6251
   lazygit = { command = { "lazygit" } },
+  -- bubbletea は v2.2.0 で報告に対応したが、使う側が報告するコマンドを渡さないと送らない。
+  -- glow も gh-dash も v2.0 のままで、対応の issue も無い: https://github.com/charmbracelet/bubbletea/pull/1908
+  glow = { command = { "glow" } },
+  ["gh-dash"] = { command = { "gh-dash" } },
+  -- opentui の対応は外部からの PR で、review も付いていない。入っても使う側が呼ばないと送らない:
+  -- https://github.com/anomalyco/opentui/pull/2213
+  ghui = { command = { "ghui" } },
+  ["hunk-diff"] = { command = { "hunk", "diff" }, flags = { ["--staged"] = "keep" } },
+  ["hunk-diff-target"] = { command = { "hunk", "diff", rex.match.any } },
+  ["hunk-show"] = { command = { "hunk", "show" } },
+  ["hunk-log"] = { command = { "hunk", "log" } },
+  ["hunk-open"] = { command = { "hunk", "open", any_path } },
   tuicr = { command = { "tuicr" } },
   ncdu = { command = { "ncdu" } },
   ["ncdu-path"] = { command = { "ncdu", any_path } },
