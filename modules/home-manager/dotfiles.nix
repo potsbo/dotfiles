@@ -26,13 +26,16 @@ let
     ".config"
     ".local/bin"
     ".ssh"
+    # ファイルだが home.file にしない。home.file の symlink は store を 2 段経由してから
+    # repo に着き、Claude Code は 1 段だけ辿った先 (store) に一時ファイルを書こうとして
+    # EROFS で落ちる (/effort などの設定保存)。ln で repo を直接指せば書ける。
+    ".claude/settings.json"
   ];
 
   fileLinks = [
     ".zshenv"
     ".zshrc"
     # .claude はセッション状態などが多いのでディレクトリごとはリンクせず、管理するファイルだけ張る。
-    ".claude/settings.json"
     ".claude/claude-powerline.json"
     # ~/.claude/skills には他の仕組みが置く skill (synced、hunk-review) もあるので、自分の skill も 1 ファイルずつ張る。
     ".claude/skills/express-scan/SKILL.md"

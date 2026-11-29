@@ -57,6 +57,11 @@
     }
   },
   "effortLevel": "medium",
+  "modelSettings": {
+    "claude-opus-5-5": {
+      "effortLevel": "xhigh"
+    }
+  },
   "tui": "default",
   "skipDangerousModePermissionPrompt": true,
   "remoteControlAtStartup": true,
