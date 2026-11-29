@@ -60,39 +60,15 @@ rex.action({
   end,
 })
 
--- 名前を聞いてから session を作る (docs/keymap.md A10)。既定の session.new は自動の名前で作り、
--- 名前を渡す引数も無いので、session.create を自分で呼ぶ。session_created を rex.on で受けて
--- 後から聞く形にしないのは、rex.on の handler では rex.ui.input が使えないため。
--- 置き換わるのは ⌘N だけで、メニューやパレットの New Session と ⌥⌘N (on_host) は名前無しのまま。
--- rex.call は ctx.server があればそちら (押した pane のホスト) に届くので、session もそこにできる。
--- label を渡すと聞かずに作る。答える人がいなくても `rex do new_session label=…` で action ごと試せる。
+-- 作った直後に名前を聞く (docs/keymap.md A10)。閉じれば自動の名前で残る。必須にするには
+-- session.create を自前で呼ぶことになり、作る先のホストや最初の window を既定と揃える手間が増える。
+-- メニューやパレットの New Session と ⌥⌘N (on_host) は聞かないまま。
 rex.action({
   name = "new_session",
-  title = "New Named Session…",
-  args = { label = "string?" },
-  run = function(ctx, args)
-    local label = args.label
-    local title = "New session"
-    while not label or not label:find("%S") do
-      local why
-      label, why = rex.ui.input({ title = title, placeholder = "Session name", confirm = "Create session" })
-      if label == nil then
-        if why == "cancelled" then
-          return { created = false }
-        end
-        error("session name prompt failed: " .. tostring(why))
-      end
-      title = "New session (a name is required)"
-    end
-    local created = checked(rex.call("session.create", {
-      label = label:match("^%s*(.-)%s*$"),
-      initial_windows = { { layout = terminal() } },
-    }))
-    -- rex do から呼ぶと切り替える app が無い (queue は client が無いと error を投げる)。
-    if ctx.client_id then
-      rex.client.queue("session.select", { session_id = created.session_id })
-    end
-    return { created = true, session_id = created.session_id }
+  title = "New Session and Rename",
+  run = function()
+    rex.client.queue("session.new")
+    rex.client.queue("session.rename")
   end,
 })
 
