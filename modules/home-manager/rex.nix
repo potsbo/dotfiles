@@ -20,7 +20,7 @@
 #
 # Tailscale ノードの初回 enroll はブラウザ認証が要る。auth key を repo に置けないので、
 # 新しいホストでは一度 `rex server status` にログイン URL が出るのを踏む。
-{ lib, hosts, hostname, rex, ... }:
+{ lib, pkgs, hosts, hostname, rex, ... }:
 
 {
   imports = [ rex.homeManagerModules.default ];
@@ -42,5 +42,14 @@
     # server からだけ guard を落とす。home-manager の内部の名前なので、改名されたら空振りして
     # 再ログイン待ちに戻るだけで壊れはしない。
     systemd.user.services.rex.Service.UnsetEnvironment = [ "__HM_SESS_VARS_SOURCED" ];
+
+    # 上流モジュールの After=network-online.target は、user manager にその target が無いので
+    # 効いていない。linger で boot 直後に上がると、server は復元した pane の `claude --resume`
+    # をネットワークより先に起こし、Remote Control の再接続が一度で諦めて切れたままになる。
+    # system 側の network-online.target と同じ判定 (NetworkManager-wait-online の nm-online -s)
+    # を待つ。`-` を付けるのは、ネットワークが来なくても手元では使えるように server は上げるため。
+    # manage = home は linger が無くログイン時に上がるのでネットワークは既にあり、NM も前提にできない。
+    systemd.user.services.rex.Service.ExecStartPre =
+      lib.mkIf (hosts.${hostname}.manage == "system") "-${pkgs.networkmanager}/bin/nm-online -s -q";
   };
 }
