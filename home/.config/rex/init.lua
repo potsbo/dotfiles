@@ -238,6 +238,85 @@ rex.set("resume.trust.nvim", {
   command = { "nvim", "-S", rex.match.under("~/.local/state/nvim/resume") },
 })
 
+-- 報告しない program も、前面で動いていたときのコマンドラインのまま起こし直す (detect)。
+-- 起動し直せば元に戻る、状態を持たないものに限る。
+-- 引数の有無を 1 つの rule では表せない (command は語ごとに一致が要る) ので、形ごとに rule を分ける。
+-- 入れていないもの:
+-- - watch / viddy / task / uv run / npx: 渡したコマンドを走らせるので、引数を any で受けると何でも
+--   起こし直すことになる。
+-- - man / bat / glow <file>: pager を子として開くので、前面の less が親の下で動き、Rex は戻さない。
+--   glow <file> は -p を付けなければ描いて終わる。
+-- - bandwhich / trip: sudo の下で動かすもので、Rex は戻さない。
+local any_path = rex.match.under("/")
+local detect_rules = {
+  btop = { command = { "btop" } },
+  top = { command = { "top" } },
+  htop = { command = { "htop" } },
+  macmon = { command = { "macmon" } },
+  lazygit = { command = { "lazygit" } },
+  ["gh-dash"] = { command = { "gh-dash" } },
+  ghui = { command = { "ghui" } },
+  tuicr = { command = { "tuicr" } },
+  ncdu = { command = { "ncdu" } },
+  ["ncdu-path"] = { command = { "ncdu", any_path } },
+  yazi = { command = { "yazi" } },
+  ["yazi-path"] = { command = { "yazi", any_path } },
+  glow = { command = { "glow" } },
+  leaf = { command = { "leaf" } },
+  ["leaf-path"] = { command = { "leaf", any_path } },
+  ["csvlens-path"] = { command = { "csvlens", any_path } },
+  ["jnv-path"] = { command = { "jnv", any_path } },
+  ["less-path"] = {
+    command = { "less", any_path },
+    flags = { ["-R"] = "keep", ["-S"] = "keep", ["-N"] = "keep", ["-i"] = "keep" },
+  },
+  ["tail-path"] = {
+    command = { "tail", any_path },
+    flags = { ["-f"] = "keep", ["-F"] = "keep", ["-n"] = { "keep", values = 1 } },
+  },
+  -- -f が無いと pager (less) を子として開くので、戻るのは -f で流しているものだけになる。
+  journalctl = {
+    command = { "journalctl" },
+    flags = {
+      ["-f"] = "keep",
+      ["--follow"] = "keep",
+      ["--user"] = "keep",
+      ["-u"] = { "keep", values = 1 },
+      ["--unit"] = { "keep", values = 1 },
+      ["-n"] = { "keep", values = 1 },
+      ["-p"] = { "keep", values = 1 },
+      ["-o"] = { "keep", values = 1 },
+      ["-b"] = { "keep", values = "optional" },
+      ["-k"] = "keep",
+    },
+  },
+  ["hunk-diff"] = { command = { "hunk", "diff" }, flags = { ["--staged"] = "keep" } },
+  ["hunk-diff-target"] = { command = { "hunk", "diff", rex.match.any } },
+  ["hunk-show"] = { command = { "hunk", "show" } },
+  ["hunk-log"] = { command = { "hunk", "log" } },
+  ["hunk-open"] = { command = { "hunk", "open", any_path } },
+  ssh = {
+    command = { "ssh", rex.match.any },
+    flags = { ["-A"] = "keep", ["-p"] = { "keep", values = 1 } },
+  },
+  mosh = { command = { "mosh", rex.match.any } },
+  gping = { command = { "gping", rex.match.any } },
+  node = { command = { "node" } },
+  deno = { command = { "deno" } },
+  psql = { command = { "psql" } },
+  ["psql-db"] = {
+    command = { "psql", rex.match.any },
+    flags = { ["-h"] = { "keep", values = 1 }, ["-p"] = { "keep", values = 1 }, ["-U"] = { "keep", values = 1 } },
+  },
+  -- codex は報告しない。会話は戻らず、同じ場所で新しい会話として起きる。
+  ["codex-new"] = { command = { "codex" } },
+  ["npm-run-dev"] = { command = { "npm run dev" }, run = { "npm", "run", "dev" }, dir = "~/src" },
+}
+for name, rule in pairs(detect_rules) do
+  rule.detect = true
+  rex.set("resume.trust." .. name, rule)
+end
+
 rex.bind("ctrl+]", "cd_repo")
 rex.bind("cmd+n", "new_session")
 rex.bind("shift+cmd+n", "cwd_float")
