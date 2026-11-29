@@ -39,6 +39,14 @@
   # disk-config.nix に swap subvolume を足す (disko が mkswapfile で作る)。
   zramSwap.enable = true;
 
+  # 2026-11-29 の再起動で、サービスを止め終えた PID 1 がカーネルの RCU Tasks の
+  # grace period を約 100 秒待ち、シャットダウンが止まった。足止めしたタスクは
+  # 待ちが rcu_task_stall_timeout (既定 10 分) を超えないと名指しされないので、
+  # ログからは分からなかった。閾値を 20 秒に下げ、次に起きたら
+  # "rcu_tasks detected stalls on tasks:" として出させる。警告が出るだけで挙動は
+  # 変わらない。単位は jiffies (この kernel は HZ=1000)。原因が分かったら外す。
+  boot.kernelParams = [ "rcupdate.rcu_task_stall_timeout=20000" ];
+
   # VM イメージ置き場を nodatacow にする。CoW のままだと、大きいファイルへの
   # ランダム in-place 書き込みでエクステントが解放されず実消費が論理サイズを超える。
   #
