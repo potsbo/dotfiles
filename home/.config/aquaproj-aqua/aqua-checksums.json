@@ -21,23 +21,23 @@
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/DeepanshuMishraa/leaf/v0.19.2/leaf-aarch64-apple-darwin.tar.gz",
-      "checksum": "2ED23F89C44A71DB7B778A7E921DB94881036AAC8AD95C43FD6934115F7E4147",
+      "id": "github_release/github.com/DeepanshuMishraa/leaf/v0.19.3/leaf-aarch64-apple-darwin.tar.gz",
+      "checksum": "4CBBE7C12A3355F82422BDD6A1F40254A8FB16330BD24F219F3B3D4A08E23E4B",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/DeepanshuMishraa/leaf/v0.19.2/leaf-aarch64-unknown-linux-gnu.tar.gz",
-      "checksum": "E07D9F2590CE2961C1CDF9DFA0F121821C1D9A26446A2B46D723AFC4994341D5",
+      "id": "github_release/github.com/DeepanshuMishraa/leaf/v0.19.3/leaf-aarch64-unknown-linux-gnu.tar.gz",
+      "checksum": "E0272B8F3EB3AB590FF944316C141A172F4928221671D43EACCE71A9362BFCE5",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/DeepanshuMishraa/leaf/v0.19.2/leaf-x86_64-apple-darwin.tar.gz",
-      "checksum": "6BFC9609EB0BF7821DF96E8FF39AE1C4880AED5F666E87E85336E36634658604",
+      "id": "github_release/github.com/DeepanshuMishraa/leaf/v0.19.3/leaf-x86_64-apple-darwin.tar.gz",
+      "checksum": "B19CAC89BFA0D98B1A73C8A106506F203C2D66B4559D68353FC54E7FB072C8E7",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/DeepanshuMishraa/leaf/v0.19.2/leaf-x86_64-unknown-linux-gnu.tar.gz",
-      "checksum": "F9B563765F09629D048572871E4143D30CD25C5553CF1B3AEFEA605DE7A67EA6",
+      "id": "github_release/github.com/DeepanshuMishraa/leaf/v0.19.3/leaf-x86_64-unknown-linux-gnu.tar.gz",
+      "checksum": "B9D15275BA2C665D2D7BE98B18AA57DE318291BDD1E16872B1AE3A14BD807BE4",
       "algorithm": "sha256"
     },
     {
@@ -561,23 +561,23 @@
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/johnkerl/miller/v6.23.0/miller-6.23.0-darwin-amd64.tar.gz",
-      "checksum": "C75AC2AAB422E96CB59A642E39659E2664CEB80639FF8A0C5387FC56D2E9EBC7",
+      "id": "github_release/github.com/johnkerl/miller/v6.23.1/miller-6.23.1-darwin-amd64.tar.gz",
+      "checksum": "5D015E4DAA66F4A3A27B16001DDAD62D603E2BDFFF7163358EC311ABD0659D86",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/johnkerl/miller/v6.23.0/miller-6.23.0-darwin-arm64.tar.gz",
-      "checksum": "B91A8DAAFFACE9C1C4F93F82C3DAA32C5DB44001CCE83C9AA4EA0ED56E46041D",
+      "id": "github_release/github.com/johnkerl/miller/v6.23.1/miller-6.23.1-darwin-arm64.tar.gz",
+      "checksum": "3F697632F484B775F184A825F31ACE6B392D3FA4CC497D6B538AC758080FE4BC",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/johnkerl/miller/v6.23.0/miller-6.23.0-linux-amd64.tar.gz",
-      "checksum": "3D9B22EE1269B46C864FFC64E5696ABE3352A7F91530BB01BE51967A4CEEEAC3",
+      "id": "github_release/github.com/johnkerl/miller/v6.23.1/miller-6.23.1-linux-amd64.tar.gz",
+      "checksum": "498DE90C308618AAC0B4D5197C35C954F339E33D6CD574C945530A2C7054F027",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/johnkerl/miller/v6.23.0/miller-6.23.0-linux-arm64.tar.gz",
-      "checksum": "2D5E66474C5C5143F40E671A429A18EF05B91B06DBDE8EC253978E5A35D20C7D",
+      "id": "github_release/github.com/johnkerl/miller/v6.23.1/miller-6.23.1-linux-arm64.tar.gz",
+      "checksum": "C823B11F6AAE03F986D3FC458F15945CD77C706C8E0A1C687B6AC376C05259D0",
       "algorithm": "sha256"
     },
     {
