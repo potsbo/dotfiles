@@ -289,19 +289,9 @@ local detect_rules = {
       ["-k"] = "keep",
     },
   },
-  ssh = {
-    command = { "ssh", rex.match.any },
-    flags = { ["-A"] = "keep", ["-p"] = { "keep", values = 1 } },
-  },
-  mosh = { command = { "mosh", rex.match.any } },
   gping = { command = { "gping", rex.match.any } },
   node = { command = { "node" } },
   deno = { command = { "deno" } },
-  psql = { command = { "psql" } },
-  ["psql-db"] = {
-    command = { "psql", rex.match.any },
-    flags = { ["-h"] = { "keep", values = 1 }, ["-p"] = { "keep", values = 1 }, ["-U"] = { "keep", values = 1 } },
-  },
   ["npm-run-dev"] = { command = { "npm run dev" }, run = { "npm", "run", "dev" }, dir = "~/src" },
 }
 for name, rule in pairs(detect_rules) do
