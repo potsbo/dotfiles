@@ -53,6 +53,22 @@ return {
         virtual_lines = false,
       },
       servers = {
+        -- nil は flake.lock の input が store に無いと、開くたびに fetch するか聞いてくる。
+        -- ホストの closure が参照しない input (Linux での nix-darwin など) は store に
+        -- 入らないうえ、Renovate の lock maintenance で毎日 hash が変わるので、実質毎回聞かれる。
+        -- true (聞かずに fetch) にしないのは、nil が `nix flake archive path:<root>` を打つから。
+        -- path: は git の追跡に関係なく作業ツリーを丸ごと store に入れようとするので、
+        -- gitignore で除外している `home/.config` の認証情報が world-readable な
+        -- /nix/store に載る (`home/.ssh/agent/` の socket があるホストでは失敗するだけ)。
+        -- autoEvalInputs が既定の false なら、input を使うのは NixOS options 補完の nixpkgs
+        -- だけで、これは rebuild 後なら system closure 経由で store にある。
+        nil_ls = {
+          settings = {
+            ["nil"] = {
+              nix = { flake = { autoArchive = false } },
+            },
+          },
+        },
         vtsls = {
           root_dir = function(bufnr, on_dir)
             if is_deno_project(bufnr) then
