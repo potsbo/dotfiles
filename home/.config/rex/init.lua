@@ -220,6 +220,12 @@ rex.action({
   end,
 })
 
+-- 再起動で nvim を戻す。nvim が OSC 7577 で報告する session (nvim/lua/config/program_resume.lua) を
+-- 起動時に -S で実行する。-S は任意の Vim script を走らせるので、nvim 自身が書く場所に限る。
+rex.set("resume.trust.nvim", {
+  command = { "nvim", "-S", rex.match.under("~/.local/state/nvim/resume") },
+})
+
 rex.bind("ctrl+]", "cd_repo")
 rex.bind("shift+cmd+n", "cwd_float")
 rex.bind("cmd+d", "cwd_split", { direction = "right" })
