@@ -89,6 +89,7 @@
         ./modules/home-manager/lazygit.nix
         ./modules/home-manager/notes-sync.nix
         ./modules/home-manager/rex.nix
+        ./modules/home-manager/zsh.nix
       ];
       # home 配下のパスは渡さない。各モジュールが config.home.homeDirectory から組む。
       hmSpecialArgs = hostname: {

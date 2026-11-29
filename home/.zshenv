@@ -28,13 +28,9 @@ export EDITOR=nvim
 # デスクトップの環境変数として普通の挙動なので、guard の内部の名前に依存する仕組みを捨てた。
 # Rex の pane だけは古いままだと気づきにくいので、rex.service 側で guard を落としている
 # (modules/home-manager/rex.nix)。
-# 2 つとも在るホストでは先の方だけを読む。
-for _hm_vars in /etc/profiles/per-user/$USER/etc/profile.d/hm-session-vars.sh $HOME/.nix-profile/etc/profile.d/hm-session-vars.sh; do
-  [ -e $_hm_vars ] || continue
-  . $_hm_vars
-  break
-done
-unset _hm_vars
+# 無いのは、これを pull してから rebuild するまでと、これより古い世代に戻したときだけ。.zshenv は
+# スクリプトも読むのでここでは黙って飛ばし、対話シェルで .zshrc の rc.zsh の source が落ちて気づく。
+[ -r ~/.local/share/zsh/env.zsh ] && . ~/.local/share/zsh/env.zsh
 
 # XDG: $HOME に散らばる生成物を XDG 配下へ寄せる。
 # 移動先は xdg-ninja (github.com/b3nj5m1n/xdg-ninja) が示すデファクトに従う。
@@ -53,7 +49,6 @@ export AWS_SHARED_CREDENTIALS_FILE="$XDG_CONFIG_HOME/aws/credentials"
 
 export NODE_REPL_HISTORY="$XDG_STATE_HOME/node_repl_history"
 export PYTHON_HISTORY="$XDG_STATE_HOME/python_history" # 効くのは Python 3.13+
-export ZSH_EVALCACHE_DIR="$XDG_CACHE_HOME/zsh/evalcache"
 
 # PATH
 # home-manager の profile (/etc/profiles/per-user/$USER/bin と ~/.nix-profile/bin) は

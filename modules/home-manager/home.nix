@@ -13,13 +13,7 @@ let
 
 in
 {
-  programs = {
-    home-manager.enable = true;
-    # starship は aqua でなく nix で入れる。プロンプト 1 回で 2 回 (左右)、起動時はさらに 1 回
-    # 呼ばれるので、aqua-proxy が呼び出しごとに足す ~12ms (config と registry の読み込み) が
-    # そのまま効く。実測で shell の起動が 78ms → 42ms (phoenix)。aqua.yaml に戻さないこと。
-    starship.enable = true;
-  };
+  programs.home-manager.enable = true;
 
   # home-manager 内部で builtins.toFile が store path を参照する際の警告を回避
   # 原因は home-manager が nixpkgs の meta.nix を参照する実装にあり、このコードベースでは修正不可
@@ -62,11 +56,6 @@ in
     };
 
     file = {
-      # zsh plugins (.zshrc から source する)。以前は ghq clone だったのを nix 管理に
-      # 置き換えたもので、配置は ghq 規約のパスのまま維持している。
-      "src/github.com/romkatv/zsh-defer".source = "${pkgs.zsh-defer}/share/zsh-defer";
-      "src/github.com/mroth/evalcache".source = "${localPkgs.evalcache}/share/evalcache";
-
       # プロフィール画像。DMS (ロック画面、コントロールセンター) と GDM は AccountsService の
       # IconFile を見て、それが ~/.face を指している。GitHub のアイコンを使う。画像が変わったら
       # hash を更新する (nix-prefetch-url https://github.com/potsbo.png)。
