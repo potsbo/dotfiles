@@ -246,16 +246,18 @@ rex.set("resume.trust.nvim", {
 --   起こし直すことになる。
 -- - man / bat: pager を子として開くので、前面の less が親の下で動き、Rex は戻さない。
 -- - bandwhich / trip: sudo の下で動かすもので、Rex は戻さない。
--- - codex / lazygit / glow / gh-dash / ghui / hunk: 自分で報告するようになる見込みがある (codex は
---   OSC 7501 に追随してきた、lazygit #6251、glow と gh-dash の bubbletea は v2.2.0 で対応、ghui と
---   hunk の opentui は #2213)。報告し始めたら、Rex が rule を持っている codex 以外は、報告する
---   コマンドを信用する rule をここに足す。
+-- - codex / glow / gh-dash / ghui / hunk: 自分で報告するようになる見込みがある (codex は OSC 7501 に
+--   追随してきた、glow と gh-dash の bubbletea は v2.2.0 で対応、ghui と hunk の opentui は #2213)。
+--   報告し始めたら、Rex が rule を持っている codex 以外は、報告するコマンドを信用する rule をここに足す。
 local any_path = rex.match.under("/")
 local detect_rules = {
   btop = { command = { "btop" } },
   top = { command = { "top" } },
   htop = { command = { "htop" } },
   macmon = { command = { "macmon" } },
+  -- 自分で報告するのは当面待てない。maintainer は Rex 以外の端末 (ghostty) が対応するまで入れないと
+  -- 言っている: https://github.com/jesseduffield/lazygit/issues/6251
+  lazygit = { command = { "lazygit" } },
   tuicr = { command = { "tuicr" } },
   ncdu = { command = { "ncdu" } },
   ["ncdu-path"] = { command = { "ncdu", any_path } },
