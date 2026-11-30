@@ -31,6 +31,19 @@ in
   home = {
     stateVersion = "24.05";
 
+    # release check を切ってよいのは、flake.nix で nixpkgs が nixos-unstable、
+    # home-manager が master を追い、home-manager が nixpkgs を follows している間だけ。
+    # - master は unstable に合わせて開発されているので、この組は upstream が想定する対応。
+    # - check が見ているのは双方の版番号の文字列だけ。release の branch-off で nixpkgs が
+    #   先に次の版へ上がり、home-manager master が追いつくまで数日〜数週間ずれる。その間は
+    #   実際の非互換が無くても半年ごとに warning が出る (2026-11 は Nixpkgs 27.05 と
+    #   Home Manager 26.11)。
+    # - 本当の非互換 (option の rename・削除など) はこの check ではなく eval error か
+    #   deprecation warning として出て、`task check` が落ちる。
+    # どちらかを release branch (nixos-YY.MM / release-YY.MM) に固定するなら、この行を消す。
+    # そのときの版の不一致は、片方だけ上げ忘れたという本物の信号になる。
+    enableNixpkgsReleaseCheck = false;
+
     # Nix の gcc は macOS SDK のライブラリパスを検索しないため、
     # cargo crate (tokei 等) のビルド時に -liconv が見つからずリンクエラーになる。
     sessionVariables = {

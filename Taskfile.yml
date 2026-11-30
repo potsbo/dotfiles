@@ -16,12 +16,7 @@ vars:
   #
   # services.rex の warning は rex の home-manager module が enable 時に無条件で出す
   # (linger を促す文面)。linger は modules/nixos/common.nix で有効化済みで、消す口が無い。
-  #
-  # "You are using" は home-manager の release check (Home Manager 26.11 と Nixpkgs 27.05)。
-  # nixos-unstable が 27.05 に上がったが home-manager master がまだ 26.11 のまま
-  # (2026-11-29 時点)。master が上がって lock に入ったら消す。
-  # enableNixpkgsReleaseCheck = false にしないのは、将来の本当の不一致まで隠れるから。
-  EVAL_WARN_IGNORE: 'services\.rex: the Rex server runs as a systemd user service|profile: You are using$'
+  EVAL_WARN_IGNORE: 'services\.rex: the Rex server runs as a systemd user service'
 # pkgs/ の crate の task は、それぞれのディレクトリの Taskfile に置く。
 includes:
   cascp:

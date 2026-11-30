@@ -2,6 +2,8 @@
   description = "potsbo's dotfiles: NixOS hosts, nix-darwin, home-manager";
 
   inputs = {
+    # nixpkgs と home-manager はどちらも edge を追う。どちらかを release branch に固定するなら
+    # modules/home-manager/home.nix の enableNixpkgsReleaseCheck = false を外す。
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
     home-manager = {
       url = "github:nix-community/home-manager";
