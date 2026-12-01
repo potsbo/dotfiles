@@ -60,18 +60,6 @@ rex.action({
   end,
 })
 
--- 作った直後に名前を聞く (docs/keymap.md A10)。閉じれば自動の名前で残る。必須にするには
--- session.create を自前で呼ぶことになり、作る先のホストや最初の window を既定と揃える手間が増える。
--- メニューやパレットの New Session と ⌥⌘N (on_host) は聞かないまま。
-rex.action({
-  name = "new_session",
-  title = "New Session and Rename",
-  run = function()
-    rex.client.queue("session.new")
-    rex.client.queue("session.rename")
-  end,
-})
-
 -- 入力を待っている pane を巡る (docs/keymap.md A11)。状態は Claude Code などが
 -- OSC 7501 で報告したもの。blocked (許可・質問待ち) を done (返答を読む番) より先に、
 -- 同じ状態の中では新しく待ち始めた順 (stack) に並べ、今の pane の次 (または前) へ移る。
@@ -313,7 +301,6 @@ for name, rule in pairs(detect_rules) do
 end
 
 rex.bind("ctrl+]", "cd_repo")
-rex.bind("cmd+n", "new_session")
 rex.bind("shift+cmd+n", "cwd_float")
 rex.bind("cmd+d", "cwd_split", { direction = "right" })
 rex.bind("shift+cmd+d", "cwd_split", { direction = "down" })
