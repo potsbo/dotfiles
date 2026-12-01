@@ -21,23 +21,23 @@
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/DeepanshuMishraa/leaf/v0.19.3/leaf-aarch64-apple-darwin.tar.gz",
-      "checksum": "4CBBE7C12A3355F82422BDD6A1F40254A8FB16330BD24F219F3B3D4A08E23E4B",
+      "id": "github_release/github.com/DeepanshuMishraa/leaf/v0.19.4/leaf-aarch64-apple-darwin.tar.gz",
+      "checksum": "84D2C98213C4BD7093F2488045C6629022B1FBE6C9E37C8122C2F3B7FD2BC8C4",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/DeepanshuMishraa/leaf/v0.19.3/leaf-aarch64-unknown-linux-gnu.tar.gz",
-      "checksum": "E0272B8F3EB3AB590FF944316C141A172F4928221671D43EACCE71A9362BFCE5",
+      "id": "github_release/github.com/DeepanshuMishraa/leaf/v0.19.4/leaf-aarch64-unknown-linux-gnu.tar.gz",
+      "checksum": "09C9E1C401D8B88E472B319F652BCEF2F670E35CDB99B2FECDF90D2CE583CF85",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/DeepanshuMishraa/leaf/v0.19.3/leaf-x86_64-apple-darwin.tar.gz",
-      "checksum": "B19CAC89BFA0D98B1A73C8A106506F203C2D66B4559D68353FC54E7FB072C8E7",
+      "id": "github_release/github.com/DeepanshuMishraa/leaf/v0.19.4/leaf-x86_64-apple-darwin.tar.gz",
+      "checksum": "DFE018672CEDF965E509A3BADC0D0540477AC910F268066F1A43D93C3D45BF6F",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/DeepanshuMishraa/leaf/v0.19.3/leaf-x86_64-unknown-linux-gnu.tar.gz",
-      "checksum": "B9D15275BA2C665D2D7BE98B18AA57DE318291BDD1E16872B1AE3A14BD807BE4",
+      "id": "github_release/github.com/DeepanshuMishraa/leaf/v0.19.4/leaf-x86_64-unknown-linux-gnu.tar.gz",
+      "checksum": "5075E75AA66FCB2725E1A8049E4035B41811E8735FC14CC8844E043D29DCCA14",
       "algorithm": "sha256"
     },
     {
@@ -956,8 +956,8 @@
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/vladkens/macmon/v0.12.1/macmon-v0.12.1-aarch64-apple-darwin.tar.gz",
-      "checksum": "93E37628F57023AAF51147D32AEEAD6FA7BA092BF85BDA86581A78E826E0D6FB",
+      "id": "github_release/github.com/vladkens/macmon/v0.12.2/macmon-v0.12.2-aarch64-apple-darwin.tar.gz",
+      "checksum": "E54BA1424A36F1128D7A2C7AA2CA156768BEF456B920902B5B4FC7F8E82AB711",
       "algorithm": "sha256"
     },
     {
@@ -1026,18 +1026,18 @@
       "algorithm": "sha256"
     },
     {
-      "id": "http/awscli.amazonaws.com/AWSCLIV2-2.42.6.pkg",
-      "checksum": "68A7E13398224AEBD7B597D7B80EB8B8BFB9FD4A16B2A0BC1E4AC2D3904B55A2",
+      "id": "http/awscli.amazonaws.com/AWSCLIV2-2.42.7.pkg",
+      "checksum": "EECB835FD54FCCBFD1D89318B9674F41B2D4C1D9657562D749666732AF1BBBE7",
       "algorithm": "sha256"
     },
     {
-      "id": "http/awscli.amazonaws.com/awscli-exe-linux-aarch64-2.42.6.zip",
-      "checksum": "26909598677A3A96CEA7B350EB0AEF6F6BD71E22BB726CC2EC186F83F3E1D742",
+      "id": "http/awscli.amazonaws.com/awscli-exe-linux-aarch64-2.42.7.zip",
+      "checksum": "6258377C4517A9C8FAEE3DF3402F3B7573288576BE32676CEBF84FAA6720DC73",
       "algorithm": "sha256"
     },
     {
-      "id": "http/awscli.amazonaws.com/awscli-exe-linux-x86_64-2.42.6.zip",
-      "checksum": "00E2D9E4E721B5F936051F4FA2FC5AE061C744282CABF76A1762D82806CC1AF3",
+      "id": "http/awscli.amazonaws.com/awscli-exe-linux-x86_64-2.42.7.zip",
+      "checksum": "CEE18910517B04198A454CC23C52C17181974F90F22A04B02B7D01D7935227EC",
       "algorithm": "sha256"
     },
     {
