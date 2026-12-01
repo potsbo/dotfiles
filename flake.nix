@@ -2,6 +2,8 @@
   description = "potsbo's dotfiles: NixOS hosts, nix-darwin, home-manager";
 
   inputs = {
+    # nixpkgs と home-manager はどちらも edge を追う。どちらかを release branch に固定するなら
+    # modules/home-manager/home.nix の enableNixpkgsReleaseCheck = false を外す。
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
     home-manager = {
       url = "github:nix-community/home-manager";
@@ -89,6 +91,7 @@
         ./modules/home-manager/lazygit.nix
         ./modules/home-manager/notes-sync.nix
         ./modules/home-manager/rex.nix
+        ./modules/home-manager/zsh.nix
       ];
       # home 配下のパスは渡さない。各モジュールが config.home.homeDirectory から組む。
       hmSpecialArgs = hostname: {

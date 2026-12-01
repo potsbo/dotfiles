@@ -6,6 +6,9 @@
   # /etc/nix/nix.conf があると止まるので、手で退避してから rebuild を流す:
   #   sudo mv /etc/nix/nix.conf /etc/nix/nix.conf.before-nix-darwin
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
+  # NixOS (modules/nixos/common.nix) と standalone home (flake.nix の mkHome) に揃える。
+  # home.nix の packages は全ホスト共通なので、ここだけ拒むと unfree を足したときに darwin だけ eval が落ちる。
+  nixpkgs.config.allowUnfree = true;
   # ログインシェルを NixOS (modules/nixos/common.nix) と同じ nix の zsh にする。
   # 宣言しないと Apple の /bin/zsh のままで、PATH 上の zsh (nix) と版がずれる。
   # nix-darwin が UserShell を書くのは knownUsers に入れたユーザーだけ。既存ユーザーに

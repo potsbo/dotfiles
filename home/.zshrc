@@ -1,8 +1,8 @@
 # ~/.zshrc - 対話シェル用設定
 
-# zsh-defer と evalcache で起動高速化 (home-manager が ghq 規約のパスに配置)
-source ~/src/github.com/romkatv/zsh-defer/zsh-defer.plugin.zsh
-source ~/src/github.com/mroth/evalcache/evalcache.plugin.zsh
+# zsh-defer / evalcache と starship の prompt。store path やホストごとの profile のパスは
+# このファイルに書けないので、nix 側が生成したものを読む。
+source ~/.local/share/zsh/rc.zsh
 
 # PATH / FPATH の重複除去。/etc/zprofile の path_helper と下の brew shellenv が
 # 同じ entry を二重に積む。PATH のほうは path_helper 自身が潰すが、FPATH は
@@ -122,19 +122,6 @@ compdef cascp=scp
 
 # fzf に host 色の外枠と host 名のラベルは付けない。以前は付けていたが、装飾が多いわりに、
 # どの host かはシェルのプロンプトで足りる。
-
-# starship (cache のみ、プロンプト表示に必要なので defer 不可)
-# init は PATH で見つけた starship のパスを PROMPT に埋め込む。PATH 上に aqua の古い shim
-# (aqua は設定から消したパッケージの shim を消さない) が残っていると、毎プロンプト aqua-proxy
-# 経由になる。そこで PATH を home-manager の profile だけにして init を呼ぶ。キーも変わるので、
-# 古いキャッシュを各ホストで消して回る必要もない。
-# profile は .zshenv の hm-session-vars と同じ 2 か所 (module 組み込み / standalone)。
-for _starship in /etc/profiles/per-user/$USER/bin/starship $HOME/.nix-profile/bin/starship; do
-  [[ -x $_starship ]] || continue
-  _evalcache PATH=${_starship:h} $_starship init zsh
-  break
-done
-unset _starship
 
 # C-] で ghq の repo (worktree 含む) を選んで cd する。
 # Rex ではアプリの picker を使う init.lua の cd_repo が先に C-] を取るので、これは Rex 外の端末用。
