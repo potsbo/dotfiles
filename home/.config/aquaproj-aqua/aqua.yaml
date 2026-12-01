@@ -69,7 +69,7 @@ packages:
   - name: dlvhdr/gh-dash@v4.27.0
   - name: kitlangton/ghui@v0.9.1
     registry: local
-  - name: charmbracelet/glow@v3.0.0
+  - name: charmbracelet/glow@v3.1.0
   - name: openai/codex@rust-v0.172.0
   - name: yusukebe/ax@v0.1.25
     registry: local
