@@ -51,6 +51,7 @@ _:
       "tailscale-app"
       "chatgpt"
       "claude"
+      "devin-desktop"
       "pgadmin4"
       "plaud"
       # niri (Linux 側の WM) と同じスクロール型タイリングを macOS でも使うための試用。
