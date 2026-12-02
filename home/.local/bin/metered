@@ -1,0 +1,64 @@
+#!/usr/bin/env bash
+
+# いま外に出ている回線が、まとまった通信を控えるべきもの (従量課金、テザリング、
+# 低データモード) かを判定する。install が cache を流すかどうかに使う。
+#
+# 速度は測らない。測ること自体が通信を食い、出先の回線ほど値も揺れる。代わりに
+# OS がネットワークごとに持っている「節約すべき回線」の印を読む。アプリが通信を
+# 控える判断 (URLSession の allowsExpensiveNetworkAccess など) に使うのと同じ印。
+# 遅いだけの回線でも控えたいなら、その回線に印を付ける。OS がネットワークごとに覚える:
+#   macOS: システム設定 > Wi-Fi > (ネットワークの詳細) > 低データモード
+#   NixOS: nmcli connection modify <接続名> connection.metered yes
+#
+# 使い方: metered
+#   終了コード: 控えるべき回線なら 0 (理由を stdout に 1 行出す)。そうでなければ 1。
+#   印を読む手段が無い (NetworkManager の無い Linux) ときも 1。持ち出すホストは macOS か
+#   NixOS (全ホストで NM) なので、そこで止める理由が無い。
+
+set -u
+
+case "$(uname -s)" in
+Darwin)
+  # Network.framework の NWPath.isExpensive / isConstrained (低データモード) と同じものを
+  # ifconfig から読む。どちらも元は interface の flag (xnu の IFNET_IS_EXPENSIVE /
+  # IFNET_IS_CONSTRAINED) で、ifconfig -v は EXPENSIVE を eflags に、低データモードを
+  # 1 行目の constrained と xflags に出す。iPhone の Personal Hotspot は OS が自動で
+  # expensive にする。
+  # API を呼ぶ小さなバイナリにしないのは、darwin 向けのビルドを Linux の CI でも手元でも
+  # 試せないから。ifconfig のこの出力は network_cmds-696 / 726 / 741 で同じ。
+  # flag の名前を出すのは Apple の ifconfig だけなので、PATH に別実装 (inetutils など)
+  # が入っても拾わないよう絶対パスで呼ぶ。
+  is_metered_if() {
+    local out
+    out=$(/sbin/ifconfig -v "$1" 2>/dev/null) || return 1
+    if grep -Eq '[<,]EXPENSIVE[,>]' <<<"$out"; then
+      echo "$1 is expensive (cellular or Personal Hotspot)"
+    elif grep -Eq '[<,](ULTRA_)?CONSTRAINED[,>]| constrained$' <<<"$out"; then
+      echo "$1 is in Low Data Mode"
+    else
+      # VPN が default を持つと、tunnel の eflags には下の回線の印が載らない (xnu は
+      # delegate 側の印を別に持つ)。ifconfig が effective interface を出すならそちらを見る。
+      local delegate
+      delegate=$(awk '$1 == "effective" && $2 == "interface:" { print $3 }' <<<"$out")
+      [[ -n $delegate && $delegate != "$1" ]] && is_metered_if "$delegate"
+    fi
+  }
+  ifname=$(/sbin/route -n get default 2>/dev/null | awk '$1 == "interface:" { print $2 }')
+  [[ -n $ifname ]] && is_metered_if "$ifname"
+  ;;
+Linux)
+  # NetworkManager の Metered は primary connection の device のもの。NM 自身の推定
+  # (guessed) も含める: WWAN / Bluetooth、Android の DHCP option、Windows の hotspot が
+  # 出す IE から付く。iPhone の hotspot は推定されないので、接続に印を付けておく。
+  # 文言は翻訳されるので C ロケールで読む。
+  command -v nmcli >/dev/null || exit 1
+  state=$(LC_ALL=C nmcli -t -f METERED general 2>/dev/null) || exit 1
+  case $state in
+  yes*) echo "NetworkManager marks the connection metered ($state)" ;;
+  *) exit 1 ;;
+  esac
+  ;;
+*)
+  exit 1
+  ;;
+esac

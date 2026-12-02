@@ -10,6 +10,11 @@ Package management strategy is documented in `CLAUDE.md`.
 curl -fsSL https://raw.githubusercontent.com/potsbo/dotfiles/main/install | bash
 ```
 
+`install` は `rebuild` のあと `cache` で aqua や nvim の取得を前倒しする。回線が
+従量課金・テザリング・低データモードなら飛ばす (判定は `metered`)。遅いだけの回線でも
+飛ばしたいときは、その回線に印を付けておく: macOS は Wi-Fi の詳細で低データモード、
+NixOS は `nmcli connection modify <接続名> connection.metered yes`。
+
 ### GUI アプリ (macOS)
 
 Homebrew cask と Mac App Store のアプリは遅いので `rebuild` からは入れない。
