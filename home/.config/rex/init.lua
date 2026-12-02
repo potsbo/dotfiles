@@ -134,8 +134,7 @@ rex.action({
   end,
 })
 
--- ghq の repo を Rex の picker で選んで移る (docs/keymap.md E14)。Rex 外の端末では
--- .zshrc の _cd_repo (fzf) が同じキーを受ける。
+-- ghq の repo を Rex の picker で選んで移る (docs/keymap.md E14)。
 -- ghq は aqua 管理で Rex server の PATH に無いので、.zshenv が PATH を組む zsh 経由で呼ぶ。
 local function repo_items()
   local result = checked(rex.exec({ "zsh", "-c", "ghq list --full-path" }))

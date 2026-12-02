@@ -123,27 +123,6 @@ compdef cascp=scp
 # fzf に host 色の外枠と host 名のラベルは付けない。以前は付けていたが、装飾が多いわりに、
 # どの host かはシェルのプロンプトで足りる。
 
-# C-] で ghq の repo (worktree 含む) を選んで cd する。
-# Rex ではアプリの picker を使う init.lua の cd_repo が先に C-] を取るので、これは Rex 外の端末用。
-# cd を widget の中で直接せず BUFFER に積んで accept-line するのは、precmd
-# (direnv / starship) を通常のコマンドと同じく走らせるため。
-# 表示は ~/src/github.com/ を GitHub アイコン (nf-cod-github, U+EA84) に、他の $HOME 配下を
-# ~ に縮める。fzf には「表示 \t 実パス」を渡して表示列だけで検索させ、実パスを返させる。
-# アイコンは locale に依らないようバイト列で書く。
-_cd_repo() {
-  local dir
-  dir=$(ghq list --full-path | awk -v h="$HOME" -v gh=$'\356\252\204' '{
-    l = $0
-    if (index(l, h "/src/github.com/") == 1) l = gh " " substr(l, length(h "/src/github.com/") + 1)
-    else if (index(l, h "/") == 1) l = "~" substr(l, length(h) + 1)
-    print l "\t" $0
-  }' | fzf --prompt 'cd> ' --delimiter '\t' --with-nth 1 --accept-nth 2) || { zle reset-prompt; return }
-  BUFFER="cd ${(q)dir}"
-  zle accept-line
-}
-zle -N _cd_repo
-bindkey -M emacs "^]" _cd_repo
-
 # VSCode で emacs キーバインドを使うため
 bindkey -e
 
