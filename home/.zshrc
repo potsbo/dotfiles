@@ -48,6 +48,8 @@ zstyle ':completion:*' matcher-list 'm:{a-z}={A-Z}' # ignore case
 zstyle ':completion:*' ignore-parents parent pwd .. # don't complete current directory after ../
 zstyle ':completion:*:sudo:*' command-path /usr/local/sbin /usr/local/bin /usr/sbin /usr/bin /sbin /bin /usr/X11R6/bin # complete commands after sudo
 zstyle ':completion:*:processes' command 'ps x -o pid,s,args' # complete processes when using ps command
+# 候補が並んだら Tab で順送りするだけでなく、矢印 (と Ctrl+N/P/F/B) で選べるようにする。
+zstyle ':completion:*' menu select
 
 # Spell check
 setopt correct
@@ -56,6 +58,8 @@ setopt dvorak
 ###setting
 setopt no_beep
 setopt interactive_comments
+# Ctrl+S で端末の出力を止めない (docs/keymap.md E15)。
+setopt no_flow_control
 
 # history
 # HISTFILE / SAVEHIST / HISTSIZE はここで設定する: システムの /etc/zshrc (NixOS /
@@ -142,6 +146,14 @@ bindkey -e
 
 # Rex (iOS) は Ctrl+I を Tab (^I) でなく CSI u (ESC [105;5u) で送る。Tab と同じく補完にする
 bindkey -M emacs "^[[105;5u" expand-or-complete
+
+# 単語単位の移動・削除で / も区切りにする (docs/keymap.md E9・E11)。
+WORDCHARS=${WORDCHARS//\/}
+
+# 貼った URL を自動でクォートする。? や & を含む URL をそのまま貼ると、glob の no matches found や
+# バックグラウンド実行になる。引用符の中に貼ると '…' が文字として入るが、承知で素の位置に貼れるほうを取る。
+autoload -Uz bracketed-paste-url-magic
+zle -N bracketed-paste bracketed-paste-url-magic
 
 # ZLE の既定 clear-screen は clear 関数を通らないので、画面と activity の消去を共有する。
 _clear_screen_and_activity() {
