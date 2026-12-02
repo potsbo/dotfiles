@@ -24,7 +24,7 @@ packages:
   - name: sharkdp/bat@v0.27.0
   - name: jqlang/jq@jq-1.8.2
   - name: direnv/direnv@v2.38.2
-  - name: neovim/neovim@v0.12.6
+  - name: neovim/neovim@v0.12.7
   - name: mikefarah/yq@v4.54.3
   - name: YS-L/csvlens@v0.15.1
   - name: golang/go@go1.27.4
