@@ -60,18 +60,6 @@ rex.action({
   end,
 })
 
--- 作った直後に名前を聞く (docs/keymap.md A10)。閉じれば自動の名前で残る。必須にするには
--- session.create を自前で呼ぶことになり、作る先のホストや最初の window を既定と揃える手間が増える。
--- メニューやパレットの New Session と ⌥⌘N (on_host) は聞かないまま。
-rex.action({
-  name = "new_session",
-  title = "New Session and Rename",
-  run = function()
-    rex.client.queue("session.new")
-    rex.client.queue("session.rename")
-  end,
-})
-
 -- 入力を待っている pane を巡る (docs/keymap.md A11)。状態は Claude Code などが
 -- OSC 7501 で報告したもの。blocked (許可・質問待ち) を done (返答を読む番) より先に、
 -- 同じ状態の中では新しく待ち始めた順 (stack) に並べ、今の pane の次 (または前) へ移る。
@@ -238,8 +226,81 @@ rex.set("resume.trust.nvim", {
   command = { "nvim", "-S", rex.match.under("~/.local/state/nvim/resume") },
 })
 
+-- 報告しない program も、前面で動いていたときのコマンドラインのまま起こし直す (detect)。
+-- 起動し直せば元に戻る、状態を持たないものに限る。
+-- 引数の有無を 1 つの rule では表せない (command は語ごとに一致が要る) ので、形ごとに rule を分ける。
+-- 入れていないもの:
+-- - watch / viddy / task / uv run / npx: 渡したコマンドを走らせるので、引数を any で受けると何でも
+--   起こし直すことになる。
+-- - man / bat: pager を子として開くので、前面の less が親の下で動き、Rex は戻さない。
+-- - bandwhich / trip: sudo の下で動かすもので、Rex は戻さない。
+-- - codex: 自分で報告するようになる見込みがある (OSC 7501 には素早く追随してきた)。報告すれば Rex が
+--   持っている rule (codex resume <uuid>) で戻る。detect で起こすと会話は戻らず、新しい会話になる。
+local any_path = rex.match.under("/")
+local detect_rules = {
+  btop = { command = { "btop" } },
+  top = { command = { "top" } },
+  htop = { command = { "htop" } },
+  macmon = { command = { "macmon" } },
+  -- 自分で報告するのは当面待てない。maintainer は Rex 以外の端末 (ghostty) が対応するまで入れないと
+  -- 言っている: https://github.com/jesseduffield/lazygit/issues/6251
+  lazygit = { command = { "lazygit" } },
+  -- bubbletea は v2.2.0 で報告に対応したが、使う側が報告するコマンドを渡さないと送らない。
+  -- glow も gh-dash も v2.0 のままで、対応の issue も無い: https://github.com/charmbracelet/bubbletea/pull/1908
+  glow = { command = { "glow" } },
+  ["gh-dash"] = { command = { "gh-dash" } },
+  -- opentui の対応は外部からの PR で、review も付いていない。入っても使う側が呼ばないと送らない:
+  -- https://github.com/anomalyco/opentui/pull/2213
+  ghui = { command = { "ghui" } },
+  ["hunk-diff"] = { command = { "hunk", "diff" }, flags = { ["--staged"] = "keep" } },
+  ["hunk-diff-target"] = { command = { "hunk", "diff", rex.match.any } },
+  ["hunk-show"] = { command = { "hunk", "show" } },
+  ["hunk-log"] = { command = { "hunk", "log" } },
+  ["hunk-open"] = { command = { "hunk", "open", any_path } },
+  tuicr = { command = { "tuicr" } },
+  ncdu = { command = { "ncdu" } },
+  ["ncdu-path"] = { command = { "ncdu", any_path } },
+  yazi = { command = { "yazi" } },
+  ["yazi-path"] = { command = { "yazi", any_path } },
+  leaf = { command = { "leaf" } },
+  ["leaf-path"] = { command = { "leaf", any_path } },
+  ["csvlens-path"] = { command = { "csvlens", any_path } },
+  ["jnv-path"] = { command = { "jnv", any_path } },
+  ["less-path"] = {
+    command = { "less", any_path },
+    flags = { ["-R"] = "keep", ["-S"] = "keep", ["-N"] = "keep", ["-i"] = "keep" },
+  },
+  ["tail-path"] = {
+    command = { "tail", any_path },
+    flags = { ["-f"] = "keep", ["-F"] = "keep", ["-n"] = { "keep", values = 1 } },
+  },
+  -- -f が無いと pager (less) を子として開くので、戻るのは -f で流しているものだけになる。
+  journalctl = {
+    command = { "journalctl" },
+    flags = {
+      ["-f"] = "keep",
+      ["--follow"] = "keep",
+      ["--user"] = "keep",
+      ["-u"] = { "keep", values = 1 },
+      ["--unit"] = { "keep", values = 1 },
+      ["-n"] = { "keep", values = 1 },
+      ["-p"] = { "keep", values = 1 },
+      ["-o"] = { "keep", values = 1 },
+      ["-b"] = { "keep", values = "optional" },
+      ["-k"] = "keep",
+    },
+  },
+  gping = { command = { "gping", rex.match.any } },
+  node = { command = { "node" } },
+  deno = { command = { "deno" } },
+  ["npm-run-dev"] = { command = { "npm run dev" }, run = { "npm", "run", "dev" }, dir = "~/src" },
+}
+for name, rule in pairs(detect_rules) do
+  rule.detect = true
+  rex.set("resume.trust." .. name, rule)
+end
+
 rex.bind("ctrl+]", "cd_repo")
-rex.bind("cmd+n", "new_session")
 rex.bind("shift+cmd+n", "cwd_float")
 rex.bind("cmd+d", "cwd_split", { direction = "right" })
 rex.bind("shift+cmd+d", "cwd_split", { direction = "down" })

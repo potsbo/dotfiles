@@ -24,7 +24,7 @@ packages:
   - name: sharkdp/bat@v0.27.0
   - name: jqlang/jq@jq-1.8.2
   - name: direnv/direnv@v2.38.2
-  - name: neovim/neovim@v0.12.6
+  - name: neovim/neovim@v0.12.7
   - name: mikefarah/yq@v4.54.3
   - name: YS-L/csvlens@v0.15.1
   - name: golang/go@go1.27.4
@@ -37,15 +37,15 @@ packages:
   - name: sharkdp/fd@v10.5.2
   - name: jesseduffield/lazygit@v0.66.3
   - name: go-task/task@v3.54.0
-  - name: aws/aws-cli@2.42.6
-  - name: astral-sh/uv@0.13.10
+  - name: aws/aws-cli@2.43.1
+  - name: astral-sh/uv@0.13.12
   - name: johnkerl/miller@v6.23.1
   - name: tldr-pages/tlrc@v1.13.1
   - name: k1LoW/git-wt@v0.30.0
   - name: k1LoW/roots@v0.4.2
   - name: ajeetdsouza/zoxide@v0.10.0
-  - name: github/copilot-cli@v1.0.117
-  - name: anthropics/claude-code@v2.1.332
+  - name: github/copilot-cli@v1.0.118
+  - name: anthropics/claude-code@v2.1.334
   - name: aristocratos/btop@v1.4.8
   - name: ynqa/jnv@v0.7.1
   - name: theseus-rs/postgresql-binaries@19.0.0
@@ -64,12 +64,12 @@ packages:
   - name: sharkdp/hyperfine@v2.0.0
   - name: imsnif/bandwhich@v0.23.1
   # Not in aqua-registry; defined via the local registry below. Apple Silicon only.
-  - name: vladkens/macmon@v0.12.1
+  - name: vladkens/macmon@v0.12.2
     registry: local
-  - name: dlvhdr/gh-dash@v4.26.3
+  - name: dlvhdr/gh-dash@v4.27.0
   - name: kitlangton/ghui@v0.9.1
     registry: local
-  - name: charmbracelet/glow@v3.0.0
+  - name: charmbracelet/glow@v3.1.0
   - name: openai/codex@rust-v0.172.0
   - name: yusukebe/ax@v0.1.25
     registry: local
@@ -84,7 +84,7 @@ packages:
     registry: local
   - name: agavra/tuicr@v0.30.0
     registry: local
-  - name: DeepanshuMishraa/leaf@v0.19.3
+  - name: DeepanshuMishraa/leaf@v0.19.4
     registry: local
   - name: zzjcool/krd@v0.3.0
     registry: local

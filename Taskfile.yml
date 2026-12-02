@@ -11,17 +11,11 @@ vars:
     sh: git ls-files '*.nix' | grep -v hardware-configuration.nix
   SHELL_FILES:
     sh: git ls-files | while read -r f; do head -1 "$f" 2>/dev/null | grep -qE '^#!.*\b(ba)?sh\b' && echo "$f"; done
-  # eval 中の warning のうち、flake input の中から出るもの。nix の warning は message しか
-  # 出さず出所が分からないので、文面で除外する。upstream で出なくなったら消す。
-  #
-  # services.rex の warning は rex の home-manager module が enable 時に無条件で出す
-  # (linger を促す文面)。linger は modules/nixos/common.nix で有効化済みで、消す口が無い。
-  #
-  # "You are using" は home-manager の release check (Home Manager 26.11 と Nixpkgs 27.05)。
-  # nixos-unstable が 27.05 に上がったが home-manager master がまだ 26.11 のまま
-  # (2026-11-29 時点)。master が上がって lock に入ったら消す。
-  # enableNixpkgsReleaseCheck = false にしないのは、将来の本当の不一致まで隠れるから。
-  EVAL_WARN_IGNORE: 'services\.rex: the Rex server runs as a systemd user service|profile: You are using$'
+  # eval 中の warning のうち、flake input の中から出るもの (ERE を | で並べる)。nix の warning は
+  # message しか出さず出所が分からないので、文面で除外する。足すときは理由をここに書き、
+  # upstream で出なくなったら消す。
+  # 空のときは除外の grep ごと飛ばす。grep -Ev '' は全行に一致し、warning を全部落とすから。
+  EVAL_WARN_IGNORE: ''
 # pkgs/ の crate の task は、それぞれのディレクトリの Taskfile に置く。
 includes:
   cascp:
@@ -66,14 +60,14 @@ tasks:
       - for: { var: ATTRS }
         cmd: |
           warn=$(nix eval --raw '.#{{.ITEM}}.drvPath' 2>&1 >/dev/null) || { printf '%s\n' "$warn" >&2; exit 1; }
-          left=$(printf '%s' "$warn" | grep 'evaluation warning' | grep -Ev '{{.EVAL_WARN_IGNORE}}' || true)
+          left=$(printf '%s' "$warn" | grep 'evaluation warning'{{if .EVAL_WARN_IGNORE}} | grep -Ev '{{.EVAL_WARN_IGNORE}}'{{end}} || true)
           [ -z "$left" ] || { printf '%s\n' "$left" >&2; exit 1; }
 
   flake-check:
     cmds:
       - |
         warn=$(nix flake check --no-build 2>&1 >/dev/null) || { printf '%s\n' "$warn" >&2; exit 1; }
-        left=$(printf '%s' "$warn" | grep 'evaluation warning' | grep -Ev '{{.EVAL_WARN_IGNORE}}' || true)
+        left=$(printf '%s' "$warn" | grep 'evaluation warning'{{if .EVAL_WARN_IGNORE}} | grep -Ev '{{.EVAL_WARN_IGNORE}}'{{end}} || true)
         [ -z "$left" ] || { printf '%s\n' "$left" >&2; exit 1; }
 
   actionlint:
