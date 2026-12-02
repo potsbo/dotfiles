@@ -40,7 +40,7 @@
       palette = import ./lib/palette.nix;
 
       # ホスト一覧はここだけ。nixos / darwin / home の各 configuration、
-      # シェル側の host-color (modules/home-manager/hosts.nix) は
+      # ~/.ssh/config (modules/home-manager/hosts.nix) は
       # すべてここから導出する。
       #
       # 既定値は持たず、各ホストで全キーを書き下す。省略可能にすると既定値の埋めが
@@ -99,7 +99,6 @@
         accentColor = hosts.${hostname}.color;
         # accent の上に乗せる文字色。accent が暗いホストだけ fg で白を指定する。
         accentFgColor = hosts.${hostname}.fg or palette.black;
-        defaultColor = palette.gray;
       };
 
       # manage = system では home-manager を NixOS / nix-darwin のモジュールとして組み込む。

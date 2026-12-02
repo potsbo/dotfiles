@@ -1,22 +1,8 @@
-# flake.nix の hosts 一覧から、シェル側が使うホスト情報を生やす。
-#   host-color <host>  ホストに割り当てた色 ("#rrggbb")。zsh の fzf 枠が使う
-#   ~/.ssh/config      全ホストの Host ブロック。hosts に足せば ssh 先としても勝手に増える
-# 短い名前で照合するので "blizzard" も "blizzard.local" も同じ結果になる。
-{ pkgs, lib, hosts, defaultColor, ... }:
+# flake.nix の hosts 一覧から ~/.ssh/config の Host ブロックを生やす。
+# hosts に足せば ssh 先としても勝手に増える。
+{ pkgs, lib, hosts, ... }:
 
-let
-  caseLines = f: lib.concatStringsSep "\n" (lib.mapAttrsToList (name: h: "  ${name}) ${f h} ;;") hosts);
-
-  host-color = pkgs.writeShellScriptBin "host-color" ''
-    case "''${1%%.*}" in
-    ${caseLines (h: "echo '${h.color}'")}
-      *) echo '${defaultColor}' ;;
-    esac
-  '';
-in
 {
-  home.packages = [ host-color ];
-
   programs.ssh = {
     enable = true;
     # ssh 本体は OS のものを使う。macOS の ssh だけが UseKeychain を知っていて、
