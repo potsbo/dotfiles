@@ -4,9 +4,12 @@
 # このファイルに書けないので、nix 側が生成したものを読む。
 source ~/.local/share/zsh/rc.zsh
 
-# PATH / FPATH の重複除去。/etc/zprofile の path_helper と下の brew shellenv が
-# 同じ entry を二重に積む。PATH のほうは path_helper 自身が潰すが、FPATH は
-# 誰も潰さず 26 件のうち半分が重複していた。
+# PATH / FPATH の重複除去。重複は OS ごとに別の経路で積まれる:
+# - Mac: /etc/zprofile の path_helper と下の brew shellenv が同じ entry を二重に積む。
+#   PATH のほうは path_helper 自身が潰すが、FPATH は誰も潰さず 26 件のうち半分が重複していた。
+# - 両方: .zshenv は PATH に無条件で前置するので、zsh の中で zsh を起動するたびに積み増す。
+# - NixOS: NIX_PROFILES に ~/.local/state/nix/profile が 2 回入っていて、/etc/zshenv が
+#   同じ 3 ディレクトリを FPATH に 2 回足す。
 typeset -U path fpath
 
 # brew
@@ -31,14 +34,16 @@ if [ -d "/opt/homebrew" ]; then
   unset _brew_key
 fi
 
-# zsh が書き込む XDG ディレクトリ（history / zcompdump の親）を用意
-mkdir -p "$XDG_STATE_HOME/zsh" "$XDG_CACHE_HOME/zsh"
-
 # compinit: zsh 補完システムの初期化
 # -C: キャッシュを使用し compaudit をスキップ（0.4秒→0.02秒）
 # -d: zcompdump を XDG_CACHE_HOME 配下へ（$HOME を汚さない）
 # 新しい補完を追加した時は `compinit` を手動実行してキャッシュ再生成
-autoload -Uz compinit && compinit -C -d "$XDG_CACHE_HOME/zsh/zcompdump-$ZSH_VERSION"
+# 親ディレクトリは zsh が作らず、無いと dump を書けないまま黙って毎回フルの初期化になる。
+# home-manager で一度だけ作る形にしないのは、XDG の cache はいつ消してもよい場所だから。
+_zcompdump="$XDG_CACHE_HOME/zsh/zcompdump-$ZSH_VERSION"
+[[ -d ${_zcompdump:h} ]] || mkdir -p "${_zcompdump:h}"
+autoload -Uz compinit && compinit -C -d "$_zcompdump"
+unset _zcompdump
 zstyle ':completion:*' matcher-list 'm:{a-z}={A-Z}' # ignore case
 zstyle ':completion:*' ignore-parents parent pwd .. # don't complete current directory after ../
 zstyle ':completion:*:sudo:*' command-path /usr/local/sbin /usr/local/bin /usr/sbin /usr/bin /sbin /bin /usr/X11R6/bin # complete commands after sudo
@@ -56,13 +61,22 @@ setopt interactive_comments
 # HISTFILE / SAVEHIST / HISTSIZE はここで設定する: システムの /etc/zshrc (NixOS /
 # nix-darwin の生成物) が user .zshenv の後・この .zshrc の前に HISTFILE=$HOME/.zsh_history と
 # SAVEHIST=HISTSIZE=2000 を代入してくるため、zshenv では負ける。
-export HISTFILE="$XDG_STATE_HOME/zsh/history"
+# export しない。子の対話 bash が同じファイルを自分の履歴として読み、起動時に HISTFILESIZE
+# (既定 500 行) まで切り詰める。export していた間に、zsh 形式でない行が混ざり古い履歴が消えていた。
+# 親ディレクトリは zsh が作らず、無いと終了時に書けない (locking failed)。
+HISTFILE="$XDG_STATE_HOME/zsh/history"
+[[ -d ${HISTFILE:h} ]] || mkdir -p "${HISTFILE:h}"
 SAVEHIST=100000
 HISTSIZE=100000
+# inc_append_history / inc_append_history_time は立てない。share_history と排他 (zshoptions) で、
+# 3 つとも立てていたときは share_history が勝ち、_time で残るはずの所要時間は入っていなかった。
 setopt append_history
 setopt share_history
-setopt inc_append_history
-setopt inc_append_history_time
+# 先頭に空白を付けたコマンドは残さない。秘密を含む行を打つときの逃げ道で、share_history だと
+# 残せば全 pane に広がる。
+setopt hist_ignore_space
+# 空白の違いだけの行を hist_ignore_all_dups で同じ行として扱わせる。
+setopt hist_reduce_blanks
 setopt hist_ignore_all_dups
 unsetopt hist_no_store
 unsetopt hist_ignore_dups
