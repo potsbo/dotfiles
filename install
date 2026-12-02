@@ -19,7 +19,7 @@ else
   c_verb='' c_head='' c_reset=''
 fi
 step() { printf '%s%12s%s %s\n' "$c_verb" "$1" "$c_reset" "${*:2}" >&2; }
-# 3 段 (bootstrap / rebuild / doctor) の境目。doctor は missing を並べるので、
+# 段 (bootstrap / rebuild / cache / doctor) の境目。doctor は missing を並べるので、
 # 見出しが無いと直前の rebuild が失敗したように見える。
 section() { printf '\n%s%s%s\n' "$c_head" "$1" "$c_reset" >&2; }
 
@@ -60,6 +60,19 @@ step Found "repo ${DOTPATH/#$HOME/\~}"
 section rebuild
 # 初回は PATH に乗っていないのでフルパスで呼ぶ。
 "${DOTPATH}/home/.local/bin/rebuild"
+
+# rebuild が遅延のまま残した取得 (aqua の実体、nvim の plugin など) を前倒しする。
+# 出先のテザリングや低データモードの回線では、まとまった通信になるので飛ばす。
+# cache は repo の中で叩くとその repo の依存まで取るので、どこから install しても同じに
+# なるよう $HOME で走らせる。PATH は下の doctor と同じ理由で zsh 越しに組む。
+# stdin を切るのは、curl | bash ではこのスクリプトの残りが stdin で、子が読むと食われるから。
+# 前倒しが無くても各ツールが初回に取りに行くだけなので、失敗は install の失敗にしない。
+section cache
+if reason=$("${DOTPATH}/home/.local/bin/metered"); then
+  step Skipped "${reason}; run \`cache\` later on another network"
+else
+  (cd ~ && zsh -c cache </dev/null) || true
+fi
 
 # 宣言で揃わない手作業 (ログイン、鍵) が何個残っているかを最後に見せる。
 # doctor は gh や gcloud を PATH から探すが、このシェルの PATH は switch 前のまま
