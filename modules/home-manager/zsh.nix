@@ -28,34 +28,6 @@ let
   # store path だと、starship を上げた後に GC で古い世代が消えたとき、それより前から開いている
   # シェルの prompt が壊れる。profile のパスは世代をまたいで生きている。
   profileBin = "${config.home.profileDirectory}/bin";
-
-  # Linux に Homebrew は無いので、実行時に調べず darwin の rc.zsh にだけ入れる。
-  brewShellenv = lib.optionalString pkgs.stdenv.hostPlatform.isDarwin ''
-    # brew
-    # `brew shellenv` を毎回呼ぶと 84ms かかる (brew 本体が bash の大きなスクリプトで、
-    # さらに出力の中で /usr/libexec/path_helper を fork する)。出力をキャッシュする。
-    #
-    # 素の evalcache ではキャッシュが古くなっても気づけない。キャッシュキーがコマンド
-    # 文字列だけなので、Homebrew 側が出力を変えても無効化されない。そこで出力を決める
-    # ファイルの mtime を引数に混ぜてキーにする。evalcache は NAME=VALUE も含めて
-    # ハッシュを取るので、Homebrew が更新されればキーが変わって勝手に取り直す。
-    # 一度手で展開した値を置く案もあったが、ずれを doctor で人が確認する形になるので
-    # やめた (25ms の差より、同期が自動で保たれるほうを取る)。
-    #
-    # PATH= を前置するのは brew の no-op 対策。PATH の先頭が既に homebrew だと
-    # brew は「設定済み」と判断して何も出力せず、空のキャッシュができる。マルチプレクサの
-    # pane のように親から環境を継いだシェルで実際に起きる。
-    #
-    # darwin でも /opt/homebrew の有無は見る。nix-darwin は Homebrew 本体を入れないので、
-    # 入れる前の Mac でもシェルが起動できるように。
-    if [ -d "/opt/homebrew" ]; then
-      zmodload -F zsh/stat b:zstat
-      # zstat は + オプションを 1 つしか取らないので mtime だけ。更新されれば必ず動く。
-      zstat -A _brew_key +mtime /opt/homebrew/Library/Homebrew/cmd/shellenv.sh /opt/homebrew/etc/paths
-      _evalcache BREW_SHELLENV="''${(j:-:)_brew_key}" PATH=/usr/bin:/bin /opt/homebrew/bin/brew shellenv zsh
-      unset _brew_key
-    fi
-  '';
 in
 {
   # starship は aqua でなく nix で入れる。プロンプト 1 回で 2 回 (左右)、起動時はさらに 1 回
@@ -89,8 +61,6 @@ in
         # そのままだと右 prompt が空にされる。
         RPS1=
         _evalcache PATH=${profileBin} ${profileBin}/starship init zsh
-
-        ${brewShellenv}
       '';
       checkPhase = ''
         ${pkgs.zsh}/bin/zsh -fc 'for p in "$@"; do source "$p" || exit 1; done; whence zsh-defer _evalcache >/dev/null' \

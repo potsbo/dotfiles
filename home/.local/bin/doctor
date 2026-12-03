@@ -203,8 +203,8 @@ if [[ $os == Darwin ]]; then
   # uid が宣言と違うと nix-darwin は警告だけ出して UserShell を書かない (darwin/default.nix)。
   login_shell_is_nix() { dscl . -read "/Users/$USER" UserShell | grep -q ' /run/current-system/sw/bin/zsh$'; }
   check "login shell (nix zsh)" "match uid in modules/darwin/default.nix to id -u, then rebuild" login_shell_is_nix
-  # GUI アプリは rebuild から切り離してある。brew と mas は apps が使う。
-  check "homebrew" "apps" command -v brew
+  # brew 本体は rebuild が置く (nix-homebrew)。mas は apps が入れる。
+  check "homebrew" "rebuild" command -v brew
   check "app store" "sign in to App Store" mas account
 fi
 

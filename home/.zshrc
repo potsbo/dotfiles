@@ -5,8 +5,9 @@
 source ~/.local/share/zsh/rc.zsh
 
 # PATH / FPATH の重複除去。重複は OS ごとに別の経路で積まれる:
-# - Mac: /etc/zprofile の path_helper と rc.zsh の brew shellenv が同じ entry を二重に積む。
-#   brew はここより先に走るが、typeset -U はそれまでに積まれた重複も潰す。
+# - Mac: /etc/zprofile の path_helper と /etc/zshrc の brew shellenv (nix-homebrew) が
+#   同じ entry を二重に積む。brew はここより先に走るが、typeset -U はそれまでに積まれた
+#   重複も潰す。
 #   PATH のほうは path_helper 自身が潰すが、FPATH は誰も潰さず 26 件のうち半分が重複していた。
 # - 両方: .zshenv は PATH に無条件で前置するので、zsh の中で zsh を起動するたびに積み増す。
 # - NixOS: NIX_PROFILES に ~/.local/state/nix/profile が 2 回入っていて、/etc/zshenv が

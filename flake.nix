@@ -31,9 +31,14 @@
       url = "github:nix-community/disko";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    # Homebrew 本体を nix-darwin の activation で置く。brew の版は nix-homebrew 自身の
+    # lock (brew-src) に従い、lockFileMaintenance で上がる。brew-src を follows で
+    # 差し替えないのは、nix-homebrew が `brew --version` に出す版を自分の flake.lock の
+    # ref から埋め込むため。差し替えると表示の版が実体とずれる。
+    nix-homebrew.url = "github:zhaofengli/nix-homebrew";
   };
 
-  outputs = { nixpkgs, home-manager, nix-darwin, xremap-flake, disko, dms, rex, ... }:
+  outputs = { nixpkgs, home-manager, nix-darwin, nix-homebrew, xremap-flake, disko, dms, rex, ... }:
     let
       inherit (nixpkgs) lib;
 
@@ -156,6 +161,7 @@
         specialArgs = { inherit user hosts hostname; };
         modules = [
           { networking.hostName = hostname; }
+          nix-homebrew.darwinModules.nix-homebrew
           ./modules/darwin
           ./modules/certificate-trust.nix
           ./modules/nix-daemon.nix
@@ -167,7 +173,8 @@
     {
       nixosConfigurations = lib.mapAttrs mkNixos (hostsWith "system" "nixos");
 
-      # `<host>` は Homebrew / Mac App Store を含まない軽い構成 (`rebuild` コマンド)。
+      # `<host>` は Homebrew のアプリ / Mac App Store を含まない軽い構成 (`rebuild` コマンド)。
+      # brew 本体は symlink を張るだけで速いので、こちらで置く。
       # `<host>-apps` は GUI アプリまで含む重い構成 (`apps` コマンド)。
       darwinConfigurations = lib.concatMapAttrs
         (name: h: {

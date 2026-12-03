@@ -36,6 +36,24 @@
     enableBashCompletion = false;
   };
 
+  # Homebrew 本体 (/opt/homebrew)。入れるアプリは apps.nix で、`apps` でだけ揃える。
+  # 公式 install.sh を curl で流す代わりに、版を flake.lock で固定して置く。
+  nix-homebrew = {
+    enable = true;
+    inherit user;
+    # 公式 install.sh で入れた既存の /opt/homebrew を引き取る。消えるのは brew 自身の
+    # git checkout だけで、Cellar / Caskroom に入れたものは残る。
+    autoMigrate = true;
+    # 既定値だが、false にしない理由を残すために書く。false にすると formula / cask の
+    # 定義を API でなく tap から読むようになり、homebrew-core / homebrew-cask の巨大な
+    # repo を flake input として持つことになる。
+    mutableTaps = true;
+    # 既定値だが、キャッシュしない理由を残すために書く。/etc/zshrc で毎回 `brew shellenv`
+    # を呼ぶ (21ms)。以前は evalcache でキャッシュしていたが、brew の更新を拾うキャッシュキーを
+    # 自前で保守することになる。版を flake.lock で固定した今、21ms はそれに見合わない。
+    enableZshIntegration = true;
+  };
+
   environment.etc."sudoers.d/${user}".text = ''
     ${user} ALL=(ALL) NOPASSWD: ALL
   '';

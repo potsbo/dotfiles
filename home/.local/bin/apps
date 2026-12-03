@@ -40,17 +40,6 @@ if ! nix eval --extra-experimental-features 'nix-command flakes' \
   exit 1
 fi
 
-# nix-darwin の homebrew module は brew 本体を自前では入れない
-if ! command -v brew >/dev/null 2>&1; then
-  echo "== homebrew =="
-  # インストーラを取りに行く curl 自体が副作用なので run は使わない
-  echo "+ install homebrew"
-  if [ "$DRY_RUN" != 1 ]; then
-    NONINTERACTIVE=1 /bin/bash -c \
-      "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
-  fi
-fi
-
 echo "== nix-darwin (${HOSTNAME}-apps) =="
 run sudo -H nix --extra-experimental-features 'nix-command flakes' \
   run "${DOTPATH}" -- switch --flake "${DOTPATH}#${HOSTNAME}-apps" --verbose
