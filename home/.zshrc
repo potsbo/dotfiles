@@ -5,34 +5,13 @@
 source ~/.local/share/zsh/rc.zsh
 
 # PATH / FPATH の重複除去。重複は OS ごとに別の経路で積まれる:
-# - Mac: /etc/zprofile の path_helper と下の brew shellenv が同じ entry を二重に積む。
+# - Mac: /etc/zprofile の path_helper と rc.zsh の brew shellenv が同じ entry を二重に積む。
+#   brew はここより先に走るが、typeset -U はそれまでに積まれた重複も潰す。
 #   PATH のほうは path_helper 自身が潰すが、FPATH は誰も潰さず 26 件のうち半分が重複していた。
 # - 両方: .zshenv は PATH に無条件で前置するので、zsh の中で zsh を起動するたびに積み増す。
 # - NixOS: NIX_PROFILES に ~/.local/state/nix/profile が 2 回入っていて、/etc/zshenv が
 #   同じ 3 ディレクトリを FPATH に 2 回足す。
 typeset -U path fpath
-
-# brew
-# `brew shellenv` を毎回呼ぶと 84ms かかる (brew 本体が bash の大きなスクリプトで、
-# さらに出力の中で /usr/libexec/path_helper を fork する)。出力をキャッシュする。
-#
-# 素の evalcache ではキャッシュが古くなっても気づけない。キャッシュキーがコマンド
-# 文字列だけなので、Homebrew 側が出力を変えても無効化されない。そこで出力を決める
-# ファイルの mtime を引数に混ぜてキーにする。evalcache は NAME=VALUE も含めて
-# ハッシュを取るので、Homebrew が更新されればキーが変わって勝手に取り直す。
-# 一度手で展開した値を置く案もあったが、ずれを doctor で人が確認する形になるので
-# やめた (25ms の差より、同期が自動で保たれるほうを取る)。
-#
-# PATH= を前置するのは brew の no-op 対策。PATH の先頭が既に homebrew だと
-# brew は「設定済み」と判断して何も出力せず、空のキャッシュができる。マルチプレクサの
-# pane のように親から環境を継いだシェルで実際に起きる。
-if [ -d "/opt/homebrew" ]; then
-  zmodload -F zsh/stat b:zstat
-  # zstat は + オプションを 1 つしか取らないので mtime だけ。更新されれば必ず動く。
-  zstat -A _brew_key +mtime /opt/homebrew/Library/Homebrew/cmd/shellenv.sh /opt/homebrew/etc/paths
-  _evalcache BREW_SHELLENV="${(j:-:)_brew_key}" PATH=/usr/bin:/bin /opt/homebrew/bin/brew shellenv zsh
-  unset _brew_key
-fi
 
 # compinit: zsh 補完システムの初期化
 # -C: キャッシュを使用し compaudit をスキップ（0.4秒→0.02秒）
