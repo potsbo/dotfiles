@@ -17,11 +17,27 @@
     # エージェントでも) が生成元と逃げ道にたどり着けるよう、先頭に書いておく。
     # home-manager に見出し用の口はないので、コメント行を directive の名前として流す。
     # extraOptionOverrides だけが Include や Host ブロックより前に出る。
-    extraOptionOverrides."#" = [
-      "このファイルは home-manager が modules/home-manager/hosts.nix から生成している。"
-      "nix store への symlink なので手では編集できない。設定を足すならそちらを直して ./install。"
-      "このマシンだけの一時的な設定は ~/.ssh/config.d/ に置けば下の Include で読まれる。"
-    ];
+    extraOptionOverrides = {
+      "#" = [
+        "このファイルは home-manager が modules/home-manager/hosts.nix から生成している。"
+        "nix store への symlink なので手では編集できない。設定を足すならそちらを直して ./install。"
+        "このマシンだけの一時的な設定は ~/.ssh/config.d/ に置けば下の Include で読まれる。"
+      ];
+    } // lib.optionalAttrs pkgs.stdenv.hostPlatform.isDarwin {
+      # macOS の ssh は Apple の /etc/ssh/crypto.conf が `KexAlgorithms ^ecdh-sha2-nistp256`
+      # で ECDH を先頭に置くので、相手が耐量子のハイブリッド鍵交換を出していても (GitHub が
+      # そう) ECDH で繋がる。ssh_config は最初に読んだ値が勝ち、~/.ssh/config は /etc/ssh より
+      # 先に読まれるので、ここで置けば Apple の並びは丸ごと使われなくなる。
+      #
+      # ssh は知らない鍵交換名が 1 つでもあると、Host / Match の中に置いても設定の読み込みで
+      # 止まり、どこにも繋がらなくなる。mlkem768x25519-sha256 は OpenSSH 9.9 から。macOS 26 の
+      # ssh は 10.0p2 以降 (Apple のソース配布 OpenSSH-354.* の時期から推定) で両方知っているが、
+      # 9.8p1 だった macOS 15 初期の ssh では全接続が止まる。古い Mac を足すなら先に `ssh -Q kex`。
+      #
+      # Linux には入れない。nix の OpenSSH は既定ですでに耐量子が先頭で得るものがなく、
+      # graniteridge のように OS の ssh の版をこちらで決められないホストを止める危険だけが残る。
+      KexAlgorithms = "^mlkem768x25519-sha256,sntrup761x25519-sha512@openssh.com";
+    };
 
     settings =
       lib.mapAttrs
