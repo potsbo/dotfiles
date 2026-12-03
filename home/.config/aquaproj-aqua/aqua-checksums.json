@@ -481,23 +481,23 @@
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/github/copilot-cli/v1.0.118/copilot-darwin-arm64.tar.gz",
-      "checksum": "F7368A2A2142B174A5D9CC8B400AFF124032A03399FCD19AE0379EC9E8C3CA9E",
+      "id": "github_release/github.com/github/copilot-cli/v1.0.119/copilot-darwin-arm64.tar.gz",
+      "checksum": "82190F6EF0B302002A32D3EDBE9346E37920DA3792B54F739A1EB0B49F726BB0",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/github/copilot-cli/v1.0.118/copilot-darwin-x64.tar.gz",
-      "checksum": "D8617301841898519AB6C7501CF46956A6E6A003178A82D1D2918A93A150447A",
+      "id": "github_release/github.com/github/copilot-cli/v1.0.119/copilot-darwin-x64.tar.gz",
+      "checksum": "04DB1C218D12DC13B6066ED3075430BAF6600A6EFC7F2B1102E60FAFB05FB1CA",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/github/copilot-cli/v1.0.118/copilot-linux-arm64.tar.gz",
-      "checksum": "1B61F524955F48A1DD1F7DD5D4A50483D24F21904E3A95E60DF3A0BE318EEB6C",
+      "id": "github_release/github.com/github/copilot-cli/v1.0.119/copilot-linux-arm64.tar.gz",
+      "checksum": "E4559593BE2846F894187AD960C31198816273307C3A8A7CD7800452EFCED5DF",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/github/copilot-cli/v1.0.118/copilot-linux-x64.tar.gz",
-      "checksum": "71D6821A726F2ED911A5FAECF5F8B26E9A288A6D31A8D6DFEAE404177C3A33D7",
+      "id": "github_release/github.com/github/copilot-cli/v1.0.119/copilot-linux-x64.tar.gz",
+      "checksum": "196E9265E0CC37308C99B9286244833BDC82DB572284595B2FF08969FA745FCE",
       "algorithm": "sha256"
     },
     {
@@ -541,23 +541,23 @@
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/jesseduffield/lazygit/v0.66.3/lazygit_0.66.3_darwin_arm64.tar.gz",
-      "checksum": "6873E6B7A538B521C4D7FF3F76EC49E6DCAFA41E6053A6AAE33C12F62663E163",
+      "id": "github_release/github.com/jesseduffield/lazygit/v0.67.0/lazygit_0.67.0_darwin_arm64.tar.gz",
+      "checksum": "AA022063125F758BA32ACDE9F983D86CF61ED29251BC591E15C663FF9DB97F08",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/jesseduffield/lazygit/v0.66.3/lazygit_0.66.3_darwin_x86_64.tar.gz",
-      "checksum": "F6C116C09B960842351E3E142CC8BE1784DE611F19D09920421BD7639CCCD30B",
+      "id": "github_release/github.com/jesseduffield/lazygit/v0.67.0/lazygit_0.67.0_darwin_x86_64.tar.gz",
+      "checksum": "3038D8745AE35BBA758351995967DB76E7C5E8B88DA80D0F86FB4F55211754EB",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/jesseduffield/lazygit/v0.66.3/lazygit_0.66.3_linux_arm64.tar.gz",
-      "checksum": "AC0B48237F3D0283813E7154EC063237E519532FEB0470C0881A1793EE78FD42",
+      "id": "github_release/github.com/jesseduffield/lazygit/v0.67.0/lazygit_0.67.0_linux_arm64.tar.gz",
+      "checksum": "9D526B51C288110F5BF5D799075BA877705D350CA19537D2B8D8A7C8E5C2B1DB",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/jesseduffield/lazygit/v0.66.3/lazygit_0.66.3_linux_x86_64.tar.gz",
-      "checksum": "0A23F429A95F0D09DB298B3C291536D818DE066AA5A85C255806F0490FF6656B",
+      "id": "github_release/github.com/jesseduffield/lazygit/v0.67.0/lazygit_0.67.0_linux_x86_64.tar.gz",
+      "checksum": "0347B058CECCD067F412E6DB1A40217A4161FCA53663183FFE34D0AC429A3F87",
       "algorithm": "sha256"
     },
     {
