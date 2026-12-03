@@ -21,23 +21,23 @@
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/DeepanshuMishraa/leaf/v0.20.1/leaf-aarch64-apple-darwin.tar.gz",
-      "checksum": "E1278A47C92BB559CD6FF9BB4BF7E9883A6824C70CC0EE3891F5036FDB5B78A3",
+      "id": "github_release/github.com/DeepanshuMishraa/leaf/v0.20.2/leaf-aarch64-apple-darwin.tar.gz",
+      "checksum": "8852E6EF2A172F4290203B6C402BC670DAB80B6596F44D9758DE23E674CEF940",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/DeepanshuMishraa/leaf/v0.20.1/leaf-aarch64-unknown-linux-gnu.tar.gz",
-      "checksum": "57EBFAC6ACAD7606EB56402C6C3093B1739E0F4546120C33C98E7608FA646CF5",
+      "id": "github_release/github.com/DeepanshuMishraa/leaf/v0.20.2/leaf-aarch64-unknown-linux-gnu.tar.gz",
+      "checksum": "212C5CA3225751BC0DEC2FF12388F63A8059716D2013C97BF439BA28D5FC3E17",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/DeepanshuMishraa/leaf/v0.20.1/leaf-x86_64-apple-darwin.tar.gz",
-      "checksum": "07EA3588AA456BF63334CD2D4866CD62340D6A4329417810D80CE2245DA55BA3",
+      "id": "github_release/github.com/DeepanshuMishraa/leaf/v0.20.2/leaf-x86_64-apple-darwin.tar.gz",
+      "checksum": "4FB11849313FD82A0661612ED91ABFD3204818A0A5DA6986584C93BBC952C6A6",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/DeepanshuMishraa/leaf/v0.20.1/leaf-x86_64-unknown-linux-gnu.tar.gz",
-      "checksum": "69E6E6527E87E80471B8B1BFFDFC7E0D689B66E2E775793E46BE5E64C908DBCD",
+      "id": "github_release/github.com/DeepanshuMishraa/leaf/v0.20.2/leaf-x86_64-unknown-linux-gnu.tar.gz",
+      "checksum": "DD14F12CB081C67979FA31665C5EF301C284F37FCAD2381EF1715D5C368DB1DD",
       "algorithm": "sha256"
     },
     {
