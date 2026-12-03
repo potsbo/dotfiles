@@ -134,6 +134,99 @@ rex.action({
   end,
 })
 
+-- chief of staff の pane を出す (docs/keymap.md A15)。block ID で決め打ちせず、docket で claude が
+-- 前面にいる pane を探す。どの agent になるかは docket の .claude/settings.json が決めるので、
+-- 作り直しても docket で claude を起こせば同じ chief of staff になる。
+local hq_label = "HQ"
+local docket = "src/github.com/potsbo/docket"
+
+local function basename(path)
+  return path and path:match("([^/]+)$")
+end
+
+local function find_hq(api)
+  local sessions = (api.call("session.list", {}) or {}).sessions or {}
+  -- HQ を先に見る。たいていそこにいて、全 pane の process を問い合わせずに済む。
+  table.sort(sessions, function(a, b)
+    return a.label == hq_label and b.label ~= hq_label
+  end)
+  for _, session in ipairs(sessions) do
+    local blocks = (api.call("session.list_blocks", { session_id = session.session_id }) or {}).blocks or {}
+    for _, block in ipairs(blocks) do
+      if block.placement == "placed" and block.creator_name == "com.superlogical.terminal" then
+        local process = api.call("block.method", {
+          session_id = session.session_id,
+          block_id = block.block_id,
+          method = "process",
+        }) or {}
+        local fg = process.foreground or {}
+        -- action を走らせる server (Mac) と pane のホスト (Linux) はホームが違いうるので、HOME でなく
+        -- pane のホストが返す home で比べる。
+        if
+          process.home
+          and fg.cwd == process.home .. "/" .. docket
+          and (basename(fg.argv0) == "claude" or basename(fg.invoked_path) == "claude")
+        then
+          return { session_id = session.session_id, window_id = block.window_id, block_id = block.block_id }
+        end
+      end
+    end
+  end
+end
+
+local function launch_hq()
+  -- cwd で渡すと、docket が無いホストでは黙ってホームで開き、chief of staff でない Claude が立つ。
+  -- cd に失敗したら止まるようにシェルに打ち込む。claude が終わってもシェルが残り、打ち直せる。
+  local layout = rex.layout.block({
+    flavor = "com.superlogical.terminal.shell",
+    options = { initial_input = "cd ~/" .. docket .. " && claude\r" },
+  })
+  for _, session in ipairs(checked(rex.call("session.list", {})).sessions or {}) do
+    if session.label == hq_label then
+      local window = checked(rex.session.new_window({ session_id = session.session_id, layout = layout }))
+      return { session_id = session.session_id, window_id = window.window_id, block_id = window.block_ids[1] }
+    end
+  end
+  local created = checked(rex.call("session.create", { label = hq_label, initial_windows = { { layout = layout } } }))
+  local window = created.initial_windows[1]
+  return { session_id = created.session_id, window_id = window.window_id, block_id = window.block_ids[1] }
+end
+
+rex.action({
+  name = "show_hq",
+  title = "Show Chief of Staff",
+  run = function(ctx)
+    -- アプリがつながっている server をすべて探す。ただし別ホストの pane で押すと rex.call は
+    -- ctx.server に向き、アプリ手元の server は呼べない。chief of staff を手元に置かない限り困らない。
+    local servers = {}
+    if not ctx.server then
+      servers[1] = rex
+    end
+    for _, name in ipairs(rex.servers()) do
+      servers[#servers + 1] = rex.server(name)
+    end
+    local target
+    for _, api in ipairs(servers) do
+      target = find_hq(api)
+      if target then
+        checked(api.call("session.focus_block", { session_id = target.session_id, block_id = target.block_id }))
+        break
+      end
+    end
+    -- 見つからなければ、押した pane のホストで起こす。
+    if not target then
+      target = launch_hq()
+      target.launched = true
+    end
+    -- server 側の focus だけではアプリの表示は移らない。rex.invoke ではアプリの action を呼べない。
+    -- CLI から呼んだときはアプリが無いので、見つけた場所を返すだけにする。
+    if ctx.client_id then
+      rex.client.queue("session.select", { session_id = target.session_id, window_id = target.window_id })
+    end
+    return target
+  end,
+})
+
 -- ghq の repo を Rex の picker で選んで移る (docs/keymap.md E14)。
 -- ghq は aqua 管理で Rex server の PATH に無いので、.zshenv が PATH を組む zsh 経由で呼ぶ。
 local function repo_items()
@@ -305,6 +398,7 @@ rex.bind("cmd+d", "cwd_split", { direction = "right" })
 rex.bind("shift+cmd+d", "cwd_split", { direction = "down" })
 rex.bind("cmd+'", "focus_waiting", { direction = "next" })
 rex.bind("shift+cmd+'", "focus_waiting", { direction = "previous" })
+rex.bind("shift+cmd+h", "show_hq")
 -- 既定の cmd+/ も残る。アプリをまたいで cmd+b に揃える (docs/keymap.md A14)。
 rex.bind("cmd+b", "client.sidebar.toggle")
 

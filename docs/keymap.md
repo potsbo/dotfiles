@@ -152,12 +152,19 @@ ssh 先のシェルは見分けられないので、手元のホストで分割�
 | A12 | 端末内の nvim での `⌘`+S | ファイルを保存する (`:w`)。ssh 先の nvim でも同じ |
 | A13 | Rex の copy mode での英字キー | nvim の normal mode と同じ動き。D / H / T / N で左 / 下 / 上 / 右、Space に続けて D / H / T / N で行頭 (空白を除く) / 末尾 / 先頭 / 行末、L / `Shift`+L で次 / 前の検索結果、K で文字の直前まで、`Shift`+D / `Shift`+N で文字検索を逆向き / 同じ向きに繰り返す。J は何もしない |
 | A14 | サイドバーを持つアプリでの `⌘`+B | サイドバーを出す / 隠す。左右に 1 つずつあるアプリでは左を出し入れし、右は `⌘`+`⌥`+B |
+| A15 | Rex での `⌘`+`Shift`+H | chief of staff (docket の repo で動く Claude) の pane を表示する。どの session・ホストの pane で押しても同じ pane に行く。見つからなければ、押した pane のホストで docket の claude を起動して表示する |
 
 A14 は VS Code の既定に揃えた。Claude と VS Code が最初から `⌘`+B で、アプリごとにまちまちな
 既定 (`⌘`+`\`、`⌃⌘`+S、`⇧⌘`+L、`⇧⌘`+D など) を覚え分けずに済むから。
 
 代わりに、`⌘`+B を太字に使うアプリ (Notion、Slack、Obsidian、Chrome 上の Web エディタ) では
 キーで太字にできなくなる。太字は Markdown 記法やツールバーで足りるので受け入れる。
+
+A15 は pane を決め打ちせず、「docket の repo で claude が動いている pane」として探す。
+作り直しても同じキーで届き、docket の repo さえあれば同じ chief of staff を立て直せるようにするため。
+押すたびに同じ pane を出すだけで、トグルにはしない (元の場所へは戻らない)。
+キーは Finder や Safari の「ホームへ」(`⌘`+`Shift`+H) に揃えた。chief of staff は作業の本拠地で、
+どこからでも同じ場所へ帰る操作だから。
 
 A10 は A1 の `⌘`+N (新規ウィンドウ) を Rex でだけ新規 session に置き換える。Rex で
 新規ウィンドウを開く用途が無く、Rex で「新しい作業場所」に当たる単位は session だから。
