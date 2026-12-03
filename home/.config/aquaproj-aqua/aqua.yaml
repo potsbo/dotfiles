@@ -45,7 +45,7 @@ packages:
   - name: k1LoW/roots@v0.4.2
   - name: ajeetdsouza/zoxide@v0.10.0
   - name: github/copilot-cli@v1.0.118
-  - name: anthropics/claude-code@v2.1.334
+  - name: anthropics/claude-code@v2.1.335
   - name: aristocratos/btop@v1.4.8
   - name: ynqa/jnv@v0.7.1
   - name: theseus-rs/postgresql-binaries@19.0.0
@@ -84,7 +84,7 @@ packages:
     registry: local
   - name: agavra/tuicr@v0.30.0
     registry: local
-  - name: DeepanshuMishraa/leaf@v0.20.0
+  - name: DeepanshuMishraa/leaf@v0.20.1
     registry: local
   - name: zzjcool/krd@v0.3.0
     registry: local
