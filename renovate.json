@@ -27,14 +27,6 @@
         "url\\s*=\\s*\"github:(?<depName>[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+)/(?<currentValue>v?[0-9]+\\.[0-9]+\\.[0-9]+[^\"/?\\s]*)\""
       ],
       "datasourceTemplate": "github-releases"
-    },
-    {
-      "customType": "regex",
-      "managerFilePatterns": ["/home/.config/aquaproj-aqua/aqua\\.yaml$/"],
-      "matchStrings": [
-        "name:\\s*(?<depName>[^@\\s]+)@(?<currentValue>v?[0-9][^\\s]*)\\s*\\n\\s*registry:\\s*local"
-      ],
-      "datasourceTemplate": "github-releases"
     }
   ],
   "gitIgnoredAuthors": [
