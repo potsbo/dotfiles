@@ -97,6 +97,10 @@
         readline
         krb5.lib
         alsa-lib
+        # mason が入れる .NET 製のバイナリ (marksman) は ICU を dlopen し、無いと起動直後に
+        # abort する。DOTNET_SYSTEM_GLOBALIZATION_INVARIANT=1 でも起動はするが、
+        # ツールごとに env を足すことになるので、普通の Linux と同じく ICU を見せる。
+        icu
       ];
       mosh.enable = true;
       _1password.enable = true;
