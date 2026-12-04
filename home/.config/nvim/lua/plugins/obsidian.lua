@@ -56,7 +56,10 @@ return {
       -- 欲しくなったら enabled = true に戻す。
       frontmatter = { enabled = false },
 
-      picker = { name = "snacks.pick" },
+      -- "snacks.pick" ではなく "snacks.picker"。v3.16.7 で入った起動時の設定検証は
+      -- types.Picker の値しか通さず、旧名だと setup ごと中断する (picker 側には旧名の
+      -- 互換が残っているので、検証が入るまでは動いていた)。
+      picker = { name = "snacks.picker" },
 
       -- 描画は render-markdown.nvim (lang.markdown extra) に任せる。
       -- 両方 on にすると装飾が二重にかかる。
