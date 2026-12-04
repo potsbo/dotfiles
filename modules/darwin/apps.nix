@@ -21,6 +21,9 @@ _:
       # 上げたいときは `brew upgrade` / `mas upgrade` を手で打つ。
       upgrade = false;
     };
+    # libomp は nix に移さない。LightGBM は build 時に `brew --prefix libomp` で探し、
+    # build した dylib の rpath にも /opt/homebrew/opt/libomp/lib を入れる (LightGBM の
+    # CMakeLists.txt)。nix の libomp では pip で入れた LightGBM が実行時に見つけられない。
     brews = [
       "libomp" # LightGBM 等の機械学習ライブラリのビルドに必要
     ];
