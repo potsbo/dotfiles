@@ -163,9 +163,13 @@ if ! command -v pbcopy &> /dev/null && command -v wl-copy &> /dev/null; then; al
 if ! command -v pbpaste &> /dev/null && command -v wl-paste &> /dev/null; then; alias pbpaste='wl-paste'; fi
 if ! command -v open &> /dev/null && command -v xdg-open &> /dev/null; then; alias open='xdg-open'; fi
 
-# nvim を neorex に alias しない: neorex (v0.1) の中では、少なくとも ssh 先で
-# yank が clipboard に入らず、ctrl-z で bg に回せない。同じ環境の素の nvim では
-# どちらも動く。neorex を使うときは名前で呼ぶ。
+# neorex は Rex の pane の中でしか window を pane にできないので、Rex の中だけ差し替える。
+# 判定に REX_SESSION は使えない: いまの Rex は pane のシェルに REX_BLOCK しか渡さない。
+# v0.1 では ctrl-z で bg に回せなかった (v0.3 の changelog に修正は無い) ので、素の nvim が
+# 要るときは `command nvim` で抜ける。
+# EDITOR (git commit など) は差し替えない: 他のプロセスから開かれる editor が
+# neorex の不具合に巻き込まれると復旧しにくい。
+if [[ -n "${REX_BLOCK:-}" ]] && command -v neorex &> /dev/null; then; alias nvim='neorex'; fi
 
 # aqua: prompt 毎にパッケージをインストール（~50ms, バックグラウンド実行）
 _aqua_install() {
