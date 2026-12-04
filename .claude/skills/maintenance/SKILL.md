@@ -87,6 +87,8 @@ automerge でない PR は、本人が PR 本文の rebase/retry の checkbox �
 ## 進め方
 
 - 1 件ごとに 1 commit にする。外れていたら revert で戻せるようにするため。
+- commit までで止める。push はこの skill と切り離して本人がやるので、push するかどうかは
+  考えず、報告にも書かない。
 - commit の前に `task check` を通し、このホストで `rebuild` して効いたことを確かめる。
 - このホストの構成に入らない変更は、`task check` の eval までしか確かめられない。
   とくに Mac 側 (`modules/darwin/`、`isDarwin` の分岐) は ssh で入れないので、commit した
