@@ -1,5 +1,10 @@
 return {
   "b0o/incline.nvim",
+  -- neorex の中では読まない。incline のラベルは relative='editor' かつ focusable=false の
+  -- float で、neorex はこの種の float (which-key や通知と同じ扱い) を Rex の floating pane に
+  -- 出すので、ファイル名だけの小さな pane が常に画面に浮く。ファイル名は Rex の pane の
+  -- ラベルに出るので、代わりは置かない。vim.g.neorex は neorex が init.lua より前に立てる。
+  cond = not vim.g.neorex,
   dependencies = { "nvim-tree/nvim-web-devicons" },
   event = { "VeryLazy" },
   opts = function()
