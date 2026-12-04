@@ -85,6 +85,17 @@ _:
       # 起動直後に SIGKILL される (edeae8c2)。cask は macOS の展開を使うので署名が残る。
       # nixpkgs には無い。
       "terminal-browser"
+      # Rex。公式 flake は macOS 向けに CLI しか出さず、サーバを同梱する Rex.app が無いので
+      # cask で入れる。cask は `rex` を app 内の CLI にリンクするので、CLI が app と同じ版になる
+      # (flake の CLI を入れない理由は modules/home-manager/rex.nix)。
+      #
+      # 手で入れた Rex.app が既にあるホストでは「既に App がある」で落ちるので、一度
+      # `brew install --cask --adopt rex-app` で引き取らせる。auto_updates な cask なので
+      # 版を照合せず、入っている app をそのまま使う。
+      #
+      # zap は ~/.config/rex を消す。~/.config はこの repo の home/.config なので、ここから
+      # 外すと cleanup = "zap" で init.lua がゴミ箱に行く。外すなら先に `brew uninstall` する。
+      "rex-app"
     ];
   };
 }
