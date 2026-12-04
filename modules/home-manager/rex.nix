@@ -1,5 +1,9 @@
 # rex サーバを systemd user service で常駐させる (Linux ホストのみ。macOS は Rex.app が
 # サーバを持つので home-manager モジュール側が Linux 限定)。
+#
+# macOS では programs.rex (flake の CLI と terminfo / ssh guard) も入れない。CLI は cask が
+# Rex.app 内のものを PATH に置く。flake の CLI は PATH でそれより前に来て、Rex.app が自分で
+# 更新するサーバと版がずれる。terminfo が無いので、Mac の pane の TERM は xterm-256color になる。
 # 無いと最初の rex コマンドがフラグ無しでサーバを自動起動し、Tailscale 無効・ノード名 rex
 # の状態で立ち上がって他ホストから繋がらなくなる (`rex server tailscale on` / `rename` は
 # 実行時だけの変更で、再起動で消える)。起動フラグをここで固定する。

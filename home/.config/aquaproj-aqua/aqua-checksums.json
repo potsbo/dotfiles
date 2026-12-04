@@ -116,23 +116,23 @@
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/ajeetdsouza/zoxide/v0.10.0/zoxide-0.10.0-aarch64-apple-darwin.tar.gz",
-      "checksum": "B55AE6F2F5F23D0A6CCB3BD4EEB2AF9C7E0A6556E5255C82100E40305129BBB0",
+      "id": "github_release/github.com/ajeetdsouza/zoxide/v0.11.0/zoxide-0.11.0-aarch64-apple-darwin.tar.gz",
+      "checksum": "9839424D03DD917B1042F5A2382D23F8681D190542A3983C81A653265DB3B1A8",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/ajeetdsouza/zoxide/v0.10.0/zoxide-0.10.0-aarch64-unknown-linux-musl.tar.gz",
-      "checksum": "F1F16C5D6298D63DEE467EEDEA1CDCD8490E43E493BEA43ACD416DC9033EF641",
+      "id": "github_release/github.com/ajeetdsouza/zoxide/v0.11.0/zoxide-0.11.0-aarch64-unknown-linux-musl.tar.gz",
+      "checksum": "E45793BD38B9EF8AEDFDA080180A8E34A34FF09A66B0C01F4C610D7EF0EE1BF5",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/ajeetdsouza/zoxide/v0.10.0/zoxide-0.10.0-x86_64-apple-darwin.tar.gz",
-      "checksum": "18AB7AE2633AD6E2AB79A4E665CBBA1E95B7C872D44523326EFB793202451DAD",
+      "id": "github_release/github.com/ajeetdsouza/zoxide/v0.11.0/zoxide-0.11.0-x86_64-apple-darwin.tar.gz",
+      "checksum": "E14C3F17AA93FF5B4478C96ED46FE364B3723A342C8CB2D9255C94B02F75ED76",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/ajeetdsouza/zoxide/v0.10.0/zoxide-0.10.0-x86_64-unknown-linux-musl.tar.gz",
-      "checksum": "2D93385B99F3E82CF2701609A1BFFCAD863FBEB75AA3FE7EB6BE4D29BE68B1AE",
+      "id": "github_release/github.com/ajeetdsouza/zoxide/v0.11.0/zoxide-0.11.0-x86_64-unknown-linux-musl.tar.gz",
+      "checksum": "566B8401AC2BF1BB8E3C7F823FC7061624B86AD330862BA99BCEBD478DCE19B0",
       "algorithm": "sha256"
     },
     {
@@ -296,23 +296,23 @@
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/cloudflare/cloudflared/2026.11.2/cloudflared-darwin-amd64.tgz",
-      "checksum": "6153D9EC629174882A3ADBFF2F7DC5A24B4F3BDD7CCC38EAA84FBA26EB890311",
+      "id": "github_release/github.com/cloudflare/cloudflared/2026.12.0/cloudflared-darwin-amd64.tgz",
+      "checksum": "09D1BF18AC1659E14D008E4111BE2E312B0227173ACE39F96219C8E1FA3BF5A7",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/cloudflare/cloudflared/2026.11.2/cloudflared-darwin-arm64.tgz",
-      "checksum": "F6D58EEEC91AD1EC5FD1F7E4A587303772929B2625BE5D24068033851C36FF55",
+      "id": "github_release/github.com/cloudflare/cloudflared/2026.12.0/cloudflared-darwin-arm64.tgz",
+      "checksum": "898C3FBB9660B56C1BADC03E9CB978E9C503C206DC9CE611126DA681DE726D60",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/cloudflare/cloudflared/2026.11.2/cloudflared-linux-amd64",
-      "checksum": "56F13335143EC0E22772963290683A84A04114A35EC64CBC794A4D39FF9BB8CF",
+      "id": "github_release/github.com/cloudflare/cloudflared/2026.12.0/cloudflared-linux-amd64",
+      "checksum": "55A73F40DFAC9BEE4A3BDE83D8E8FF9364BA35816C4921ADCA949DC4FB9BA3EF",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/cloudflare/cloudflared/2026.11.2/cloudflared-linux-arm64",
-      "checksum": "04A7B7F08BCE85D56B26FFE1FDBFBB21A074495A363D16F0783C40E25B5C5281",
+      "id": "github_release/github.com/cloudflare/cloudflared/2026.12.0/cloudflared-linux-arm64",
+      "checksum": "113022BEB797EB4BB1FA4A32F451AAC7EA013DBFAD1A55EE22B59C424BF2D373",
       "algorithm": "sha256"
     },
     {
