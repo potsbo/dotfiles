@@ -88,6 +88,10 @@ in
       # 実体パスは OS とバージョンで変わるため hardcode せず `hunk skill path` で
       # 毎回解決し、現在インストール済みの版へ貼り直す。hunk は aqua の lazy install
       # なので aqua exec 経由で叩く。aqua か hunk が未導入なら no-op。
+      #
+      # 公式の `npx skills add modem-dev/hunk -g` は使わない。rebuild の外で打つ命令型の
+      # 導入で、node も要る。`hunk skill path` を symlink する形も公式ドキュメントにある
+      # 方法で、aqua の設定は rebuild でしか変わらないので、hunk の版と貼り直しはずれない。
       linkHunkReviewSkill = lib.hm.dag.entryAfter [ "installPackages" ] ''
         if p="$(${config.aqua.exec} exec -- hunk skill path 2>/dev/null)" && [ -n "$p" ]; then
           link="$HOME/.claude/skills/hunk-review"
