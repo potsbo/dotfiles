@@ -38,6 +38,11 @@ vim.g.clipboard = {
 
 vim.opt.clipboard = "unnamedplus"
 
+-- LazyVim は markdown / gitcommit などで spell を on にするが、spelllang が "en" だけだと
+-- 日本語の連なりが丸ごと 1 語の誤綴りとして扱われ、ほぼ全行に波線が付く。
+-- cjk は東アジアの文字だけを spell check から外すので、英単語の typo 検出は残る。
+vim.opt.spelllang = { "en", "cjk" }
+
 -- ステータスライン（一番下の行）を完全に非表示にする
 vim.opt.showmode = false
 vim.opt.laststatus = 0
