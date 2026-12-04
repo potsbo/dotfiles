@@ -1,15 +1,19 @@
-{ buildGoModule, fetchFromGitHub, go_1_27 }:
+{ buildGoModule, fetchFromGitHub }:
 
 let
   # renovate: datasource=github-releases depName=aquaproj/aqua
   version = "2.66.1";
 in
+# nixpkgs にも aqua はあるが使わない。standard registry の ref は Renovate が毎日上げて
+# automerge するが、registry の更新が古い aqua を全部落としたことがある
+# (https://github.com/aquaproj/aqua-registry/issues/3829)。nixpkgs の aqua は 2.62.2 から
+# 2.66.1 まで 3 か月半上がらなかった (2026-07〜11) ので、本体も Renovate で同じ速さで追う。
+#
 # go は固定しない。go_1_XX で override すると nixpkgs の default が進んでも追従せず、
 # Renovate も attr 名は書き換えないので手で bump することになる (2026-09 に一度やった)。
 # aqua の go.mod が nixpkgs の default より新しい go を要求したときだけ一時的に
 # override し、default が追いついたら外す。
-# 今は aqua 2.65 の go.mod が 1.27.3 を要求し、default は 1.26.10 (2026-10)。
-buildGoModule.override { go = go_1_27; } {
+buildGoModule {
   pname = "aqua";
   inherit version;
 
