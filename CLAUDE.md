@@ -41,7 +41,7 @@ path-anchor が外れたところへ `git add -A` を打って約 34,900 件を 
 ### キーバインドを変えるとき
 
 **`docs/keymap.md` が仕様で、設定はその実装。**キーバインドに関わる設定 (xremap、niri、
-Hyprland、Karabiner、Magnet、Ghostty の keybind、DMS のバインド) を変える指示を受けたら、
+Hyprland、Karabiner、Magnet、DMS のバインド) を変える指示を受けたら、
 必ず先に `docs/keymap.md` を読んで、その変更が仕様と矛盾しないか確かめる。
 
 - 矛盾しないなら、設定を入れてよい。ただし仕様に無い機能を足すなら、**設定より先に仕様書を

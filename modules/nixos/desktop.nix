@@ -148,7 +148,8 @@ in
 
     environment.systemPackages = with pkgs; [
       google-chrome
-      # 端末。設定は symlink 済みの home/.config/ghostty/config を共有する。
+      # 端末。設定は置かず既定のまま使う。xremap が端末での ⌘+C / V を Ctrl+Shift+C / V に
+      # 変えて送り、ghostty の既定の keybind がコピー / ペーストとして受ける (docs/keymap.md A2)。
       ghostty
       # macOS 側は cask (darwin/apps.nix)。notes リポジトリ (notes-sync.nix) を
       # GUI セッションでも直接開くため。
