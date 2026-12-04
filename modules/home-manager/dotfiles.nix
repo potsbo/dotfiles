@@ -77,6 +77,7 @@ in
       # gh を使うので新規に PAT を発行しなくてよい。gh 未認証なら黙って飛ばす。
       # 書き込み先は ~/.config ではなくリポジトリ側 (同じ場所を指す symlink だが、
       # gitignore 済みの実体として置く)。トークンをログに出さないよう run は使わない。
+      # nix.settings.access-tokens に書かないのは、トークンが誰でも読める store に入るから。
       writeNixGithubToken = lib.hm.dag.entryAfter [ "installPackages" ] ''
         if [ -z "''${DRY_RUN:-}" ] && token="$(${config.aqua.exec} exec -- gh auth token 2>/dev/null)" && [ -n "$token" ]; then
           (umask 077; printf 'access-tokens = github.com=%s\n' "$token" >"${repoHome}/.config/nix/access-tokens.conf")
