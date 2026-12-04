@@ -30,7 +30,7 @@ upstream が変わると、手元で独自に書いていたものが要らな�
 公式側の現状は推測で決めず、実際に引いて確かめる。
 
 1. **回避策の解除条件**:
-   `git grep -nE '直ったら|出なくなったら|github\.com/[^/ ]+/[^/ ]+/(issues|pull)/[0-9]+'`。
+   `git grep -nE '直ったら|出なくなったら|追いついたら|github\.com/[^/ ]+/[^/ ]+/(issues|pull)/[0-9]+'`。
    issue / PR の状態は `gh issue view` / `gh pr view` で見る。closed でも、修正が
    いま lock している版に入っているかまで確かめる (nixpkgs や home-manager なら
    flake.lock の rev に含まれるか、aqua なら pin している版以降か)。
