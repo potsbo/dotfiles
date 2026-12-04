@@ -79,24 +79,6 @@ packages:
       - linux
     files:
       - name: desync
-  # tuicr - TUI で diff をレビューし、コメントを AI エージェントに渡す。
-  # https://github.com/agavra/tuicr
-  # standard registry に無いのでここで定義する。release に checksum ファイルは無い。
-  # Linux は glibc 非依存の musl 版を使う。
-  - type: github_release
-    repo_owner: agavra
-    repo_name: tuicr
-    asset: tuicr-{{trimV .Version}}-{{.Arch}}-{{.OS}}.tar.gz
-    replacements:
-      darwin: apple-darwin
-      linux: unknown-linux-musl
-      amd64: x86_64
-      arm64: aarch64
-    supported_envs:
-      - darwin
-      - linux
-    files:
-      - name: tuicr
   # fastfetch - aqua-registry に定義はあるが、2.71.0 で macOS の asset が universal だけに
   # なったのに追従しておらず (v4.585.0 時点)、Renovate の PR が checksum 更新で落ち続けた。
   # 標準 registry が直ったら aqua.yaml の registry: local を外してこの定義を消す。
