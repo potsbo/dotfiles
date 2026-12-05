@@ -82,12 +82,10 @@ alias -g LB="\`git for-each-ref --sort=-committerdate refs/heads/ --format=\"%(c
 alias -g RB="\`git for-each-ref --sort=-committerdate --format=\"%(committerdate:relative) %09 %(refname:short) %09 %(contents:subject)\" | fzf --query 'origin/ ' --prompt 'GIT REMOTE BRANCH>'| cut -d$'\t' -f2 | sed 's/origin\///' \`"
 
 # direnv (defer + cache)
-zsh-defer _evalcache direnv hook zsh
+if type direnv &> /dev/null; then zsh-defer _evalcache direnv hook zsh; fi
 
 # fzf (defer + cache)
-if type fzf &> /dev/null; then
-  zsh-defer _evalcache fzf --zsh
-fi
+if type fzf &> /dev/null; then zsh-defer _evalcache fzf --zsh; fi
 
 # 補完の遅延ロード: 初回 Tab 時に eval される（起動時間短縮のため）
 # 各コマンドの補完関数を空で定義し、呼ばれた時に本物をロード
