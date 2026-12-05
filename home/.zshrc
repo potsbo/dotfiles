@@ -87,31 +87,39 @@ if type direnv &> /dev/null; then zsh-defer _evalcache direnv hook zsh; fi
 # fzf (defer + cache)
 if type fzf &> /dev/null; then zsh-defer _evalcache fzf --zsh; fi
 
-# 補完の遅延ロード: 初回 Tab 時に eval される（起動時間短縮のため）
-# 各コマンドの補完関数を空で定義し、呼ばれた時に本物をロード
-_lazy_load_completion() {
-  local cmd=$1; shift
-  eval "_${cmd}() { unfunction _${cmd}; $@; _${cmd} \"\$@\" }"
-  compdef _${cmd} ${cmd}
+# 補完の遅延ロード: `_lazy_completion <cmd> <args...>` で、起動時は _<cmd> に仮の関数を
+# 置くだけにし、初回 Tab で `<cmd> <args...>` の出力を読んで本物に差し替えてから呼び直す。
+# 生成コマンドを起動のたびに走らせると遅いため。<cmd> が無いホストでは何もしない。
+# -b: 出力が autoload 用の関数本体 (_<cmd> を定義しない) のとき。その出力を _<cmd> の本体にする。
+_lazy_completion() {
+  local as_body=0
+  if [[ $1 == -b ]]; then as_body=1; shift; fi
+  (( $+commands[$1] )) || return 0
+  local fn=_$1 gen=${(j: :)${(q)@}}
+  if (( as_body )); then
+    functions[$fn]="functions[$fn]=\$($gen); $fn \"\$@\""
+  else
+    functions[$fn]="unfunction $fn; eval \"\$($gen)\"; $fn \"\$@\""
+  fi
+  compdef $fn $1
 }
-if type deno &> /dev/null; then _lazy_load_completion deno 'eval "$(deno completions zsh)"'; fi
-if type task &> /dev/null; then _lazy_load_completion task 'eval "$(task --completion zsh)"'; fi
-if type gh &> /dev/null; then _lazy_load_completion gh 'eval "$(gh completion --shell zsh)"'; fi
-if type git-wt &> /dev/null; then _lazy_load_completion git-wt 'eval "$(git wt --init zsh)"'; fi
-if type aqua &> /dev/null; then _lazy_load_completion aqua 'eval "$(aqua completion zsh)"'; fi
-if type rex &> /dev/null; then _lazy_load_completion rex 'eval "$(rex completion zsh)"'; fi
-if type uv &> /dev/null; then _lazy_load_completion uv 'eval "$(uv generate-shell-completion zsh)"'; fi
-if type uvx &> /dev/null; then _lazy_load_completion uvx 'eval "$(uvx --generate-shell-completion zsh)"'; fi
-if type rg &> /dev/null; then _lazy_load_completion rg 'eval "$(rg --generate complete-zsh)"'; fi
-if type fd &> /dev/null; then _lazy_load_completion fd 'eval "$(fd --gen-completions zsh)"'; fi
-# bat の出力は autoload 用の関数本体 (_bat を定義しない) なので、自分で _bat に包む。
-if type bat &> /dev/null; then _lazy_load_completion bat 'eval "_bat() { $(bat --completion zsh) }"'; fi
-if type yq &> /dev/null; then _lazy_load_completion yq 'eval "$(yq completion zsh)"'; fi
-if type codex &> /dev/null; then _lazy_load_completion codex 'eval "$(codex completion zsh)"'; fi
-if type copilot &> /dev/null; then _lazy_load_completion copilot 'eval "$(copilot completion zsh)"'; fi
-if type hunk &> /dev/null; then _lazy_load_completion hunk 'eval "$(hunk completion zsh)"'; fi
-if type fnm &> /dev/null; then _lazy_load_completion fnm 'eval "$(fnm completions --shell zsh)"'; fi
-if type git-lfs &> /dev/null; then _lazy_load_completion git-lfs 'eval "$(git-lfs completion zsh)"'; fi
+_lazy_completion deno completions zsh
+_lazy_completion task --completion zsh
+_lazy_completion gh completion --shell zsh
+_lazy_completion git-wt --init zsh
+_lazy_completion aqua completion zsh
+_lazy_completion rex completion zsh
+_lazy_completion uv generate-shell-completion zsh
+_lazy_completion uvx --generate-shell-completion zsh
+_lazy_completion rg --generate complete-zsh
+_lazy_completion fd --gen-completions zsh
+_lazy_completion -b bat --completion zsh
+_lazy_completion yq completion zsh
+_lazy_completion codex completion zsh
+_lazy_completion copilot completion zsh
+_lazy_completion hunk completion zsh
+_lazy_completion fnm completions --shell zsh
+_lazy_completion git-lfs completion zsh
 # cascp は scp のサブセットなので、zsh 同梱の scp の補完 (ssh 越しのリモートパスを含む) を
 # そのまま使う。scp にしか無いオプションも候補に出るが、自前の補完を持つほどではない。
 compdef cascp=scp
