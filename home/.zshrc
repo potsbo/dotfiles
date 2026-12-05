@@ -118,7 +118,6 @@ _lazy_completion yq completion zsh
 _lazy_completion codex completion zsh
 _lazy_completion copilot completion zsh
 _lazy_completion hunk completion zsh
-_lazy_completion fnm completions --shell zsh
 _lazy_completion git-lfs completion zsh
 # cascp は scp のサブセットなので、zsh 同梱の scp の補完 (ssh 越しのリモートパスを含む) を
 # そのまま使う。scp にしか無いオプションも候補に出るが、自前の補完を持つほどではない。

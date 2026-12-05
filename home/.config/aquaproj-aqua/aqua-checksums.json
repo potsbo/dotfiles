@@ -41,21 +41,6 @@
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/Schniz/fnm/v1.39.0/fnm-arm64.zip",
-      "checksum": "4EAFF58B2C5BF30D0934027572DD0B5BBB60D2A1AF309230B53662D4B1D45599",
-      "algorithm": "sha256"
-    },
-    {
-      "id": "github_release/github.com/Schniz/fnm/v1.39.0/fnm-linux.zip",
-      "checksum": "7807664F39D39FC518DA1C35BA0181E4B3267603C4B1DEDEB4B5FC6AE440A224",
-      "algorithm": "sha256"
-    },
-    {
-      "id": "github_release/github.com/Schniz/fnm/v1.39.0/fnm-macos.zip",
-      "checksum": "F046483E85C53B3278EFE49A3620C8680F22EFA58A8DABFD03EAFC6B59B31A25",
-      "algorithm": "sha256"
-    },
-    {
       "id": "github_release/github.com/Wilfred/difftastic/0.72.0/difft-0.72.0-aarch64-apple-darwin.tar.gz",
       "checksum": "959CE3E4B661663A6BB0B79DE5E03051897E521E99C1B85F3C810B54F025EC93",
       "algorithm": "sha256"
