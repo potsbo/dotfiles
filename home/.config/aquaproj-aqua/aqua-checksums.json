@@ -546,23 +546,23 @@
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/johnkerl/miller/v6.23.1/miller-6.23.1-darwin-amd64.tar.gz",
-      "checksum": "5D015E4DAA66F4A3A27B16001DDAD62D603E2BDFFF7163358EC311ABD0659D86",
+      "id": "github_release/github.com/johnkerl/miller/v6.24.0/miller-6.24.0-darwin-amd64.tar.gz",
+      "checksum": "0DFB23BB7707761C0757A0BF8532A5C12AC7DC6D81892B6723B4EC56332CC2B9",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/johnkerl/miller/v6.23.1/miller-6.23.1-darwin-arm64.tar.gz",
-      "checksum": "3F697632F484B775F184A825F31ACE6B392D3FA4CC497D6B538AC758080FE4BC",
+      "id": "github_release/github.com/johnkerl/miller/v6.24.0/miller-6.24.0-darwin-arm64.tar.gz",
+      "checksum": "A7DCDDFECD6BCC63524586794342F76C70F16988DAB94C5D8AE50AAFB5791A72",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/johnkerl/miller/v6.23.1/miller-6.23.1-linux-amd64.tar.gz",
-      "checksum": "498DE90C308618AAC0B4D5197C35C954F339E33D6CD574C945530A2C7054F027",
+      "id": "github_release/github.com/johnkerl/miller/v6.24.0/miller-6.24.0-linux-amd64.tar.gz",
+      "checksum": "2077AF0043AD9E65E9037A86D137779C6B48EE4E199810C7D58DDCF2068CB0D9",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/johnkerl/miller/v6.23.1/miller-6.23.1-linux-arm64.tar.gz",
-      "checksum": "C823B11F6AAE03F986D3FC458F15945CD77C706C8E0A1C687B6AC376C05259D0",
+      "id": "github_release/github.com/johnkerl/miller/v6.24.0/miller-6.24.0-linux-arm64.tar.gz",
+      "checksum": "DCCEB5ED42E2F19B06886DE4122636ABE321F28AB01334E6D45675FEE0DEF7F4",
       "algorithm": "sha256"
     },
     {
