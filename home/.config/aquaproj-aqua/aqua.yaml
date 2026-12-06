@@ -31,14 +31,14 @@ packages:
   - name: cli/cli@v2.106.1
   - name: Wilfred/difftastic@0.72.0
   - name: git-lfs/git-lfs@v3.8.1
-  - name: nodejs/node@v26.13.1
+  - name: nodejs/node@v26.14.0
   - name: XAMPPRocky/tokei@v15.0.0
   - name: sharkdp/fd@v10.5.2
   - name: jesseduffield/lazygit@v0.67.0
   - name: go-task/task@v3.55.0
   - name: aws/aws-cli@2.43.3
   - name: astral-sh/uv@0.13.13
-  - name: johnkerl/miller@v6.23.1
+  - name: johnkerl/miller@v6.24.0
   - name: tldr-pages/tlrc@v1.13.1
   - name: k1LoW/git-wt@v0.30.0
   - name: k1LoW/roots@v0.4.2
@@ -82,7 +82,7 @@ packages:
   - name: alexrlocke/neorex@v0.3.1
     registry: local
   - name: agavra/tuicr@v0.30.0
-  - name: DeepanshuMishraa/leaf@v0.20.3
+  - name: DeepanshuMishraa/leaf@v0.20.4
     registry: local
   - name: zzjcool/krd@v0.3.0
     registry: local
