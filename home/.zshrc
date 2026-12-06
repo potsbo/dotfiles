@@ -123,7 +123,7 @@ compdef cascp=scp
 # fzf に host 色の外枠と host 名のラベルは付けない。以前は付けていたが、装飾が多いわりに、
 # どの host かはシェルのプロンプトで足りる。
 
-# VSCode で emacs キーバインドを使うため
+# Ctrl+A,E,K,R 等の動作のため
 bindkey -e
 
 # Rex (iOS) は Ctrl+I を Tab (^I) でなく CSI u (ESC [105;5u) で送る。Tab と同じく補完にする
