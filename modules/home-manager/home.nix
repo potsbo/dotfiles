@@ -24,6 +24,16 @@ in
   xdg.enable = true;
 
   home = {
+    # stateVersion は home-manager の版ではない。既存の環境を壊しうる既定値の変更を、
+    # どの版の側で受けるかの宣言。home-manager を更新しても上げる必要はない。
+    # 24.05 という値を選んだ理由は残っていない。
+    # 2026-12 に 27.05 へ上げて全ホストの eval を比べたところ、Linux のホストは出力が
+    # 一切変わらず、Mac のホストでだけ次の 2 つが変わった:
+    # - 25.11: targets.darwin.linkApps が copyApps に替わる。home.packages の .app を
+    #   ~/Applications/Home Manager Apps に store への symlink ではなくコピーで置き、
+    #   Spotlight から見えるようになる
+    # - 26.05: programs.man.package が man-db から null になり、macOS 標準の man を使う
+    # 上げるなら、この 2 つを Mac で受け入れてよいか確かめてから。
     stateVersion = "24.05";
 
     # release check を切ってよいのは、flake.nix で nixpkgs が nixos-unstable、
