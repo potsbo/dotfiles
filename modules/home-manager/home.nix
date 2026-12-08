@@ -25,16 +25,17 @@ in
 
   home = {
     # stateVersion は home-manager の版ではない。既存の環境を壊しうる既定値の変更を、
-    # どの版の側で受けるかの宣言。home-manager を更新しても上げる必要はない。
-    # 24.05 という値を選んだ理由は残っていない。
-    # 2026-12 に 27.05 へ上げて全ホストの eval を比べたところ、Linux のホストは出力が
-    # 一切変わらず、Mac のホストでだけ次の 2 つが変わった:
+    # どの版の側で受けるかの宣言。home-manager を更新しても上げる必要はない。上げるなら、
+    # 全ホストの home-manager の出力を eval で比べ、変わるものを受け入れてよいか確かめてから。
+    # 2026-12 に 24.05 から 27.05 へ上げた。Linux のホストは出力が変わらず、Mac のホストで
+    # 次の 2 つを受け入れた:
     # - 25.11: targets.darwin.linkApps が copyApps に替わる。home.packages の .app を
     #   ~/Applications/Home Manager Apps に store への symlink ではなくコピーで置き、
-    #   Spotlight から見えるようになる
-    # - 26.05: programs.man.package が man-db から null になり、macOS 標準の man を使う
-    # 上げるなら、この 2 つを Mac で受け入れてよいか確かめてから。
-    stateVersion = "24.05";
+    #   Spotlight から見えるようになる。代わりに、.app があるとその更新に端末の
+    #   App Management 権限 (ssh 越しなら Full Disk Access) が要り、無いと activation が止まる。
+    # - 26.05: programs.man.package が man-db から null になり、`man` は macOS 標準の
+    #   /usr/bin/man になる。nix で入れた package の man page は引き続き入る。
+    stateVersion = "27.05";
 
     # release check を切ってよいのは、flake.nix で nixpkgs が nixos-unstable、
     # home-manager が master を追い、home-manager が nixpkgs を follows している間だけ。
