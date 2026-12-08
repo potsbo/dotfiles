@@ -73,7 +73,7 @@ packages:
   - name: yusukebe/ax@v0.1.25
     registry: local
   - name: modem-dev/hunk@v0.25.0
-  - name: folbricht/desync@v1.2.0
+  - name: folbricht/desync@v1.2.1
     registry: local
   # aqua-registry の定義が 2.71.0 の asset 名に追従していないので local で上書き (registry.yaml)。
   - name: fastfetch-cli/fastfetch@2.72.0
