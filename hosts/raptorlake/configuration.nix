@@ -32,6 +32,28 @@
       interval = "monthly";
       fileSystems = [ "/" ];
     };
+
+    # 電源ボタンを押しても何もしない。2026-12-08 に誰かが触れた単押しで logind が
+    # poweroff し、1 時間半止まっていた。このホストは家から使うので、止まると
+    # オフィスに行くまで戻せない。
+    #
+    # わざと止めるなら ssh して `systemctl poweroff`。ssh が届かない・OS が固まった
+    # ときは電源ボタンを 4 秒押し続ける。これはチップセットの強制断で OS を介さないので、
+    # この設定に関係なく効き、画面もキーボードも要らない (ゲストの Windows ごと電源が
+    # 落ちるだけで、きれいには止まらない)。
+    #
+    # 長押しでだけ止める (HandlePowerKeyLongPress = poweroff) は、書いても効かない。
+    # ACPI の電源ボタン (kernel の drivers/acpi/button.c) は押した瞬間に press と
+    # release を続けて送るので、logind には押している長さが届かず、5 秒の長押し判定が
+    # 成立しない。届いたとしても 4 秒の強制断が先に来る。
+    # 単押しを lock / suspend にもしない。headless で lock する画面が無く、suspend は
+    # server.nix で止めてあり、寝ても到達できなくなるのは poweroff と同じ。
+    # 二度押しで止める仕組みは logind に無く、acpid のハンドラとして自作になる。
+    # 上の 2 つの手段で足りるうえ、反応が無いからもう一度押す、で事故が再発する。
+    #
+    # server.nix (role) に置かないのは、単押しで止まって困るかが、他人が触れる場所に
+    # 置いているかで決まるから。role はそこを表していない。
+    logind.settings.Login.HandlePowerKey = "ignore";
   };
 
   # swap はディスクに置かず zram のみ。btrfs 上の swapfile は専用の nodatacow
