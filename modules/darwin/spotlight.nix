@@ -8,6 +8,8 @@ let
   # Spotlight で引けなくてよい場所はここで外す。
   # ~/Library を丸ごと外さないのは、その下の iCloud Drive (Mobile Documents) と
   # CloudStorage (Google Drive) を検索から落とさないため。
+  # ~/.local (worktree 置き場)、~/.cache、~/.claude のようにドットで始まる場所は並べない。
+  # Spotlight は最初から見ておらず、書き込んでも mdworker は触りに来ない (fs_usage で確認)。
   excluded = [
     "${home}/Library/Application Support"
     "${home}/Library/Caches"
