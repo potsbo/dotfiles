@@ -706,23 +706,23 @@
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/mr-karan/doggo/v1.4.2/doggo-darwin-aarch64.tar.gz",
-      "checksum": "31C1C765A61FAD93F8B616BCAFCA69F4A9C701AD7911850865760C82BFFA6532",
+      "id": "github_release/github.com/mr-karan/doggo/v1.5.0/doggo-darwin-aarch64.tar.gz",
+      "checksum": "4AFA152C61C043169DE995A01C13A943A435B850D479060C1E516EC371E86758",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/mr-karan/doggo/v1.4.2/doggo-darwin-x86_64.tar.gz",
-      "checksum": "0E83BFB39D1A8ACE355B6F2E49544D19BFD17F738BE5F0FE929889DF3604ECEC",
+      "id": "github_release/github.com/mr-karan/doggo/v1.5.0/doggo-darwin-x86_64.tar.gz",
+      "checksum": "D21544599A3CA39BAA0CEE063F586D4A2D8FC73C43667786A0C93FC43D97FD37",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/mr-karan/doggo/v1.4.2/doggo-linux-aarch64.tar.gz",
-      "checksum": "87F876E7C7F78282B4CEB5CFEF119A82F9BFA54EF7E6AB916E5A6EDB5F1CB878",
+      "id": "github_release/github.com/mr-karan/doggo/v1.5.0/doggo-linux-aarch64.tar.gz",
+      "checksum": "D89C906AE017C1EB43DA800883C366334AB84C360244CBB76D2D2B3483324891",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/mr-karan/doggo/v1.4.2/doggo-linux-x86_64.tar.gz",
-      "checksum": "634D88C92E1E98A8E5F6BC9758CA39A797F4237E4C542156E48C441BE702742C",
+      "id": "github_release/github.com/mr-karan/doggo/v1.5.0/doggo-linux-x86_64.tar.gz",
+      "checksum": "61E05402B9F00B7E9A655F2C2F78B82A9C5D1465C0080E38998110DC75B07614",
       "algorithm": "sha256"
     },
     {
