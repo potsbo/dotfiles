@@ -466,23 +466,23 @@
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/github/copilot-cli/v1.0.127/copilot-darwin-arm64.tar.gz",
-      "checksum": "5D01215B726BB229F5AE2963837024A2A965B05ADB100D139D9FF762B22627E1",
+      "id": "github_release/github.com/github/copilot-cli/v1.0.128/copilot-darwin-arm64.tar.gz",
+      "checksum": "0F3B25A8BB122D748A3ED09338BE6AAC849530AB58484966E80C72E33C7504E6",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/github/copilot-cli/v1.0.127/copilot-darwin-x64.tar.gz",
-      "checksum": "30B9BEDE5C914AEBEE37E7C2CA213DC85026B60234FAB60BE1FF63341C5B058B",
+      "id": "github_release/github.com/github/copilot-cli/v1.0.128/copilot-darwin-x64.tar.gz",
+      "checksum": "C22316EC422FB52788F48F85816225F265CDE20CC89D8F6101CDC6855591D466",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/github/copilot-cli/v1.0.127/copilot-linux-arm64.tar.gz",
-      "checksum": "EA3888DAF6943926314B7EA8F95BFD7EEA0A71B2D584390D75C5673CE328936A",
+      "id": "github_release/github.com/github/copilot-cli/v1.0.128/copilot-linux-arm64.tar.gz",
+      "checksum": "0577F2192CD971085C6DBEDD503C8B31430168C939BAAF55437489DCF3680789",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/github/copilot-cli/v1.0.127/copilot-linux-x64.tar.gz",
-      "checksum": "45B89BA5C4CCB245998B6FD389598772DBF2BB74438DE1100602BAC64DD1B797",
+      "id": "github_release/github.com/github/copilot-cli/v1.0.128/copilot-linux-x64.tar.gz",
+      "checksum": "9447E637F62009E9147DE6708F147A90104D61BBC1FC8A1ACE9DE5BEA32922DB",
       "algorithm": "sha256"
     },
     {
