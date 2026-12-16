@@ -21,23 +21,23 @@
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/DeepanshuMishraa/leaf/v0.20.5/leaf-aarch64-apple-darwin.tar.gz",
-      "checksum": "E15B570F17C460197496844CDCC32D069D11EF7717BB23AB5A6379857B851BD3",
+      "id": "github_release/github.com/DeepanshuMishraa/leaf/v0.22.0/leaf-aarch64-apple-darwin.tar.gz",
+      "checksum": "0C3219FEB369268569BD42889A34C5AF58351516242294196F6E288A94491CB8",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/DeepanshuMishraa/leaf/v0.20.5/leaf-aarch64-unknown-linux-gnu.tar.gz",
-      "checksum": "63F07F5F1567673B2E442F92805EEF1A45EC1A5AE30B305FC52CF62DB81AC38C",
+      "id": "github_release/github.com/DeepanshuMishraa/leaf/v0.22.0/leaf-aarch64-unknown-linux-gnu.tar.gz",
+      "checksum": "8529D6BBA9B9C1F484117C4FDA00FFA865A02034CC8A8C2291B4A4F6E4415B99",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/DeepanshuMishraa/leaf/v0.20.5/leaf-x86_64-apple-darwin.tar.gz",
-      "checksum": "C788404701838FEC2E83114C247C3CA4A353FB6E55B547F3A5F9D9BF1286F0DF",
+      "id": "github_release/github.com/DeepanshuMishraa/leaf/v0.22.0/leaf-x86_64-apple-darwin.tar.gz",
+      "checksum": "34C5ABEF38C4833F40C74173D58E209C28C19552DF69F79708755924162EA0B9",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/DeepanshuMishraa/leaf/v0.20.5/leaf-x86_64-unknown-linux-gnu.tar.gz",
-      "checksum": "AB237C6B20556E4F2C2260A9CD3759EE8284CEEDCE8E487B5F6A0BDFE6C51B73",
+      "id": "github_release/github.com/DeepanshuMishraa/leaf/v0.22.0/leaf-x86_64-unknown-linux-gnu.tar.gz",
+      "checksum": "8533CFC4A32D9FCACC8719CDD869F365956E49D212781C1C051A013F92A5BC50",
       "algorithm": "sha256"
     },
     {
@@ -81,23 +81,23 @@
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/agavra/tuicr/v0.30.0/tuicr-0.30.0-aarch64-apple-darwin.tar.gz",
-      "checksum": "082EB71CB9D6513F47D9571975F31A84318BC08893A306D110112EE6EDABD276",
+      "id": "github_release/github.com/agavra/tuicr/v0.31.0/tuicr-0.31.0-aarch64-apple-darwin.tar.gz",
+      "checksum": "2957303A5D2101C93BE6CFBF408E3783271820DFA671DA746EAA67F6900CE53F",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/agavra/tuicr/v0.30.0/tuicr-0.30.0-aarch64-unknown-linux-musl.tar.gz",
-      "checksum": "01AD73BFBFE957709C4E8D834D988F903159B94E0597CD14758110A0E3E89127",
+      "id": "github_release/github.com/agavra/tuicr/v0.31.0/tuicr-0.31.0-aarch64-unknown-linux-musl.tar.gz",
+      "checksum": "ACAFB49843DFE86BB7327A5E3D086BC4B2A70EE2DBD6EAB08EBD3A159247BB5A",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/agavra/tuicr/v0.30.0/tuicr-0.30.0-x86_64-apple-darwin.tar.gz",
-      "checksum": "4D2DFD4D7D1A8EA4311C1C4232F8A329F3875797A0CE582639A3BA8559800CDA",
+      "id": "github_release/github.com/agavra/tuicr/v0.31.0/tuicr-0.31.0-x86_64-apple-darwin.tar.gz",
+      "checksum": "0939BF66E42B4B24A9C4767DD67DFDAC553305D67DE88DF87BF4FA844CAEC2FE",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/agavra/tuicr/v0.30.0/tuicr-0.30.0-x86_64-unknown-linux-musl.tar.gz",
-      "checksum": "BBD7A358C8450613177359BFBCC4BDBBA68C98835311C5E424053A005610C9D2",
+      "id": "github_release/github.com/agavra/tuicr/v0.31.0/tuicr-0.31.0-x86_64-unknown-linux-musl.tar.gz",
+      "checksum": "8171308B47244E8A072C13922BB62C57BF9EA46149D14F11278021E923DA96AE",
       "algorithm": "sha256"
     },
     {
@@ -121,53 +121,53 @@
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/alexrlocke/neorex/v0.3.1/neorex-aarch64-linux.tar.gz",
-      "checksum": "EBDD645DAA0714D3959EE05635F72C06D680F44D4F9859A78EB304FF00B30287",
+      "id": "github_release/github.com/alexrlocke/neorex/v0.3.2/neorex-aarch64-linux.tar.gz",
+      "checksum": "EEECEA591BE48A2CA74FB4F2DF117353A47803AD17060BD3448C7D45C78BE58A",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/alexrlocke/neorex/v0.3.1/neorex-aarch64-macos.tar.gz",
-      "checksum": "3D8A8D062834EF605A1DE413D638E7CBC8F9CA387FC82EF600BD831A935D074E",
+      "id": "github_release/github.com/alexrlocke/neorex/v0.3.2/neorex-aarch64-macos.tar.gz",
+      "checksum": "FA5614C15F1FFA6FDCA87A81EFD3FCFADD6399195E43CB3C11E20A806C8F7535",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/alexrlocke/neorex/v0.3.1/neorex-x86_64-linux.tar.gz",
-      "checksum": "E8C706D0A49CCE9E8EA24D809ADD9728C8F5FCEF9C2E70C2106BAB7768117DDF",
+      "id": "github_release/github.com/alexrlocke/neorex/v0.3.2/neorex-x86_64-linux.tar.gz",
+      "checksum": "45C9B6114BDA03F296A3E74B8BCCE56B3AB5DECEC234B357F7A6B884BC65A793",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/alexrlocke/neorex/v0.3.1/neorex-x86_64-macos.tar.gz",
-      "checksum": "AC94BECB5B3BF743D17D655C7B58FEEDEFCD7A9BF8E0DA4EF19CBEFD51C889B2",
+      "id": "github_release/github.com/alexrlocke/neorex/v0.3.2/neorex-x86_64-macos.tar.gz",
+      "checksum": "838C15B39BF41D9211D44D1347E8610240F248D0161FCE69C9CA2FFDC28A38CF",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/anthropics/claude-code/v2.1.339/claude-darwin-arm64.tar.gz",
-      "checksum": "D0D1742CF53A4B8B70E8AE3804DEF3BEA2D288807BE75DE570D959CA07854126",
+      "id": "github_release/github.com/anthropics/claude-code/v2.1.348/claude-darwin-arm64.tar.gz",
+      "checksum": "59601100A0DBEDE790391CDD605366999DEC6E25C66EEC60217B3512C1D90BF8",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/anthropics/claude-code/v2.1.339/claude-darwin-x64.tar.gz",
-      "checksum": "02BFB0C0E492C441B949EE540A33660FEF48BF9E3A0C2ACB1F52049DD5C3C2D7",
+      "id": "github_release/github.com/anthropics/claude-code/v2.1.348/claude-darwin-x64.tar.gz",
+      "checksum": "C502273D1C56473C45A1FFD6510581BFE8728FF91CDE02350AEE65C8945947E4",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/anthropics/claude-code/v2.1.339/claude-linux-arm64-musl.tar.gz",
-      "checksum": "2158313A089463E8933C8E85A1E5DEF4231EEFEE274FE1F132AF885B7737879C",
+      "id": "github_release/github.com/anthropics/claude-code/v2.1.348/claude-linux-arm64-musl.tar.gz",
+      "checksum": "9C69B53AE2D947BA777CBFEFE2EA87623FE01987F36B0A6BE9ED1A3240404881",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/anthropics/claude-code/v2.1.339/claude-linux-arm64.tar.gz",
-      "checksum": "1CEDF4B791BDC652E4CFC251821B5678921C5101FB5ADF85713B67D1D2592866",
+      "id": "github_release/github.com/anthropics/claude-code/v2.1.348/claude-linux-arm64.tar.gz",
+      "checksum": "BE563BCC913431D51F1C10D4FFA4E657153329D5392AB4AD447B6C3B2A3BC8D6",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/anthropics/claude-code/v2.1.339/claude-linux-x64-musl.tar.gz",
-      "checksum": "1378028A055B7CA0C63D374D4FD4C6FF2363F6F2A5AE9516217E65DA5A8C3FCB",
+      "id": "github_release/github.com/anthropics/claude-code/v2.1.348/claude-linux-x64-musl.tar.gz",
+      "checksum": "85C83F79657D487A082D02D72B7CFE85A079B22D06BA3ABAECBB289650F8032F",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/anthropics/claude-code/v2.1.339/claude-linux-x64.tar.gz",
-      "checksum": "49394A248B4E554E3DDF3CF7540A118BEBAA89DE09414BC2C0CE73329A926CAB",
+      "id": "github_release/github.com/anthropics/claude-code/v2.1.348/claude-linux-x64.tar.gz",
+      "checksum": "CBAD4FD9A2D657E8AF899831A7259FAE24016AA88C3C8CCD0F67059C1FCFB42D",
       "algorithm": "sha256"
     },
     {
@@ -181,23 +181,23 @@
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/astral-sh/uv/0.13.13/uv-aarch64-apple-darwin.tar.gz",
-      "checksum": "9E859AB62A9AD9A37AD8F33BB6982FD1529F1D6CD166355B77EB30FEC703A5E5",
+      "id": "github_release/github.com/astral-sh/uv/0.13.16/uv-aarch64-apple-darwin.tar.gz",
+      "checksum": "6705A3FDF9D789910AEB02BCD0B5AA865C62E7A524C5EF997599F263D98EC94C",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/astral-sh/uv/0.13.13/uv-aarch64-unknown-linux-musl.tar.gz",
-      "checksum": "F6EAB0649A3544E687EF5ECACAC27130054FBBB53251F9BC97302BD10CD95FBE",
+      "id": "github_release/github.com/astral-sh/uv/0.13.16/uv-aarch64-unknown-linux-musl.tar.gz",
+      "checksum": "C77507DC9736990C165D85D770DD71429145ADBCA18E26E08A0576D095521511",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/astral-sh/uv/0.13.13/uv-x86_64-apple-darwin.tar.gz",
-      "checksum": "3D03ADBDD9F943190A6CC21042396D084F5389A2F2FDEEA947616ED8F39D90F5",
+      "id": "github_release/github.com/astral-sh/uv/0.13.16/uv-x86_64-apple-darwin.tar.gz",
+      "checksum": "E76E05D64074F93886EA529D35CBADEA6E416761C901912CCF2E921529B51EF2",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/astral-sh/uv/0.13.13/uv-x86_64-unknown-linux-musl.tar.gz",
-      "checksum": "926D1122D4033FC7FF0D710D65430D98FDB2FAD1FD527EE7FB78AD244910A271",
+      "id": "github_release/github.com/astral-sh/uv/0.13.16/uv-x86_64-unknown-linux-musl.tar.gz",
+      "checksum": "C8FEA3319E17287DB480499FC84D24047001F5D556415E119101EFEFA16B1121",
       "algorithm": "sha256"
     },
     {
@@ -261,23 +261,23 @@
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/cli/cli/v2.106.1/gh_2.106.1_linux_amd64.tar.gz",
-      "checksum": "1BBAB1A7006C882DCFB729EA48DD592958B0A681B38DA26692018F941955266D",
+      "id": "github_release/github.com/cli/cli/v2.107.0/gh_2.107.0_linux_amd64.tar.gz",
+      "checksum": "3FF57EE1D323CF8CCB836F8FA4E59B9490AEC0EBF596478E90F2DDD796BBB270",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/cli/cli/v2.106.1/gh_2.106.1_linux_arm64.tar.gz",
-      "checksum": "B661012CB007E5BB27DDC95946C1A4280D266F93AF0C99CAE7623B7480B72024",
+      "id": "github_release/github.com/cli/cli/v2.107.0/gh_2.107.0_linux_arm64.tar.gz",
+      "checksum": "2AA49071B5CC4665AE6F3AF7D513F874FA9A648DAF0AA4107F0630444FFBCA1F",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/cli/cli/v2.106.1/gh_2.106.1_macOS_amd64.zip",
-      "checksum": "58E9120D5A62718D5E9F467478E58177FE27A5764C421181742BCD10D961A5BA",
+      "id": "github_release/github.com/cli/cli/v2.107.0/gh_2.107.0_macOS_amd64.zip",
+      "checksum": "FDAEB8BC75E2AF94EF5BEB57723C9D7521E546070479DFFA370F98DE95F006BE",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/cli/cli/v2.106.1/gh_2.106.1_macOS_arm64.zip",
-      "checksum": "629E8B6EA3D0E915091E65EF6477515C839885EBA7C188383DC8773702C746D1",
+      "id": "github_release/github.com/cli/cli/v2.107.0/gh_2.107.0_macOS_arm64.zip",
+      "checksum": "91E143FC21DF77EC3130B7E68711F71075DD6AAE330296F25FC8819A2F574FBE",
       "algorithm": "sha256"
     },
     {
@@ -311,23 +311,23 @@
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/denoland/deno/v2.9.8/deno-aarch64-apple-darwin.zip",
-      "checksum": "9F0BF660393DA2EAFF044CDC7444CB08C73F235849B61D224D825A194CE7C98E",
+      "id": "github_release/github.com/denoland/deno/v2.9.9/deno-aarch64-apple-darwin.zip",
+      "checksum": "09A92F9C78AE8F6215631156DD5585F038AA81F9E20D185D6F8A7DCFE925E17F",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/denoland/deno/v2.9.8/deno-aarch64-unknown-linux-gnu.zip",
-      "checksum": "D49596C20B9788CF8F5D8DDF644103D4BDE56ED239753F0BDB92BA9361D51905",
+      "id": "github_release/github.com/denoland/deno/v2.9.9/deno-aarch64-unknown-linux-gnu.zip",
+      "checksum": "038787CEF2029B4C8260ABFEA17BBFD7B7AF2D62E023D4D629D0006848C36DF1",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/denoland/deno/v2.9.8/deno-x86_64-apple-darwin.zip",
-      "checksum": "4B2F5EDD2639B7470F034238B321D7002D8DFB4726D8558F52C17AFAC370EB2C",
+      "id": "github_release/github.com/denoland/deno/v2.9.9/deno-x86_64-apple-darwin.zip",
+      "checksum": "A9B39EF1FB1839EB3A5C37573F3967CE43BE4EA0CC0592CACEC7A924B2F9E6CB",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/denoland/deno/v2.9.8/deno-x86_64-unknown-linux-gnu.zip",
-      "checksum": "E890975BC2549807BBCC0B584FFAFDA72CC7C93349DD99C80483DD784F6C4609",
+      "id": "github_release/github.com/denoland/deno/v2.9.9/deno-x86_64-unknown-linux-gnu.zip",
+      "checksum": "96D071A7EFE3104F3AAB665EA4CFD7BE8268A9B0E1ECDB4648B0108DA91DD909",
       "algorithm": "sha256"
     },
     {
@@ -466,23 +466,23 @@
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/github/copilot-cli/v1.0.121/copilot-darwin-arm64.tar.gz",
-      "checksum": "3F11E22C5A5E6D47E094D2AE472F3883885A2932736D85932BBA26728AF2D381",
+      "id": "github_release/github.com/github/copilot-cli/v1.0.128/copilot-darwin-arm64.tar.gz",
+      "checksum": "0F3B25A8BB122D748A3ED09338BE6AAC849530AB58484966E80C72E33C7504E6",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/github/copilot-cli/v1.0.121/copilot-darwin-x64.tar.gz",
-      "checksum": "1C8DD441E59F312461CDCB4B3EC1DECE36EB705A766212D0CE9270445FF6F6C7",
+      "id": "github_release/github.com/github/copilot-cli/v1.0.128/copilot-darwin-x64.tar.gz",
+      "checksum": "C22316EC422FB52788F48F85816225F265CDE20CC89D8F6101CDC6855591D466",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/github/copilot-cli/v1.0.121/copilot-linux-arm64.tar.gz",
-      "checksum": "26644DE7527063A2D422BD9AA32C6C48F9F5D2DF27F1EAC9921EAB8929C7D383",
+      "id": "github_release/github.com/github/copilot-cli/v1.0.128/copilot-linux-arm64.tar.gz",
+      "checksum": "0577F2192CD971085C6DBEDD503C8B31430168C939BAAF55437489DCF3680789",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/github/copilot-cli/v1.0.121/copilot-linux-x64.tar.gz",
-      "checksum": "27A269D41BD5436A1CCA1F8763CEDC957C52E5CF185999374A9F679114A0F267",
+      "id": "github_release/github.com/github/copilot-cli/v1.0.128/copilot-linux-x64.tar.gz",
+      "checksum": "9447E637F62009E9147DE6708F147A90104D61BBC1FC8A1ACE9DE5BEA32922DB",
       "algorithm": "sha256"
     },
     {
@@ -526,23 +526,23 @@
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/jesseduffield/lazygit/v0.67.0/lazygit_0.67.0_darwin_arm64.tar.gz",
-      "checksum": "AA022063125F758BA32ACDE9F983D86CF61ED29251BC591E15C663FF9DB97F08",
+      "id": "github_release/github.com/jesseduffield/lazygit/v0.68.0/lazygit_0.68.0_darwin_arm64.tar.gz",
+      "checksum": "FE9FEC74347DD42EB82D89C85AD0CFC8182B127D64AB1ABC10168AE5C810862E",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/jesseduffield/lazygit/v0.67.0/lazygit_0.67.0_darwin_x86_64.tar.gz",
-      "checksum": "3038D8745AE35BBA758351995967DB76E7C5E8B88DA80D0F86FB4F55211754EB",
+      "id": "github_release/github.com/jesseduffield/lazygit/v0.68.0/lazygit_0.68.0_darwin_x86_64.tar.gz",
+      "checksum": "C1959ACF74A07087EB5892A7064981A16B8438973723950A2936D6E76A3B1901",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/jesseduffield/lazygit/v0.67.0/lazygit_0.67.0_linux_arm64.tar.gz",
-      "checksum": "9D526B51C288110F5BF5D799075BA877705D350CA19537D2B8D8A7C8E5C2B1DB",
+      "id": "github_release/github.com/jesseduffield/lazygit/v0.68.0/lazygit_0.68.0_linux_arm64.tar.gz",
+      "checksum": "13B33EFD07DA18BB72728C794AAFBCD5A5F6DD21AD427A235E4EDF161660CCCE",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/jesseduffield/lazygit/v0.67.0/lazygit_0.67.0_linux_x86_64.tar.gz",
-      "checksum": "0347B058CECCD067F412E6DB1A40217A4161FCA53663183FFE34D0AC429A3F87",
+      "id": "github_release/github.com/jesseduffield/lazygit/v0.68.0/lazygit_0.68.0_linux_x86_64.tar.gz",
+      "checksum": "A6D8B2B1E193F5A51CD69D7F33009D38842E57740A38099DEB0A2865CD7C58A4",
       "algorithm": "sha256"
     },
     {
@@ -666,23 +666,23 @@
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/mikefarah/yq/v4.54.3/yq_darwin_amd64",
-      "checksum": "6BBF9496EDDBCC18EEB3047AC9EE8A400FF184D44A1F38CC55893185370D4B98300CE9D37293C9CB39CA2826A2F84FCAAD100346EBD1887E60A9A4E34C2E114D",
+      "id": "github_release/github.com/mikefarah/yq/v4.55.1/yq_darwin_amd64",
+      "checksum": "2C4A48B40C346D66F7F864CF3F6FD7C33A9CEAC1B9B3A272FA16973786849EFFC24746C25C5D27B96EFAA32B6CD936474CB092E4DDB82FD5FA437426872691A5",
       "algorithm": "sha512"
     },
     {
-      "id": "github_release/github.com/mikefarah/yq/v4.54.3/yq_darwin_arm64",
-      "checksum": "03ED7026BA8BE7B8D534ED029A950115E7FB2838BD84555E012004751FD073C6240B2F020D2F6A70ED394E76550A55B66427A4FE82B481E1560C53E8E220CFDF",
+      "id": "github_release/github.com/mikefarah/yq/v4.55.1/yq_darwin_arm64",
+      "checksum": "3B4FC1D43EC51E1A81CB941824C1CAE991A73517D188D2548C71DE6FFF45897098990200AE098F08C0536BB2242118161F00D6D24D1EFF2CBDAE969963253A8E",
       "algorithm": "sha512"
     },
     {
-      "id": "github_release/github.com/mikefarah/yq/v4.54.3/yq_linux_amd64",
-      "checksum": "878AE8D298D3E1159B9272A093618F4AEE78FA118B2D4C2947C90E54F80DEFDA9914E7A42CE5465AF523D704B15AEAEF9B36B88347BC65D21C13AD6339BF54B7",
+      "id": "github_release/github.com/mikefarah/yq/v4.55.1/yq_linux_amd64",
+      "checksum": "575A6ECF89867EC26AF3B9DA1477F559E2C7FA5254E53A9D39E98847CB63D8C36B5ECD1CE1BCDFDE4D4F211361132DF8D9054B041881298B66D384D917E75366",
       "algorithm": "sha512"
     },
     {
-      "id": "github_release/github.com/mikefarah/yq/v4.54.3/yq_linux_arm64",
-      "checksum": "A5D57AECCF68F5C53E55B2522AEFD65CB88567E3F0D5670150F98A34BB76B1BB0FC9FB71CEF025D1ECAB2D9B155AC318154A73EB82A7B62BBE98F839FD940894",
+      "id": "github_release/github.com/mikefarah/yq/v4.55.1/yq_linux_arm64",
+      "checksum": "56149AE6EDDCFA8B7C51D07CBE25F4B6BCFF5D1D79E8A7FFADC28A0E2B4DF0EF01F5C9E896180A7FB7C8BC456C59E4077469249E73C905B5EABF34D9F82E3561",
       "algorithm": "sha512"
     },
     {
@@ -706,23 +706,23 @@
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/mr-karan/doggo/v1.4.2/doggo-darwin-aarch64.tar.gz",
-      "checksum": "31C1C765A61FAD93F8B616BCAFCA69F4A9C701AD7911850865760C82BFFA6532",
+      "id": "github_release/github.com/mr-karan/doggo/v1.5.0/doggo-darwin-aarch64.tar.gz",
+      "checksum": "4AFA152C61C043169DE995A01C13A943A435B850D479060C1E516EC371E86758",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/mr-karan/doggo/v1.4.2/doggo-darwin-x86_64.tar.gz",
-      "checksum": "0E83BFB39D1A8ACE355B6F2E49544D19BFD17F738BE5F0FE929889DF3604ECEC",
+      "id": "github_release/github.com/mr-karan/doggo/v1.5.0/doggo-darwin-x86_64.tar.gz",
+      "checksum": "D21544599A3CA39BAA0CEE063F586D4A2D8FC73C43667786A0C93FC43D97FD37",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/mr-karan/doggo/v1.4.2/doggo-linux-aarch64.tar.gz",
-      "checksum": "87F876E7C7F78282B4CEB5CFEF119A82F9BFA54EF7E6AB916E5A6EDB5F1CB878",
+      "id": "github_release/github.com/mr-karan/doggo/v1.5.0/doggo-linux-aarch64.tar.gz",
+      "checksum": "D89C906AE017C1EB43DA800883C366334AB84C360244CBB76D2D2B3483324891",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/mr-karan/doggo/v1.4.2/doggo-linux-x86_64.tar.gz",
-      "checksum": "634D88C92E1E98A8E5F6BC9758CA39A797F4237E4C542156E48C441BE702742C",
+      "id": "github_release/github.com/mr-karan/doggo/v1.5.0/doggo-linux-x86_64.tar.gz",
+      "checksum": "61E05402B9F00B7E9A655F2C2F78B82A9C5D1465C0080E38998110DC75B07614",
       "algorithm": "sha256"
     },
     {
@@ -746,43 +746,43 @@
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/neovim/neovim/v0.12.7/nvim-linux-arm64.tar.gz",
-      "checksum": "30A7B798B35426F6D3197C6B780F6F3860125C14F8CC12D10DF1D43E60AEE4EB",
+      "id": "github_release/github.com/neovim/neovim/v0.13.0/nvim-linux-arm64.tar.gz",
+      "checksum": "2B7008F7F7DBF794B5D9E9A21422D629B4E46DF98954B67ECA1E0700C21F98B8",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/neovim/neovim/v0.12.7/nvim-linux-x86_64.tar.gz",
-      "checksum": "BB488A65A18B75C4BF35F128AC91B962EAB845BA0E89685F33609B70F6090A12",
+      "id": "github_release/github.com/neovim/neovim/v0.13.0/nvim-linux-x86_64.tar.gz",
+      "checksum": "C5729F72F4E1928B5A986237F6B9E0751471724734389C3D6110DAB857A805A0",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/neovim/neovim/v0.12.7/nvim-macos-arm64.tar.gz",
-      "checksum": "465D836C7A5BF950F026C4F2DEBC4764F5699A26E56F431DA098BCBBFEAB2C70",
+      "id": "github_release/github.com/neovim/neovim/v0.13.0/nvim-macos-arm64.tar.gz",
+      "checksum": "E7370C530D093F0E3091FB49A0251F541BFA2DCADC09F39ACC78521E0F011C47",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/neovim/neovim/v0.12.7/nvim-macos-x86_64.tar.gz",
-      "checksum": "1A50E1483158DD5A12E7EBDBDEF194848950E25589E948DDFA00EC02FD49C7B5",
+      "id": "github_release/github.com/neovim/neovim/v0.13.0/nvim-macos-x86_64.tar.gz",
+      "checksum": "3762E9267659514FD361F3BED754BE47AC28B416C4FA83098C88FF2A286EEE79",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/openai/codex/rust-v0.174.0/codex-package-aarch64-apple-darwin.tar.gz",
-      "checksum": "60613F4F92D319FFC3065B8C07BB1339069EAEC7B8E29050C69AED1F59224EF5",
+      "id": "github_release/github.com/openai/codex/rust-v0.177.4/codex-package-aarch64-apple-darwin.tar.gz",
+      "checksum": "3BDE8796924A26BA7A424ACA76C739634BAD495517D605B712DBF0A1C565C32C",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/openai/codex/rust-v0.174.0/codex-package-aarch64-unknown-linux-musl.tar.gz",
-      "checksum": "9F1BB312A958178AC3E08A1CADB39A9F1A7EAA8DB49DE69108E53C4500A5E90A",
+      "id": "github_release/github.com/openai/codex/rust-v0.177.4/codex-package-aarch64-unknown-linux-musl.tar.gz",
+      "checksum": "708FA553AF00BB0CED3695B4D461517A27274AA95BB0D4431061E71F962C0F94",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/openai/codex/rust-v0.174.0/codex-package-x86_64-apple-darwin.tar.gz",
-      "checksum": "E42D50F29BDC504EA98813F3057A03A56B806B1AD972A389B27BD86A528BFA2B",
+      "id": "github_release/github.com/openai/codex/rust-v0.177.4/codex-package-x86_64-apple-darwin.tar.gz",
+      "checksum": "2E2AB7331FF23B58C2CB3A16D9E8B63FFDAFE67F206B81B8F82702B06551F18B",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/openai/codex/rust-v0.174.0/codex-package-x86_64-unknown-linux-musl.tar.gz",
-      "checksum": "C354D08714521549F1B7F68DE00C1ECEAB1672EF621F421E803BA056A7A51013",
+      "id": "github_release/github.com/openai/codex/rust-v0.177.4/codex-package-x86_64-unknown-linux-musl.tar.gz",
+      "checksum": "5723C51C71532ED4B14F842A1378B1662EC893164613F639AA61A6BDB13248E9",
       "algorithm": "sha256"
     },
     {
@@ -1011,18 +1011,18 @@
       "algorithm": "sha256"
     },
     {
-      "id": "http/awscli.amazonaws.com/AWSCLIV2-2.43.4.pkg",
-      "checksum": "C6BAF23F7A0EDFC0EBA62D4074A6A541FD291AA5EEC296CB4E06F26B381097AC",
+      "id": "http/awscli.amazonaws.com/AWSCLIV2-2.44.1.pkg",
+      "checksum": "287532AC12E8632A5B11D10526BF694D77FC818FCCC5173660D93A88C5545F46",
       "algorithm": "sha256"
     },
     {
-      "id": "http/awscli.amazonaws.com/awscli-exe-linux-aarch64-2.43.4.zip",
-      "checksum": "36D5592B1232AF449A4E72C971B3E9BFF0B508085D1E8216254B0652C35F1E76",
+      "id": "http/awscli.amazonaws.com/awscli-exe-linux-aarch64-2.44.1.zip",
+      "checksum": "A2AB353D6CE5DB0EB89D5D79F01DA5858F049074D9A8A79EBF0C6E070832C20C",
       "algorithm": "sha256"
     },
     {
-      "id": "http/awscli.amazonaws.com/awscli-exe-linux-x86_64-2.43.4.zip",
-      "checksum": "A654850D234FCB8ED2AECD6A659E0304655E91F3A6A2767FDF714A2406FFD0D0",
+      "id": "http/awscli.amazonaws.com/awscli-exe-linux-x86_64-2.44.1.zip",
+      "checksum": "D0117B7EB21882A67FF52E43DCF0A3C8F15153A1142A8B9756219501EC9BE702",
       "algorithm": "sha256"
     },
     {
@@ -1056,58 +1056,58 @@
       "algorithm": "sha256"
     },
     {
-      "id": "http/golang.org/dl/go1.27.4.darwin-amd64.tar.gz",
-      "checksum": "2B799377704EF12DB39BD254995D5C348C9CC8D86562CA817724390E56C38F43",
+      "id": "http/golang.org/dl/go1.27.5.darwin-amd64.tar.gz",
+      "checksum": "830CFC7AA9CAC957F03908131BEE2A0E0E5D5B22F1596E2B5DCDD8740E1EE597",
       "algorithm": "sha256"
     },
     {
-      "id": "http/golang.org/dl/go1.27.4.darwin-arm64.tar.gz",
-      "checksum": "91A44A2B8A716600AD94A4F143E156116620DB8828086A6E3602291BE9BD0BB4",
+      "id": "http/golang.org/dl/go1.27.5.darwin-arm64.tar.gz",
+      "checksum": "FC3E42AD253316CA380B8C79650E5949A2070035240BCBA14020400EEF19D2B0",
       "algorithm": "sha256"
     },
     {
-      "id": "http/golang.org/dl/go1.27.4.linux-amd64.tar.gz",
-      "checksum": "7226736C2339719CDA28FBF3A54D71AA63BCEFE376E98CEF00034268DAB24840",
+      "id": "http/golang.org/dl/go1.27.5.linux-amd64.tar.gz",
+      "checksum": "174B28EAEDAB04EF98BF14EE72D24122D14F66FCDE618C76028B61D9F88FFF91",
       "algorithm": "sha256"
     },
     {
-      "id": "http/golang.org/dl/go1.27.4.linux-arm64.tar.gz",
-      "checksum": "3392582988A273A87AB5043EE1B2C9C17A2C3C00580BF9326C47A2E0AAAEAC92",
+      "id": "http/golang.org/dl/go1.27.5.linux-arm64.tar.gz",
+      "checksum": "6646F0FCA41F88090AEF3EBBFC2B93A80B33C329F16F8A140302809EEA0EBBDB",
       "algorithm": "sha256"
     },
     {
-      "id": "http/nodejs.org/dist/v26.14.0/node-v26.14.0-darwin-arm64.tar.gz",
-      "checksum": "1C65AAA7D4F1A86E3448F09C536EA45F6E23E2EF472390EEE080E9A8DEB9A1FE",
+      "id": "http/nodejs.org/dist/v26.15.0/node-v26.15.0-darwin-arm64.tar.gz",
+      "checksum": "6DE622DE10AD1BD66A25D6D5D9CEF09AAFC9B9985A79E83DFA0D52F0C93BE406",
       "algorithm": "sha256"
     },
     {
-      "id": "http/nodejs.org/dist/v26.14.0/node-v26.14.0-darwin-x64.tar.gz",
-      "checksum": "BEB83702DA2B17CEF03A9B714ECE776CCDC4CC424C21D6403E4F5D12D9A74CE8",
+      "id": "http/nodejs.org/dist/v26.15.0/node-v26.15.0-darwin-x64.tar.gz",
+      "checksum": "4CB7BB2D4757F21159359588D340A77DF31C6055AF4948E0891DE910474F7F06",
       "algorithm": "sha256"
     },
     {
-      "id": "http/nodejs.org/dist/v26.14.0/node-v26.14.0-linux-arm64.tar.gz",
-      "checksum": "206121672327663B8B41D73A3A72BD412F4E5D336AAD55CBDB3ABE4AF06787C7",
+      "id": "http/nodejs.org/dist/v26.15.0/node-v26.15.0-linux-arm64.tar.gz",
+      "checksum": "7FEE839B2AC4E5F1ED4CF56C2E484B317E9CA8E06B7829FA10BA465A98251E67",
       "algorithm": "sha256"
     },
     {
-      "id": "http/nodejs.org/dist/v26.14.0/node-v26.14.0-linux-x64.tar.gz",
-      "checksum": "A7FA9204C3F21869DE0E3E6658AD8FBD119ADE99DE373D5791C3B72A7F34341C",
+      "id": "http/nodejs.org/dist/v26.15.0/node-v26.15.0-linux-x64.tar.gz",
+      "checksum": "A531F5C08156828506CB0DB029EF0ED4C4411482A2961763BCB1408FF2DBC0C0",
       "algorithm": "sha256"
     },
     {
-      "id": "http/unofficial-builds.nodejs.org/download/release/v26.14.0/node-v26.14.0-linux-arm64-musl.tar.gz",
-      "checksum": "3102E33C2381663FFE9FCA5627D3DED194E3BB7AAF28CA23426155491BAA1D69",
+      "id": "http/unofficial-builds.nodejs.org/download/release/v26.15.0/node-v26.15.0-linux-arm64-musl.tar.gz",
+      "checksum": "0627D69272F0F6A5E039AB6181886A58FB61C2A4F01F7988C04393551133008C",
       "algorithm": "sha256"
     },
     {
-      "id": "http/unofficial-builds.nodejs.org/download/release/v26.14.0/node-v26.14.0-linux-x64-musl.tar.gz",
-      "checksum": "FC9DC1FE503D016738415448E8514D163A2DB632BA10A96185BFC618F401520C",
+      "id": "http/unofficial-builds.nodejs.org/download/release/v26.15.0/node-v26.15.0-linux-x64-musl.tar.gz",
+      "checksum": "533401EDA25D4F517D668D1F93BC586ECA1E120CA9D68F966518FD4268CFA352",
       "algorithm": "sha256"
     },
     {
-      "id": "registries/github_content/github.com/aquaproj/aqua-registry/v4.596.0/registry.yaml",
-      "checksum": "6BA12426C6B8A03CDF60963E23BD6782DC660B68DDF4CCCC072B3F973D0DC4B3",
+      "id": "registries/github_content/github.com/aquaproj/aqua-registry/v4.606.0/registry.yaml",
+      "checksum": "6A9A3586DB7D9363205B983EDEB60EDAEA3643CCCC3E96BABF789CB6EF3D10F4",
       "algorithm": "sha256"
     }
   ]

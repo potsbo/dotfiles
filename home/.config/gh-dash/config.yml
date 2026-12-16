@@ -83,11 +83,29 @@ defaults:
   refetchIntervalMinutes: 30
 keybindings:
   universal:
+    # nvim の d/h/t/n に合わせる。v4.27.0 は移動後も PR / Issue にキーが届き、
+    # t の絞り込みは再割り当てできないため、上移動だけ Shift を使う。
+    - key: d
+      builtin: prevSection
+    - key: h
+      builtin: down
+    - key: T
+      builtin: up
+    - key: n
+      builtin: nextSection
     # Fn+Down / Fn+Up on Mac laptops
     - key: pgdown
       builtin: pageDown
     - key: pgup
       builtin: pageUp
+  prs:
+    - key: j
+      builtin: diff
+  branches:
+    - key: N
+      builtin: new
+    - key: backspace
+      builtin: delete
 repoPaths: {}
 theme:
   ui:
