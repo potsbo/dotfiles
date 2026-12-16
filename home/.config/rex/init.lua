@@ -326,8 +326,6 @@ rex.set("resume.trust.nvim", {
 --   起こし直すことになる。
 -- - man / bat: pager を子として開くので、前面の less が親の下で動き、Rex は戻さない。
 -- - bandwhich / trip: sudo の下で動かすもので、Rex は戻さない。
--- - codex: 自分で報告するようになる見込みがある (OSC 7501 には素早く追随してきた)。報告すれば Rex が
---   持っている rule (codex resume <uuid>) で戻る。detect で起こすと会話は戻らず、新しい会話になる。
 local any_path = rex.match.under("/")
 local detect_rules = {
   btop = { command = { "btop" } },
