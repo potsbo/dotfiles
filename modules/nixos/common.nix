@@ -51,14 +51,11 @@
   
     nixpkgs.config.allowUnfree = true;
   
-    # Bootloader.
     boot.loader.systemd-boot.enable = true;
     boot.loader.efi.canTouchEfiVariables = true;
   
-    # Set your time zone.
     time.timeZone = "Asia/Tokyo";
   
-    # Select internationalisation properties.
     i18n.defaultLocale = "en_US.UTF-8";
     i18n.supportedLocales = [
       "en_US.UTF-8/UTF-8"

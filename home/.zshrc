@@ -1,5 +1,3 @@
-# ~/.zshrc - 対話シェル用設定
-
 # zsh-defer / evalcache と starship の prompt。store path やホストごとの profile のパスは
 # このファイルに書けないので、nix 側が生成したものを読む。
 source ~/.local/share/zsh/rc.zsh
@@ -31,11 +29,9 @@ zstyle ':completion:*:processes' command 'ps x -o pid,s,args' # complete process
 # 候補が並んだら Tab で順送りするだけでなく、矢印 (と Ctrl+N/P/F/B) で選べるようにする。
 zstyle ':completion:*' menu select
 
-# Spell check
 setopt correct
 setopt dvorak
 
-###setting
 setopt no_beep
 setopt interactive_comments
 # Ctrl+S で端末の出力を止めない (docs/keymap.md E15)。
@@ -66,10 +62,8 @@ unsetopt hist_no_store
 unsetopt hist_ignore_dups
 unsetopt hist_find_no_dups
 
-# ls just after cd
 function chpwd() { ls }
 
-### Utility alias
 # clear(1) は macOS で -x でも履歴を消すため、画面だけ消す制御列を送る。
 # 画面を片付けたあとに完了 activity だけ残らないよう、pane 内の状態も消す。
 clear() {
@@ -78,10 +72,8 @@ clear() {
   fi
 }
 
-# direnv (defer + cache)
 if type direnv &> /dev/null; then zsh-defer _evalcache direnv hook zsh; fi
 
-# fzf (defer + cache)
 if type fzf &> /dev/null; then zsh-defer _evalcache fzf --zsh; fi
 
 # 補完の遅延ロード: `_lazy_completion <cmd> <args...>` で、起動時は _<cmd> に仮の関数を
@@ -173,7 +165,6 @@ if ! command -v open &> /dev/null && command -v xdg-open &> /dev/null; then; ali
 # neorex の不具合に巻き込まれると復旧しにくい。
 if [[ -n "${REX_BLOCK:-}" ]] && command -v neorex &> /dev/null; then; alias nvim='neorex'; fi
 
-# aqua: prompt 毎にパッケージをインストール（~50ms, バックグラウンド実行）
 _aqua_install() {
   aqua install --all --only-link &>/dev/null &!
 }

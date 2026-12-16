@@ -1,6 +1,5 @@
 -- Options are automatically loaded before lazy.nvim startup
 -- Default options that are always set: https://github.com/LazyVim/LazyVim/blob/main/lua/lazyvim/config/options.lua
--- Add any additional options here
 
 -- Cursor 的な AI 補完は LazyVim の extras で組んでいる (lazyvim.json):
 --   ai.copilot-native: Neovim 組み込みの inline completion で Copilot のゴーストテキストを出し、Tab で確定する

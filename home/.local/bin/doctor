@@ -148,7 +148,6 @@ aws_profile=$(awk -v cfg="${AWS_CONFIG_FILE:-$HOME/.config/aws/config}" '
   } }')
 check "aws" "aws login --profile $aws_profile" aws sts get-caller-identity --profile "$aws_profile"
 
-# .zshrc の xfreerdp ラッパーが `op read` する。
 check "op" "op signin" op whoami
 
 # macOS は CLI が app bundle の中にあり PATH に無い。

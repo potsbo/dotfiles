@@ -1,6 +1,5 @@
 -- Keymaps are automatically loaded on the VeryLazy event
 -- Default keymaps that are always set: https://github.com/LazyVim/LazyVim/blob/main/lua/lazyvim/config/keymaps.lua
--- Add any additional keymaps here
 
 -- ⌘S で保存 (docs/keymap.md A12)。端末が kitty keyboard protocol で <D-s> として
 -- 渡してくるのを受ける。端末側で ESC:w⏎ を打ち込む方式 (旧 ghostty) は、Rex では
