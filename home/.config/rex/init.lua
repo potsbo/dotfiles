@@ -108,6 +108,15 @@ local function waiting_panes()
 end
 
 rex.action({
+  name = "move_session_to_end",
+  title = "Move Session to End",
+  run = function(ctx)
+    -- before_session_id を省略すると、件数に関係なく末尾に移る。
+    return checked(rex.call("session.move", { session_id = ctx.session_id }))
+  end,
+})
+
+rex.action({
   name = "focus_waiting",
   title = "Focus Pane Waiting for Input",
   args = { direction = "string" },
@@ -397,6 +406,7 @@ rex.bind("shift+cmd+d", "cwd_split", { direction = "down" })
 rex.bind("cmd+'", "focus_waiting", { direction = "next" })
 rex.bind("shift+cmd+'", "focus_waiting", { direction = "previous" })
 rex.bind("shift+cmd+h", "show_hq")
+rex.bind("shift+cmd+down", "move_session_to_end")
 -- 既定の cmd+/ も残る。アプリをまたいで cmd+b に揃える (docs/keymap.md A14)。
 rex.bind("cmd+b", "client.sidebar.toggle")
 
