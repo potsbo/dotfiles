@@ -406,7 +406,6 @@ rex.bind("shift+cmd+d", "cwd_split", { direction = "down" })
 rex.bind("cmd+'", "focus_waiting", { direction = "next" })
 rex.bind("shift+cmd+'", "focus_waiting", { direction = "previous" })
 rex.bind("shift+cmd+h", "show_hq")
-rex.bind("shift+cmd+down", "move_session_to_end")
 -- 既定の cmd+/ も残る。アプリをまたいで cmd+b に揃える (docs/keymap.md A14)。
 rex.bind("cmd+b", "client.sidebar.toggle")
 
