@@ -281,23 +281,23 @@
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/cloudflare/cloudflared/2026.12.0/cloudflared-darwin-amd64.tgz",
-      "checksum": "09D1BF18AC1659E14D008E4111BE2E312B0227173ACE39F96219C8E1FA3BF5A7",
+      "id": "github_release/github.com/cloudflare/cloudflared/2026.12.2/cloudflared-darwin-amd64.tgz",
+      "checksum": "F64432DC7B116F78F70853900CC2BB2FD8BC2D9B38ACD704B23DCDCE2CACFA97",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/cloudflare/cloudflared/2026.12.0/cloudflared-darwin-arm64.tgz",
-      "checksum": "898C3FBB9660B56C1BADC03E9CB978E9C503C206DC9CE611126DA681DE726D60",
+      "id": "github_release/github.com/cloudflare/cloudflared/2026.12.2/cloudflared-darwin-arm64.tgz",
+      "checksum": "9A01239DC2FBDB1AF4B7EA7230DB612069AE2E6A2CA4466EE70E18B04B7156E3",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/cloudflare/cloudflared/2026.12.0/cloudflared-linux-amd64",
-      "checksum": "55A73F40DFAC9BEE4A3BDE83D8E8FF9364BA35816C4921ADCA949DC4FB9BA3EF",
+      "id": "github_release/github.com/cloudflare/cloudflared/2026.12.2/cloudflared-linux-amd64",
+      "checksum": "758796D8FDEA3C095A6899865E50A7A80B99D12D63A6E0E881AC14DCB1DA51C2",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/cloudflare/cloudflared/2026.12.0/cloudflared-linux-arm64",
-      "checksum": "113022BEB797EB4BB1FA4A32F451AAC7EA013DBFAD1A55EE22B59C424BF2D373",
+      "id": "github_release/github.com/cloudflare/cloudflared/2026.12.2/cloudflared-linux-arm64",
+      "checksum": "4DCAB96C353485A9B7F3919C2762F2875560553469460C821A696B6F16E2D947",
       "algorithm": "sha256"
     },
     {
