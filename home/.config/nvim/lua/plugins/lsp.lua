@@ -69,6 +69,10 @@ return {
             },
           },
         },
+        -- ty は mason では PyPI から入るので、mason が python3 で venv を作れないと入らない。
+        -- NixOS のホストには project の外で使える python3 が無く、`cache` は $HOME で走るので
+        -- 失敗する。aqua (aqua.yaml) で入れた単体のバイナリを PATH から使う。
+        ty = { mason = false },
         vtsls = {
           root_dir = function(bufnr, on_dir)
             if is_deno_project(bufnr) then

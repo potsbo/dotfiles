@@ -6,6 +6,11 @@
 --   ai.sidekick: 編集後に Tab で次の修正箇所へ飛ぶ (Copilot の Next Edit Suggestions) のと、
 --                Claude Code / Codex などの CLI を nvim 内で開いて選択範囲やファイルを渡す (<leader>a)
 
+-- lang.python extra の型チェック LSP。既定の pyright ではなく ty にする。lint と format は
+-- 同じ Astral の ruff が担っていて、ty は 1.0 (2026-12) で安定版になり、型の検査も
+-- pyright より速い。extra は読み込み時にこの値を読むので、plugin の spec ではなくここに置く。
+vim.g.lazyvim_python_lsp = "ty"
+
 vim.api.nvim_create_user_command("CommandShiftF", function()
   require("conform").format({ async = true, lsp_format = "fallback" })
 end, { range = true })
