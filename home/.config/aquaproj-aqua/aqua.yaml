@@ -77,7 +77,7 @@ packages:
   - name: folbricht/desync@v1.2.1
     registry: local
   # aqua-registry の定義が 2.71.0 の asset 名に追従していないので local で上書き (registry.yaml)。
-  - name: fastfetch-cli/fastfetch@2.72.0
+  - name: fastfetch-cli/fastfetch@2.73.1
     registry: local
   - name: cloudflare/cloudflared@2026.12.2
   - name: alexrlocke/neorex@v0.3.2

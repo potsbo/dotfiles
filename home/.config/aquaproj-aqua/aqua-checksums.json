@@ -411,18 +411,18 @@
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/fastfetch-cli/fastfetch/2.72.0/fastfetch-linux-aarch64.tar.gz",
-      "checksum": "18302635AEA6E4CD91A6D82CDA4DA8F740C54DAEA37699A275DCE5CCFF952DD4",
+      "id": "github_release/github.com/fastfetch-cli/fastfetch/2.73.1/fastfetch-linux-aarch64.tar.gz",
+      "checksum": "3BEC241616475D39BC98D1E039E6E01EBC5ED108A990F5DAEDD0F7F35159C9D6",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/fastfetch-cli/fastfetch/2.72.0/fastfetch-linux-amd64.tar.gz",
-      "checksum": "BB18AFE171C65E12FED88EE0F5E5B26031412D6B9C21D6D65D6EBEE15EF8E083",
+      "id": "github_release/github.com/fastfetch-cli/fastfetch/2.73.1/fastfetch-linux-amd64.tar.gz",
+      "checksum": "2D767AE15277135CB3EAFB9B2B03DB1F59670B6722BF70A4DEFBDFF2A86EC30E",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/fastfetch-cli/fastfetch/2.72.0/fastfetch-macos-universal.tar.gz",
-      "checksum": "6DA1B4FC3BC6276F962CD2D10FF237E1DDC2D356A5DA8908DB8208E330FAA415",
+      "id": "github_release/github.com/fastfetch-cli/fastfetch/2.73.1/fastfetch-macos-universal.tar.gz",
+      "checksum": "3719DD5EAE0867BAE61A088496CA35A3ACC6BF7A798E5F692399FC6EE5443368",
       "algorithm": "sha256"
     },
     {
