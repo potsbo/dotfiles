@@ -371,23 +371,23 @@
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/dlvhdr/gh-dash/v4.27.0/gh-dash_v4.27.0_darwin-amd64",
-      "checksum": "6E83CED6B4DC3F6F61A7C6EC4681D14B97E561C541901DACEA89B7C0699D7591",
+      "id": "github_release/github.com/dlvhdr/gh-dash/v4.28.0/gh-dash_v4.28.0_darwin-amd64",
+      "checksum": "1C4F23DFDAB01323A1B28DD6D889B390A1B303F9A7B7C9DFFA8D2BA9FE4C8687",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/dlvhdr/gh-dash/v4.27.0/gh-dash_v4.27.0_darwin-arm64",
-      "checksum": "ED00AD658134BBDD1BBC30AB695A83C0E679C3C5576B834C43477921ED8A1E21",
+      "id": "github_release/github.com/dlvhdr/gh-dash/v4.28.0/gh-dash_v4.28.0_darwin-arm64",
+      "checksum": "422F848A6C657D7D009D62DFBA41530C8DB441233802D6BA0DE5137211043B0A",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/dlvhdr/gh-dash/v4.27.0/gh-dash_v4.27.0_linux-amd64",
-      "checksum": "45F9765E1870E4B81C05B4EE7E87449A8222BF589B69F354484709377275EE5F",
+      "id": "github_release/github.com/dlvhdr/gh-dash/v4.28.0/gh-dash_v4.28.0_linux-amd64",
+      "checksum": "F1910EC07EC81AD778C5CE7EA71DA2A4453220D7CFEA253D18382E16ECF4019C",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/dlvhdr/gh-dash/v4.27.0/gh-dash_v4.27.0_linux-arm64",
-      "checksum": "06628AC22EF30E9E94237B86FAD59C4B04CA9154183E54BFC7B9EEA105F2EB05",
+      "id": "github_release/github.com/dlvhdr/gh-dash/v4.28.0/gh-dash_v4.28.0_linux-arm64",
+      "checksum": "40B92FD3F86B1B9ED88CA77F32E2E0E706FF281A756926A5777C4183D89C0409",
       "algorithm": "sha256"
     },
     {
