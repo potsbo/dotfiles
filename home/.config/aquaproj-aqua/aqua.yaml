@@ -71,6 +71,7 @@ packages:
     registry: local
   - name: charmbracelet/glow@v3.1.0
   - name: openai/codex@rust-v0.177.4
+  - name: google-antigravity/antigravity-cli@1.6.1
   - name: yusukebe/ax@v0.1.25
     registry: local
   - name: modem-dev/hunk@v0.25.0

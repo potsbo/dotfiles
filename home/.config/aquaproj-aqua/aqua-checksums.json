@@ -526,6 +526,26 @@
       "algorithm": "sha256"
     },
     {
+      "id": "github_release/github.com/google-antigravity/antigravity-cli/1.6.1/agy_cli_linux_arm64.tar.gz",
+      "checksum": "CA5075ADE756035C111C4E7A94387E28AA51D07E2EBA7F3CDEBD44A01AE895AA",
+      "algorithm": "sha256"
+    },
+    {
+      "id": "github_release/github.com/google-antigravity/antigravity-cli/1.6.1/agy_cli_linux_x64.tar.gz",
+      "checksum": "773D7E6BDCD48D5D522E09FFA100B56D3247A95D570F41AD72FE4CE4DD2F963B",
+      "algorithm": "sha256"
+    },
+    {
+      "id": "github_release/github.com/google-antigravity/antigravity-cli/1.6.1/agy_cli_mac_arm64.tar.gz",
+      "checksum": "9308BBF606A651A87BCE3AA554C29AAD4F4E3F7CEC3AF0C1B1099A7446DFCCAF",
+      "algorithm": "sha256"
+    },
+    {
+      "id": "github_release/github.com/google-antigravity/antigravity-cli/1.6.1/agy_cli_mac_x64.tar.gz",
+      "checksum": "09C458AFFD73BCE52FB1336BD94795401DFAFA2C8DBADB176CE48DF89072B5A2",
+      "algorithm": "sha256"
+    },
+    {
       "id": "github_release/github.com/imsnif/bandwhich/v0.23.1/bandwhich-v0.23.1-aarch64-apple-darwin.tar.gz",
       "checksum": "3B440E6A48C94C2CA7507D45F769D8E97FE9069BAFA6F718B045A185ADDFAD36",
       "algorithm": "sha256"
