@@ -18,7 +18,7 @@ registries:
 packages:
   - name: denoland/deno@v2.9.9
   - name: twistedpair/google-cloud-sdk@562.0.0
-  - name: junegunn/fzf@v0.75.0
+  - name: junegunn/fzf@v0.76.0
   - name: BurntSushi/ripgrep@16.0.0
   - name: x-motemen/ghq@v1.12.0
   - name: sharkdp/bat@v0.27.0
@@ -78,7 +78,7 @@ packages:
   - name: folbricht/desync@v1.2.1
     registry: local
   # aqua-registry の定義が 2.71.0 の asset 名に追従していないので local で上書き (registry.yaml)。
-  - name: fastfetch-cli/fastfetch@2.72.0
+  - name: fastfetch-cli/fastfetch@2.73.1
     registry: local
   - name: cloudflare/cloudflared@2026.12.2
   - name: alexrlocke/neorex@v0.3.2
