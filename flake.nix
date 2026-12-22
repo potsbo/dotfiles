@@ -24,7 +24,7 @@
     # renovate.json は github:owner/repo/[v]X.Y.Z の URL を共通の regex で拾う。
     # autofix.ci の nix flake lock が宣言の変更に追従するので、input 名の列挙は不要。
     dms = {
-      url = "github:AvengeMedia/DankMaterialShell/v2.1.2";
+      url = "github:AvengeMedia/DankMaterialShell/v2.2.1";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     disko = {
