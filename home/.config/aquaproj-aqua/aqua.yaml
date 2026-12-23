@@ -11,14 +11,14 @@ checksum:
     - linux
 registries:
   - type: standard
-    ref: v4.606.0 # renovate: depName=aquaproj/aqua-registry
+    ref: v4.609.0 # renovate: depName=aquaproj/aqua-registry
   - name: local
     type: local
     path: registry.yaml
 packages:
   - name: denoland/deno@v2.9.9
   - name: twistedpair/google-cloud-sdk@562.0.0
-  - name: junegunn/fzf@v0.75.0
+  - name: junegunn/fzf@v0.76.0
   - name: BurntSushi/ripgrep@16.0.0
   - name: x-motemen/ghq@v1.12.0
   - name: sharkdp/bat@v0.27.0
@@ -28,23 +28,24 @@ packages:
   - name: mikefarah/yq@v4.55.1
   - name: YS-L/csvlens@v0.15.1
   - name: golang/go@go1.27.5
-  - name: cli/cli@v2.107.0
+  - name: cli/cli@v2.108.0
   - name: Wilfred/difftastic@0.72.0
   - name: git-lfs/git-lfs@v3.8.1
-  - name: nodejs/node@v26.15.0
+  - name: nodejs/node@v26.15.1
   - name: XAMPPRocky/tokei@v15.0.0
   - name: sharkdp/fd@v10.5.2
   - name: jesseduffield/lazygit@v0.68.0
   - name: go-task/task@v3.55.0
-  - name: aws/aws-cli@2.44.4
-  - name: astral-sh/uv@0.13.16
-  - name: johnkerl/miller@v6.24.0
+  - name: aws/aws-cli@2.44.6
+  - name: astral-sh/uv@0.14.0
+  - name: astral-sh/ty@1.5.0
+  - name: johnkerl/miller@v6.25.0
   - name: tldr-pages/tlrc@v1.13.1
   - name: k1LoW/git-wt@v0.30.0
   - name: k1LoW/roots@v0.4.2
   - name: ajeetdsouza/zoxide@v0.11.0
-  - name: github/copilot-cli@v1.0.128
-  - name: anthropics/claude-code@v2.1.352
+  - name: github/copilot-cli@v1.0.129
+  - name: anthropics/claude-code@v2.1.357
   - name: aristocratos/btop@v1.4.8
   - name: ynqa/jnv@v0.7.1
   - name: theseus-rs/postgresql-binaries@19.0.0
@@ -63,26 +64,27 @@ packages:
   - name: sharkdp/hyperfine@v2.0.0
   - name: imsnif/bandwhich@v0.23.1
   # Not in aqua-registry; defined via the local registry below. Apple Silicon only.
-  - name: vladkens/macmon@v0.12.2
+  - name: vladkens/macmon@v0.12.3
     registry: local
-  - name: dlvhdr/gh-dash@v4.27.0
+  - name: dlvhdr/gh-dash@v4.28.0
   - name: kitlangton/ghui@v0.9.1
     registry: local
   - name: charmbracelet/glow@v3.1.0
   - name: openai/codex@rust-v0.177.4
+  - name: google-antigravity/antigravity-cli@1.6.1
   - name: yusukebe/ax@v0.1.25
     registry: local
-  - name: modem-dev/hunk@v0.25.0
-  - name: folbricht/desync@v1.2.1
+  - name: modem-dev/hunk@v0.26.0
+  - name: folbricht/desync@v1.3.0
     registry: local
   # aqua-registry の定義が 2.71.0 の asset 名に追従していないので local で上書き (registry.yaml)。
-  - name: fastfetch-cli/fastfetch@2.72.0
+  - name: fastfetch-cli/fastfetch@2.73.1
     registry: local
   - name: cloudflare/cloudflared@2026.12.2
   - name: alexrlocke/neorex@v0.3.2
     registry: local
   - name: agavra/tuicr@v0.31.0
-  - name: DeepanshuMishraa/leaf@v0.22.0
+  - name: DeepanshuMishraa/leaf@v0.22.1
     registry: local
   - name: zzjcool/krd@v0.3.0
     registry: local
