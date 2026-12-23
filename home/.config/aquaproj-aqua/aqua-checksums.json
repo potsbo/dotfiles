@@ -121,23 +121,23 @@
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/alexrlocke/neorex/v0.3.2/neorex-aarch64-linux.tar.gz",
-      "checksum": "EEECEA591BE48A2CA74FB4F2DF117353A47803AD17060BD3448C7D45C78BE58A",
+      "id": "github_release/github.com/alexrlocke/neorex/v0.3.3/neorex-aarch64-linux.tar.gz",
+      "checksum": "0A96B756710AF7E7BDB448E5A79F895AC547EF915B0B60AC708B125FCE3805B1",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/alexrlocke/neorex/v0.3.2/neorex-aarch64-macos.tar.gz",
-      "checksum": "FA5614C15F1FFA6FDCA87A81EFD3FCFADD6399195E43CB3C11E20A806C8F7535",
+      "id": "github_release/github.com/alexrlocke/neorex/v0.3.3/neorex-aarch64-macos.tar.gz",
+      "checksum": "D1966901A3476A959350C3949BB2AAF275648953A012627F02C094EA5D51E65F",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/alexrlocke/neorex/v0.3.2/neorex-x86_64-linux.tar.gz",
-      "checksum": "45C9B6114BDA03F296A3E74B8BCCE56B3AB5DECEC234B357F7A6B884BC65A793",
+      "id": "github_release/github.com/alexrlocke/neorex/v0.3.3/neorex-x86_64-linux.tar.gz",
+      "checksum": "26068D4512167360EF471DB82CEA0DFF36D6F172603B5822CC7C49B12C7E7653",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/alexrlocke/neorex/v0.3.2/neorex-x86_64-macos.tar.gz",
-      "checksum": "838C15B39BF41D9211D44D1347E8610240F248D0161FCE69C9CA2FFDC28A38CF",
+      "id": "github_release/github.com/alexrlocke/neorex/v0.3.3/neorex-x86_64-macos.tar.gz",
+      "checksum": "662724A451805077789759FA54DA09FCAC417B3846B63B0F11E3E5E00F85FCAD",
       "algorithm": "sha256"
     },
     {
