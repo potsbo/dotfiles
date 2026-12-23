@@ -81,7 +81,7 @@ packages:
   - name: fastfetch-cli/fastfetch@2.73.1
     registry: local
   - name: cloudflare/cloudflared@2026.12.2
-  - name: alexrlocke/neorex@v0.3.2
+  - name: alexrlocke/neorex@v0.3.3
     registry: local
   - name: agavra/tuicr@v0.31.0
   - name: DeepanshuMishraa/leaf@v0.22.1
