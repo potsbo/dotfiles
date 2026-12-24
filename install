@@ -28,6 +28,15 @@ section bootstrap
 REPO="github.com/potsbo/dotfiles"
 DOTPATH="${HOME}/src/${REPO}"
 
+# 導入済みでも PATH にあるとは限らない。PATH を通すのは rebuild が張る ~/.zshenv なので、
+# rebuild が失敗したあと同じシェルから再実行すると nix が見えない。PATH だけで判定すると
+# インストーラを二度流し、/etc/zshrc.backup-before-nix が既にあると言われて止まる。
+if ! command -v nix >/dev/null && [ -e /nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh ]; then
+  # 読み込み済みの印を継いだまま PATH だけ失ったシェルでも読ませる。
+  unset __ETC_PROFILE_NIX_SOURCED
+  . /nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh
+fi
+
 # nix を入れる必要があるのは macOS だけ (NixOS は最初からある)。
 if ! command -v nix >/dev/null; then
   step Installing nix
@@ -38,11 +47,11 @@ if ! command -v nix >/dev/null; then
   #                        側になり下の行が無い。macOS と同じ multi-user に揃える。実機で
   #                        ここを通る Linux は無く (NixOS は nix を持つ)、CI の ubuntu 用。
   #   --no-channel-add:    channel は使わない (flake registry で足りる)
-  #   --no-modify-profile: /etc/zshrc 等に source 行を書かせない。シェルの起動ファイルは
-  #                        repo が持つ (home/.zshenv が nix-daemon.sh を読む) ので、macOS の
-  #                        アップデートで /etc/zshrc が書き戻されても影響を受けない。
+  # --no-modify-profile は付けない。single-user 専用で --daemon では黙って無視され、
+  # /etc/zshrc 等は必ず書き換わる (2.36.1 で確認)。nix-darwin は公式インストーラが書いた
+  # 内容を既知の hash として上書きする。
   curl --proto '=https' --tlsv1.2 -fsSL https://nixos.org/nix/install |
-    sh -s -- --daemon --yes --no-channel-add --no-modify-profile
+    sh -s -- --daemon --yes --no-channel-add
   . /nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh
 fi
 step Found "nix $(nix --version | awk '{print $NF}')"

@@ -26,6 +26,23 @@ jobs:
             exit 1
           fi
           grep -q 'only NixOS and macOS are supported' install.log
+      # rebuild で失敗したあとの再実行で、nix を入れ直さず同じところまで届くこと。
+      # nix が PATH に無い状態から始めないと試したことにならないので、先に確かめる。
+      - run: |
+          set -o pipefail
+          if command -v nix; then
+            echo 'nix が既に PATH にあり、再実行の確認にならない' >&2
+            exit 1
+          fi
+          if ./install 2>&1 | tee reinstall.log; then
+            echo 'install が失敗しなかった (rebuild まで届くはずがない)' >&2
+            exit 1
+          fi
+          if grep -q 'Installing nix' reinstall.log; then
+            echo '導入済みの nix を入れ直そうとした' >&2
+            exit 1
+          fi
+          grep -q 'only NixOS and macOS are supported' reinstall.log
 
   # ./install は potsbo 専用で runner では最後まで動かせないので、aqua.yaml の検証は別に行う。
   aqua:
