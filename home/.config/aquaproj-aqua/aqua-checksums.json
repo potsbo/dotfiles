@@ -426,23 +426,23 @@
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/folbricht/desync/v1.3.0/desync_1.3.0_darwin_amd64.tar.gz",
-      "checksum": "0337771DCD967B303F7576B9C4401853D633A1C3F656FDE3331B1D58BFC5C5D9",
+      "id": "github_release/github.com/folbricht/desync/v1.3.1/desync_1.3.1_darwin_amd64.tar.gz",
+      "checksum": "18CD8F822378989F1D90D9895946D7780D1CB72185DF8401363F74B3F03846B2",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/folbricht/desync/v1.3.0/desync_1.3.0_darwin_arm64.tar.gz",
-      "checksum": "118FCFB46F39E15131BA0F7C8EDF810692CD74468EA99AE317522744B5A43F8C",
+      "id": "github_release/github.com/folbricht/desync/v1.3.1/desync_1.3.1_darwin_arm64.tar.gz",
+      "checksum": "FE2DFF5735E8446BBE9A599811F3BC3323F55CC3028244D2B1A2C4FF01C0BFD7",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/folbricht/desync/v1.3.0/desync_1.3.0_linux_amd64.tar.gz",
-      "checksum": "EBBDC45376EF35ACD9B1D7E6800312AA971FA661FC56DFFE8521DB0FA138F34F",
+      "id": "github_release/github.com/folbricht/desync/v1.3.1/desync_1.3.1_linux_amd64.tar.gz",
+      "checksum": "FD55D983F9FDB21FAD951B30871AC97E319F00CB9A2AD24ABBAF425531406A88",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/folbricht/desync/v1.3.0/desync_1.3.0_linux_arm64.tar.gz",
-      "checksum": "0171C09E769D8F4A7CEDF1AF49ABE7B5C2B8A54D3AB03C5A11A29904A5B9383B",
+      "id": "github_release/github.com/folbricht/desync/v1.3.1/desync_1.3.1_linux_arm64.tar.gz",
+      "checksum": "82222BD9D2AE47299A716B6F85EC9E96B5FCDA63A520859D3D065D3B66A306D9",
       "algorithm": "sha256"
     },
     {
