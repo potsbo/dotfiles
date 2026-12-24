@@ -806,23 +806,23 @@
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/openai/codex/rust-v0.177.4/codex-package-aarch64-apple-darwin.tar.gz",
-      "checksum": "3BDE8796924A26BA7A424ACA76C739634BAD495517D605B712DBF0A1C565C32C",
+      "id": "github_release/github.com/openai/codex/rust-v0.180.0/codex-package-aarch64-apple-darwin.tar.gz",
+      "checksum": "5F97F7D00C22DE7823BFD2DA5561A0F76C444749B7B0917FD6FFAA33831934B1",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/openai/codex/rust-v0.177.4/codex-package-aarch64-unknown-linux-musl.tar.gz",
-      "checksum": "708FA553AF00BB0CED3695B4D461517A27274AA95BB0D4431061E71F962C0F94",
+      "id": "github_release/github.com/openai/codex/rust-v0.180.0/codex-package-aarch64-unknown-linux-musl.tar.gz",
+      "checksum": "BB96FB69894E0047233CB116A231CB14048C48245DD3A78CC4133925E5C580D8",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/openai/codex/rust-v0.177.4/codex-package-x86_64-apple-darwin.tar.gz",
-      "checksum": "2E2AB7331FF23B58C2CB3A16D9E8B63FFDAFE67F206B81B8F82702B06551F18B",
+      "id": "github_release/github.com/openai/codex/rust-v0.180.0/codex-package-x86_64-apple-darwin.tar.gz",
+      "checksum": "E3F772F590C2FAF3BFEE44C96B3C24F6491CC5B142356A32A567110AFEDE27DE",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/openai/codex/rust-v0.177.4/codex-package-x86_64-unknown-linux-musl.tar.gz",
-      "checksum": "5723C51C71532ED4B14F842A1378B1662EC893164613F639AA61A6BDB13248E9",
+      "id": "github_release/github.com/openai/codex/rust-v0.180.0/codex-package-x86_64-unknown-linux-musl.tar.gz",
+      "checksum": "2CB8BCC392AB7D5A18E767BBD7350FBD88D499ADA25D6BA7BAAF33DC10B70CB2",
       "algorithm": "sha256"
     },
     {
