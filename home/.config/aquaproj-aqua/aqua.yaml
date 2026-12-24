@@ -66,7 +66,7 @@ packages:
   # Not in aqua-registry; defined via the local registry below. Apple Silicon only.
   - name: vladkens/macmon@v0.12.3
     registry: local
-  - name: dlvhdr/gh-dash@v4.28.0
+  - name: dlvhdr/gh-dash@v4.28.1
   - name: kitlangton/ghui@v0.9.1
     registry: local
   - name: charmbracelet/glow@v3.1.0
