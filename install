@@ -62,6 +62,12 @@ DOTPATH="${HOME}/src/${REPO}"
 if [ ! -d "$DOTPATH" ]; then
   step Cloning "$REPO"
   nix --extra-experimental-features 'nix-command flakes' shell nixpkgs#git -c git clone "https://${REPO}" "$DOTPATH"
+# curl | bash は GitHub の main を、./install は手元の内容を当てる (script のファイル名が
+# 空なのが前者)。curl で最新になるのはこのファイルだけなので、clone もここで更新する。
+# 更新できなければ止める。古いまま進むと、push した修正が効かない理由に気づけない。
+elif [ -z "${BASH_SOURCE[0]:-}" ]; then
+  step Updating "$REPO"
+  nix --extra-experimental-features 'nix-command flakes' shell nixpkgs#git -c git -C "$DOTPATH" pull --ff-only "https://${REPO}" main
 fi
 step Found "repo ${DOTPATH/#$HOME/\~}"
 
