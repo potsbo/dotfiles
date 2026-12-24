@@ -36,7 +36,7 @@ packages:
   - name: sharkdp/fd@v10.5.2
   - name: jesseduffield/lazygit@v0.68.0
   - name: go-task/task@v3.55.0
-  - name: aws/aws-cli@2.44.7
+  - name: aws/aws-cli@2.44.8
   - name: astral-sh/uv@0.14.0
   - name: astral-sh/ty@1.5.0
   - name: johnkerl/miller@v6.25.0
