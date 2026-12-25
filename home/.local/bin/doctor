@@ -36,7 +36,7 @@ doctor_exit() {
   elif [[ $diagnosis_complete == 1 ]]; then
     # missing は診断の正常な結果で、人の入力を待っているわけでもない。
     program_status 'done' doctor 'Environment diagnosis' \
-      "Checks complete: $passed passed, $failed missing, $warned warnings"
+      "Checks complete: $passed passed, $failed missing"
   else
     program_status error doctor 'Environment diagnosis' 'Diagnosis failed'
   fi
@@ -44,7 +44,7 @@ doctor_exit() {
 }
 diagnosis_complete=0
 active_id=''
-passed=0 failed=0 warned=0 completed=0
+passed=0 failed=0 completed=0
 trap doctor_exit EXIT
 trap 'exit 130' INT
 trap 'exit 143' TERM
@@ -88,8 +88,9 @@ run_check() {
     program_status 'done' "$active_id" "$name" 'Check passed'
   elif [[ $level == warning ]]; then
     printf '%s%12s%s %s  %s→ %s%s\n' "$c_warn" warning "$c_reset" "$name" "$c_dim" "$fix" "$c_reset"
-    warned=$((warned + 1))
-    program_status 'done' "$active_id" "$name" "Optional; run: $fix"
+    # 端末の状態表示では pass に数える。任意の項目に対応を促さないため。
+    passed=$((passed + 1))
+    program_status 'done' "$active_id" "$name" 'Check passed (optional, not set up)'
   else
     printf '%s%12s%s %s  %s→ %s%s\n' "$c_ng" missing "$c_reset" "$name" "$c_dim" "$fix" "$c_reset"
     missing=1
