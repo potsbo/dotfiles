@@ -217,6 +217,10 @@ if [[ $os == Darwin ]]; then
   check "login shell (nix zsh)" "match uid in modules/darwin/default.nix to id -u, then rebuild" login_shell_is_nix
   # brew 本体は rebuild が置く (nix-homebrew)。
   check "homebrew" "rebuild" command -v brew
+  # 宣言で有効にしないのは、nix-darwin に option が無く、launchctl で有効にすると macOS の制限で
+  # 繋がっても画面が映らない・操作できないことがあるため。設定画面で一度オンにすれば再起動後も残る。
+  check "screen sharing" "turn on System Settings > General > Sharing > Screen Sharing" \
+    launchctl print system/com.apple.screensharing
   # App Store のサインインは見ない。mas に状態を返すコマンドが無く (`mas account` は廃止)、
   # サインイン済みでも必ず missing になる。
 fi
