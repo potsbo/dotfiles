@@ -981,8 +981,8 @@
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/vladkens/macmon/v0.12.3/macmon-v0.12.3-aarch64-apple-darwin.tar.gz",
-      "checksum": "257EB11B388E0C94A62C70951C38CB083B81290DEEC6EBC3EA4AA103BD1EA94C",
+      "id": "github_release/github.com/vladkens/macmon/v0.13.0/macmon-v0.13.0-aarch64-apple-darwin.tar.gz",
+      "checksum": "E63335D335973F3651F8AEEA5192A97DCC1199BBB035F0D87B5173BADEBDF44D",
       "algorithm": "sha256"
     },
     {
