@@ -33,9 +33,15 @@ in
   #
   # 足すだけで消さない: Search Privacy に手で足した項目を rebuild で潰さないため。
   # ここから外した場所は除外に残るので、System Settings から消す。
+  #
+  # この plist は TCC に守られていて、端末に Full Disk Access が無いと root でも読めない。
+  # 権限は GUI でしか付けられず新しい Mac では必ず無いので、switch は止めずに飛ばし、
+  # 付け忘れは doctor に出す。
   system.activationScripts.postActivation.text = ''
     spotlight_conf=/System/Volumes/Data/.Spotlight-V100/VolumeConfiguration.plist
-    if [ -f "$spotlight_conf" ]; then
+    if [ -f "$spotlight_conf" ] && ! /usr/bin/head -c 1 "$spotlight_conf" >/dev/null 2>&1; then
+      echo "skipping Spotlight exclusions: grant Full Disk Access to this terminal, then rebuild" >&2
+    elif [ -f "$spotlight_conf" ]; then
       /usr/bin/plutil -extract Exclusions json -o /dev/null "$spotlight_conf" 2>/dev/null \
         || /usr/bin/plutil -insert Exclusions -array "$spotlight_conf"
       spotlight_changed=

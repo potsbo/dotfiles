@@ -68,7 +68,8 @@ export CARGO_NET_GIT_FETCH_WITH_CLI=true
 
 # HISTFILE / SAVEHIST / HISTSIZE は .zshrc で設定（/etc/zshrc の上書きに勝つため）
 
-# macOS (multi-user nix)。インストーラに /etc/zshrc を書かせていないので、ここで読む。
+# macOS (multi-user nix)。インストーラが /etc/zshrc に書く source 行は非対話シェルに効かず、
+# macOS のアップデートで書き戻されもするので、ここで読む。
 # nix-darwin が /etc/zshenv で環境を組んだあとは読まない。nix-daemon.sh は installer が
 # default profile に入れた nix (以後だれも更新しない) を PATH の先頭に足すので、
 # nix-darwin が nixpkgs から入れて lock とともに上がる /run/current-system/sw/bin/nix が隠れる。

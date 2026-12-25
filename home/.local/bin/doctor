@@ -197,6 +197,10 @@ fi
 
 if [[ $os == Darwin ]]; then
   check "xcode CLT" "xcode-select --install" xcode-select -p
+  # 無いと rebuild が Spotlight の除外を飛ばす (darwin/spotlight.nix)。権限の有無を返す API は
+  # 無いので、権限が無いと読めない TCC.db を読んでみる。見ているのは doctor を叩いた端末の権限。
+  check "full disk access" "allow this terminal in System Settings > Privacy & Security > Full Disk Access, restart it, then rebuild" \
+    head -c 1 "$HOME/Library/Application Support/com.apple.TCC/TCC.db"
   # 公式 installer の nix.conf が残っていると nix-darwin の初回 switch が止まる (darwin/default.nix)。
   check "nix.conf (nix-darwin)" "sudo mv /etc/nix/nix.conf /etc/nix/nix.conf.before-nix-darwin && rebuild" test -L /etc/nix/nix.conf
   # uid が宣言と違うと nix-darwin は警告だけ出して UserShell を書かない (darwin/default.nix)。
