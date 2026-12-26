@@ -24,7 +24,7 @@
 #
 # Tailscale ノードの初回 enroll はブラウザ認証が要る。auth key を repo に置けないので、
 # 新しいホストでは一度 `rex server status` にログイン URL が出るのを踏む。
-{ lib, pkgs, hosts, hostname, rex, ... }:
+{ config, lib, pkgs, hosts, hostname, rex, ... }:
 
 {
   imports = [ rex.homeManagerModules.default ];
@@ -40,20 +40,59 @@
       };
     };
 
-    # デスクトップホストではセッション起動が hm-session-vars.sh の include guard ごと環境を
-    # systemd の user 環境に流す (経緯は home/.zshenv)。server がそれを継ぐと、配下の pane は
-    # hm-session-vars を読まず、./install 後も再ログインまで古い値のままになる。気づきにくいので
-    # server からだけ guard を落とす。home-manager の内部の名前なので、改名されたら空振りして
-    # 再ログイン待ちに戻るだけで壊れはしない。
-    systemd.user.services.rex.Service.UnsetEnvironment = [ "__HM_SESS_VARS_SOURCED" ];
+    systemd.user.services = {
+      # 未許可の復帰情報は Rex の停止時に失われる。Aqua が新しい版を入れたら、
+      # Codex が動いているうちに init.lua の実行ファイル一覧を更新する。
+      rex-codex-resume = {
+        Unit = {
+          Description = "Refresh Rex resume rules for newly installed Codex versions";
+          After = [ "rex.service" ];
+          PartOf = [ "rex.service" ];
+        };
+        Install.WantedBy = [ "rex.service" ];
+        Service = {
+          Restart = "always";
+          RestartSec = 5;
+          ExecStart = lib.getExe (pkgs.writeShellApplication {
+            name = "rex-codex-resume";
+            runtimeInputs = [ config.services.rex.package pkgs.jq ];
+            text = ''
+              # 監視が止まっていた間の報告も再評価する。
+              rex --autostart=false config reload
+              rex --autostart=false events --all --json |
+                jq --unbuffered -r '
+                  select(.type == "session_event") | .payload.event
+                  | select(.type == "block_event" and .payload.name == "program_resume_changed")
+                  | .payload.payload
+                  | select(.reason == "report")
+                  | select(any(.records[]?; .program == "codex" and .untrusted_reason == "program_differs"))
+                  | "reload"
+                ' |
+                while read -r _; do
+                  rex --autostart=false config reload
+                done
+            '';
+          });
+        };
+      };
 
-    # 上流モジュールの After=network-online.target は、user manager にその target が無いので
-    # 効いていない。linger で boot 直後に上がると、server は復元した pane の `claude --resume`
-    # をネットワークより先に起こし、Remote Control の再接続が一度で諦めて切れたままになる。
-    # system 側の network-online.target と同じ判定 (NetworkManager-wait-online の nm-online -s)
-    # を待つ。`-` を付けるのは、ネットワークが来なくても手元では使えるように server は上げるため。
-    # manage = home は linger が無くログイン時に上がるのでネットワークは既にあり、NM も前提にできない。
-    systemd.user.services.rex.Service.ExecStartPre =
-      lib.mkIf (hosts.${hostname}.manage == "system") "-${pkgs.networkmanager}/bin/nm-online -s -q";
+      rex.Service = {
+        # デスクトップホストではセッション起動が hm-session-vars.sh の include guard ごと環境を
+        # systemd の user 環境に流す (経緯は home/.zshenv)。server がそれを継ぐと、配下の pane は
+        # hm-session-vars を読まず、./install 後も再ログインまで古い値のままになる。気づきにくいので
+        # server からだけ guard を落とす。home-manager の内部の名前なので、改名されたら空振りして
+        # 再ログイン待ちに戻るだけで壊れはしない。
+        UnsetEnvironment = [ "__HM_SESS_VARS_SOURCED" ];
+
+        # 上流モジュールの After=network-online.target は、user manager にその target が無いので
+        # 効いていない。linger で boot 直後に上がると、server は復元した pane の `claude --resume`
+        # をネットワークより先に起こし、Remote Control の再接続が一度で諦めて切れたままになる。
+        # system 側の network-online.target と同じ判定 (NetworkManager-wait-online の nm-online -s)
+        # を待つ。`-` を付けるのは、ネットワークが来なくても手元では使えるように server は上げるため。
+        # manage = home は linger が無くログイン時に上がるのでネットワークは既にあり、NM も前提にできない。
+        ExecStartPre =
+          lib.mkIf (hosts.${hostname}.manage == "system") "-${pkgs.networkmanager}/bin/nm-online -s -q";
+      };
+    };
   };
 }
