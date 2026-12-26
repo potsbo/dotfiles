@@ -21,23 +21,23 @@
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/DeepanshuMishraa/leaf/v0.22.2/leaf-aarch64-apple-darwin.tar.gz",
-      "checksum": "74E75997E13183A609D0100B531BBA0DC821938AB092ACCCC6AA70250B851296",
+      "id": "github_release/github.com/DeepanshuMishraa/leaf/v0.22.3/leaf-aarch64-apple-darwin.tar.gz",
+      "checksum": "A8DAF6E679DE1A514E4CB81EF51112AB0097CC2D93231AB21EB51260F7EB729C",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/DeepanshuMishraa/leaf/v0.22.2/leaf-aarch64-unknown-linux-gnu.tar.gz",
-      "checksum": "8FF9CA3985BFC3A1DE881C29A326F2FA3ADC9EA76878D0064DA1F1DEB00FE167",
+      "id": "github_release/github.com/DeepanshuMishraa/leaf/v0.22.3/leaf-aarch64-unknown-linux-gnu.tar.gz",
+      "checksum": "C8DAC04CF7EF4EFF05234DC9074498C91F87595A452E2200DFF4DBBED0FF82AC",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/DeepanshuMishraa/leaf/v0.22.2/leaf-x86_64-apple-darwin.tar.gz",
-      "checksum": "0153E7B20F68A93084E6816259BC7C853C8B29BCEE067F9B7ED856EBF1C5A8DF",
+      "id": "github_release/github.com/DeepanshuMishraa/leaf/v0.22.3/leaf-x86_64-apple-darwin.tar.gz",
+      "checksum": "A05AA877A2FDF0637AD0C03F01C7DE36D04B439A8DF2DB6DF4D2D6DA2AC5D436",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/DeepanshuMishraa/leaf/v0.22.2/leaf-x86_64-unknown-linux-gnu.tar.gz",
-      "checksum": "F6FF383600738C81A0EC61C6308112EB2783F07C3A6FC0185F5D62C610C5692A",
+      "id": "github_release/github.com/DeepanshuMishraa/leaf/v0.22.3/leaf-x86_64-unknown-linux-gnu.tar.gz",
+      "checksum": "E0CE5574F67FA1D4AA0FC7C4F86281A2472BC6C17AD0A36DFFC0223776996155",
       "algorithm": "sha256"
     },
     {
@@ -566,23 +566,23 @@
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/jesseduffield/lazygit/v0.68.0/lazygit_0.68.0_darwin_arm64.tar.gz",
-      "checksum": "FE9FEC74347DD42EB82D89C85AD0CFC8182B127D64AB1ABC10168AE5C810862E",
+      "id": "github_release/github.com/jesseduffield/lazygit/v0.69.0/lazygit_0.69.0_darwin_arm64.tar.gz",
+      "checksum": "244401B25C72483CA2DBA9D82D0F1BCC966D8A9447416248E40FCFDA02AFD71C",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/jesseduffield/lazygit/v0.68.0/lazygit_0.68.0_darwin_x86_64.tar.gz",
-      "checksum": "C1959ACF74A07087EB5892A7064981A16B8438973723950A2936D6E76A3B1901",
+      "id": "github_release/github.com/jesseduffield/lazygit/v0.69.0/lazygit_0.69.0_darwin_x86_64.tar.gz",
+      "checksum": "13AA1D55DF4105924720168FFCDE5EA59D819361854C5189D74806F9221953DA",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/jesseduffield/lazygit/v0.68.0/lazygit_0.68.0_linux_arm64.tar.gz",
-      "checksum": "13B33EFD07DA18BB72728C794AAFBCD5A5F6DD21AD427A235E4EDF161660CCCE",
+      "id": "github_release/github.com/jesseduffield/lazygit/v0.69.0/lazygit_0.69.0_linux_arm64.tar.gz",
+      "checksum": "AB0770A6FC15F30642F0840B7FA36C50F718B153C4C1D5F81516249B8B3F6F93",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/jesseduffield/lazygit/v0.68.0/lazygit_0.68.0_linux_x86_64.tar.gz",
-      "checksum": "A6D8B2B1E193F5A51CD69D7F33009D38842E57740A38099DEB0A2865CD7C58A4",
+      "id": "github_release/github.com/jesseduffield/lazygit/v0.69.0/lazygit_0.69.0_linux_x86_64.tar.gz",
+      "checksum": "D4455E225C3BF0647175FEC5469BA0BD0E356F165D6606C0EA7691D7D1F08108",
       "algorithm": "sha256"
     },
     {
@@ -1146,8 +1146,8 @@
       "algorithm": "sha256"
     },
     {
-      "id": "registries/github_content/github.com/aquaproj/aqua-registry/v4.610.0/registry.yaml",
-      "checksum": "3BC9BF3A95178037F6DE3FC935A76184B68EF3CF96FB91F49F360F44B4E1E958",
+      "id": "registries/github_content/github.com/aquaproj/aqua-registry/v4.611.0/registry.yaml",
+      "checksum": "2E53C9F8E3B156E9EF20F8AA021CA19E7133E739F6907E919C0BE7CC3A8BDE0F",
       "algorithm": "sha256"
     }
   ]
