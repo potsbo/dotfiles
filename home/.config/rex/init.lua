@@ -321,6 +321,18 @@ rex.action({
   end,
 })
 
+-- Linux では Codex の /proc/<pid>/exe が読めず、組み込みルールが絶対パスを
+-- program_differs で拒否する。Aqua のプロジェクト指定とグローバル指定の両方を
+-- 復帰できるようにする。更新時は新しい版のパスも必要。組み込みで照合できれば外せる。
+local codex_paths = {}
+for _, version in ipairs({ "0.179.0", "0.180.0" }) do
+  table.insert(codex_paths, os.getenv("HOME") .. "/.local/share/aquaproj-aqua/pkgs/github_release/github.com/openai/codex/rust-v"
+    .. version .. "/codex-package-x86_64-unknown-linux-musl.tar.gz/bin/codex")
+end
+rex.set("resume.trust.codex-aqua", {
+  command = { codex_paths, "resume", rex.match.uuid },
+})
+
 -- 再起動で nvim を戻す。nvim が OSC 7577 で報告する session (nvim/lua/config/program_resume.lua) を
 -- 起動時に -S で実行する。-S は任意の Vim script を走らせるので、nvim 自身が書く場所に限る。
 rex.set("resume.trust.nvim", {
