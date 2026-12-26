@@ -2,7 +2,7 @@
 
 let
   # renovate: datasource=github-releases depName=aquaproj/aqua
-  version = "2.66.1";
+  version = "2.66.7";
 in
 # nixpkgs にも aqua はあるが使わない。standard registry の ref は Renovate が毎日上げて
 # automerge するが、registry の更新が古い aqua を全部落としたことがある
