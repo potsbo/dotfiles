@@ -21,10 +21,10 @@ buildGoModule {
     owner = "aquaproj";
     repo = "aqua";
     rev = "v${version}";
-    hash = "sha256-IrJb2TIKgcSffQ4IKmivDEeG2+YJkQN6B1j7+EEKaDk=";
+    hash = "sha256-Hxta9IbbJM23fcelMJjfZZEVUE1vrNkJHO/97W2A3O8=";
   };
 
-  vendorHash = "sha256-xgFQ2iVUbSRupTdCOBe258D5t7kXVP0xEwkuvm+HRgY=";
+  vendorHash = "sha256-vfcn159sLGj8AqcR29sk9fMuDftw0Tubfu1FsaXcS1Y=";
 
   # 公式 release (goreleaser) と同じく main.version を埋める。無いと `aqua version` が
   # unknown になり、aqua 自身の update 判定やログの version 表示も効かない。
