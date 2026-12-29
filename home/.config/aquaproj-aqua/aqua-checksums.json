@@ -241,23 +241,23 @@
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/charmbracelet/glow/v3.1.0/glow_3.1.0_Darwin_arm64.tar.gz",
-      "checksum": "83B9436168493E5BF11B544F17282C1DEE7AE68A0048E0D684813395145C9080",
+      "id": "github_release/github.com/charmbracelet/glow/v3.1.1/glow_3.1.1_Darwin_arm64.tar.gz",
+      "checksum": "D6C77529F9622DC914E8408592E6EF316FE0BAAA657BE2FAA0CAA60529A7FFE9",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/charmbracelet/glow/v3.1.0/glow_3.1.0_Darwin_x86_64.tar.gz",
-      "checksum": "A4E47DC3B017558D9DA5B6C74908E6CCB535C13D979FEACA1BFC93A1CCCDDE78",
+      "id": "github_release/github.com/charmbracelet/glow/v3.1.1/glow_3.1.1_Darwin_x86_64.tar.gz",
+      "checksum": "B80D3E9F907B3C5A383A7C5B5F22BF6596F65B90211ADA50CA99B4E55C2841C6",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/charmbracelet/glow/v3.1.0/glow_3.1.0_Linux_arm64.tar.gz",
-      "checksum": "909B02376EAFD60480E19B2549ADED0EE7E5533C438AA0BDABAFCB144BC16991",
+      "id": "github_release/github.com/charmbracelet/glow/v3.1.1/glow_3.1.1_Linux_arm64.tar.gz",
+      "checksum": "D3D0BCCC7DE6790E5E8D0257E30B383E3C5601E785EF69B7174CAE88CB78B0B2",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/charmbracelet/glow/v3.1.0/glow_3.1.0_Linux_x86_64.tar.gz",
-      "checksum": "CD7D25A9DDA31E658B543B22628838F84FB4752D531DDBEF882C3EF8133096D7",
+      "id": "github_release/github.com/charmbracelet/glow/v3.1.1/glow_3.1.1_Linux_x86_64.tar.gz",
+      "checksum": "0EAFDEA6F82368A37E988C55C27DEF515BC04665C83192D1099A9029A879525D",
       "algorithm": "sha256"
     },
     {

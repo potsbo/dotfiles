@@ -69,7 +69,7 @@ packages:
   - name: dlvhdr/gh-dash@v4.28.1
   - name: kitlangton/ghui@v0.9.1
     registry: local
-  - name: charmbracelet/glow@v3.1.0
+  - name: charmbracelet/glow@v3.1.1
   - name: openai/codex@rust-v0.180.0
   - name: google-antigravity/antigravity-cli@1.6.5
   - name: yusukebe/ax@v0.1.25
