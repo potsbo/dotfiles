@@ -726,23 +726,23 @@
       "algorithm": "sha512"
     },
     {
-      "id": "github_release/github.com/modem-dev/hunk/v0.26.0/hunkdiff-darwin-arm64.tar.gz",
-      "checksum": "A54444E4DAFADBE63EF2221A4D91ACADD9FF9FF67171BEC88A6BD2F67B8D5543",
+      "id": "github_release/github.com/modem-dev/hunk/v0.27.0/hunkdiff-darwin-arm64.tar.gz",
+      "checksum": "1068E6D2594CCCD70EB91F6D903E108C13120BB855D29E4C1188A0365DE32067",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/modem-dev/hunk/v0.26.0/hunkdiff-darwin-x64.tar.gz",
-      "checksum": "095B5FF96E81EC20BC3DD8238B4B80E0FB39A4D7CE79C729C4B4CB27DD070ECD",
+      "id": "github_release/github.com/modem-dev/hunk/v0.27.0/hunkdiff-darwin-x64.tar.gz",
+      "checksum": "7D6BFF0EAF990910638BDAED438ACBE8F8BA1E8FD313444B3D9EDB600ADF3F35",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/modem-dev/hunk/v0.26.0/hunkdiff-linux-arm64.tar.gz",
-      "checksum": "6319B0120BB9F621EE8EE3D919D20F0F4AF382E21ED675C10DA59366C5F3B8E3",
+      "id": "github_release/github.com/modem-dev/hunk/v0.27.0/hunkdiff-linux-arm64.tar.gz",
+      "checksum": "B5FA56C17575F27C429442C97FD37F6A440C5481B4D9285DB859C2A4CBB76A9D",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/modem-dev/hunk/v0.26.0/hunkdiff-linux-x64.tar.gz",
-      "checksum": "3ED9AB4B5AD7FA6F29A0D49256B6026968ED54FB756E224ED7DC392CE1AC52C0",
+      "id": "github_release/github.com/modem-dev/hunk/v0.27.0/hunkdiff-linux-x64.tar.gz",
+      "checksum": "23FEC72A3260AF0C018AE31CCCDB42CFB2908FD1F8AB20B3C036954BAABC6AAC",
       "algorithm": "sha256"
     },
     {
