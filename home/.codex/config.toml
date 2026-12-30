@@ -2,6 +2,8 @@
 approval_policy = "on-request"
 approvals_reviewer = "auto_review"
 sandbox_mode = "workspace-write"
+model = "gpt-6.3-astra"
+model_reasoning_effort = "xhigh"
 
 [sandbox_workspace_write]
 network_access = true
