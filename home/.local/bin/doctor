@@ -112,12 +112,20 @@ if [[ $os == Linux ]]; then
   check "user password" "sudo passwd potsbo" passwd_set
 fi
 
+# ssh の鍵は、前に座って使う (ssh の起点になる) マシンにだけ要る。GUI の無い Linux では見ない。
+# git は HTTPS + gh で足り、そこから先のホストへは ssh -A で転送した手元の鍵を使う。
+# 常時稼働のサーバーに鍵を置いて GitHub に登録すると、それだけで全ホストに入れる鍵が増える。
+# flake.nix の role で分けないのは、home だけ管理するホストが role を持たないため。
+# $SSH_CONNECTION で分けないのは、同じマシンでも入り方で結果が変わるため。
+has_gui() { systemctl cat display-manager.service >/dev/null 2>&1; }
+
 # 他ホストの sshd は GitHub の公開鍵を毎回引くので、登録するまで他ホストにも入れない。
+ssh_public_key=''
 if [[ $os == Darwin ]]; then
   ssh_public_key="$HOME/.ssh/id_secure_enclave.pub"
   check "Secure Enclave SSH reference" "ssh-secure-enclave-setup" test -s "$HOME/.ssh/id_secure_enclave"
   check "ssh public key" "ssh-secure-enclave-setup" test -s "$ssh_public_key"
-else
+elif has_gui; then
   ssh_public_key="$HOME/.ssh/id_ed25519.pub"
   check "ssh key" "ssh-keygen -t ed25519 -f ~/.ssh/id_ed25519" test -f "$ssh_public_key"
 fi
@@ -126,7 +134,9 @@ ssh_key_on_github() {
   key=$(cut -d' ' -f2 "$ssh_public_key") || return 1
   curl -fsSL --max-time 10 https://github.com/potsbo.keys | grep -qF "$key"
 }
-check "ssh key on GitHub" "gh ssh-key add ${ssh_public_key/#$HOME/\~}" ssh_key_on_github
+if [[ -n $ssh_public_key ]]; then
+  check "ssh key on GitHub" "gh ssh-key add ${ssh_public_key/#$HOME/\~}" ssh_key_on_github
+fi
 
 # gh は git の credential helper、nix の GitHub token、notes-pull が依存する。
 # ログイン後に rebuild をもう一度流すと access-tokens.conf が生える (dotfiles.nix)。
