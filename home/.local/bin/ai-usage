@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 
 # Claude と Codex の週の上限に、今のペースで足りるかを starship に出す。
-#   ✳ 4/63  ⬡ 2/1   =  使用量% / 週の経過%。左が右より小さければ足りる。
+#   ✳ 4%/63%  ⬡ 2%/1%   =  使用量 / 週の経過。左が右より小さければ足りる。
 #
 # 「なくなるまでの時間」にしないのは、使用率で割るので使用量が少ないときと週の序盤に
 # 値が暴れるから。
@@ -61,6 +61,6 @@ week=$((7 * 24 * 60 * 60))
 out=''
 while read -r icon used reset; do
   ((now < reset)) || continue
-  out+="${out:+  }$icon $used/$(((now - reset + week) * 100 / week))"
+  out+="${out:+  }$icon $used%/$(((now - reset + week) * 100 / week))%"
 done <"$cache"
 printf '%s' "$out"
