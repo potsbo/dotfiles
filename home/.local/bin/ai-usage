@@ -1,0 +1,74 @@
+#!/usr/bin/env bash
+
+# Claude と Codex の週の上限に、今のペースで足りるかを starship に出す。
+#   ✳5%/1d15h ⬡6%/5d22h   =  週の使用量 / リセットまでの残り時間
+#
+# 「今のペースでなくなるまでの時間」を出さないのは、使用率で割るので使用量が少ないときと週の序盤に
+# 値が暴れるから。
+#
+# 値は手元のログからではなく公式 CLI 経由でサーバーに聞く。知りたいのはアカウント全体の
+# 使用量で、ログには他のマシンで使った分が入らない。どちらの問い合わせも token を使わない。
+#
+# prompt を待たせないよう、キャッシュを表示して、古ければ裏で取り直す。離席後の最初の
+# prompt には古い値が出るが、週単位のペースを見るだけなので許容する。
+# 取れなかった方は表示しない。
+
+set -u
+
+cache_dir="${XDG_CACHE_HOME:-$HOME/.cache}/ai-usage"
+cache="$cache_dir/weekly" # 1 行 = 記号 使用量% リセット時刻 (epoch)
+
+# /usage は人向けの文章で、機械向けの出力が無い。文言が変わったら何も出力しない。
+# リセット時刻はローカル時刻で出るので、UTC で出させて jq で読む (date の書式解釈は OS で違う)。
+fetch_claude() {
+  TZ=UTC claude -p /usage --no-session-persistence </dev/null | jq -Rr '
+    capture("^Current week \\(all models\\): (?<used>[0-9]+)% used.* resets (?<day>[A-Z][a-z]+ [0-9]+)(, (?<year>[0-9]{4}))?,? (at )?(?<h>[0-9]+)(:(?<m>[0-9]+))?(?<ap>[ap]m)")
+    | "\(.day) \(.year // (now | strftime("%Y"))) \(.h):\(.m // "00")\(.ap)" as $reset
+    | "✳ \(.used) \($reset | strptime("%b %d %Y %I:%M%p") | mktime)"'
+}
+
+# stdin を閉じると app-server は応答前でも終わるので、返事が来るまで開けておく。
+fetch_codex() {
+  {
+    printf '%s\n' \
+      '{"id":0,"method":"initialize","params":{"clientInfo":{"name":"ai-usage","version":"0"}}}' \
+      '{"method":"initialized"}' \
+      '{"id":1,"method":"account/rateLimits/read"}'
+    sleep 10
+  } | codex app-server | jq -r '
+    select(.id == 1) | .result.rateLimits | (.primary, .secondary)
+    | select(.windowDurationMins == 10080) | "⬡ \(.usedPercent | round) \(.resetsAt)"'
+}
+
+refresh() {
+  # claude は cwd の hook や MCP の設定を読むので、prompt を出した場所では走らせない。
+  cd "$cache_dir" || return
+  local tmp
+  tmp=$(mktemp "$cache.XXXXXX") || return
+  { fetch_claude; fetch_codex; } >"$tmp"
+  mv "$tmp" "$cache"
+}
+
+if [[ -z $(find "$cache" -mmin -30 2>/dev/null) ]]; then
+  # 先に touch して、同時に出た他の prompt が重ねて取りに行かないようにする。
+  mkdir -p "$cache_dir" && touch "$cache"
+  # stdout を握ったままだと starship が終わりを待つ。
+  refresh </dev/null >/dev/null 2>&1 &
+fi
+
+now=$(date +%s)
+out=''
+while read -r icon used reset; do
+  left=$((reset - now))
+  ((left > 0)) || continue
+  d=$((left / 86400)) h=$((left % 86400 / 3600)) m=$((left % 3600 / 60))
+  if ((d > 0)); then
+    left="${d}d${h}h"
+  elif ((h > 0)); then
+    left="${h}h"
+  else
+    left="${m}m"
+  fi
+  out+="${out:+ }$icon$used%/$left"
+done <"$cache"
+printf '%s' "$out"

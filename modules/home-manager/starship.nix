@@ -16,12 +16,16 @@
       "([](fg:accent bg:red)\${custom.directory_no_git})"
       "[ ](fg:red)"
       "$cmd_duration"
+      # 色付きのものは 1 行目に揃え、入力行 (right_format) には色なしの使用量だけを置く。
+      "$fill"
+      "[](fg:accent)"
+      "$time"
       "$line_break"
       "$jobs"
       "$character"
     ];
 
-    right_format = "[](fg:accent)$time";
+    right_format = "\${custom.ai_usage}";
 
     palette = "monokai";
 
@@ -40,7 +44,7 @@
     # .zshenv を読む。.zshenv は ssh-agent のソケットを探して生死を確かめる (応答しないものは
     # 1 秒待つ) ので、agent が死んでいる環境 (長寿命のマルチプレクサの pane など) では毎回 500ms の
     # command_timeout を超えてモジュールが空になる。コマンドは全部 POSIX なので sh で走らせる。
-    # 4 つとも同じ理由。
+    # 全部同じ理由。
     custom = {
       # アイコンは format に直書きする。sh の echo は \uXXXX を解釈しないので、command で
       # 出そうとするとエスケープがそのまま prompt に出る。当てにできるのは when だけ。
@@ -75,7 +79,16 @@
         when = "! git rev-parse --is-inside-work-tree 2>/dev/null";
         format = "[ $output ]($style)";
       };
+
+      ai_usage = {
+        shell = [ "sh" ];
+        command = "ai-usage";
+        when = true;
+        format = "$output";
+      };
     };
+
+    fill.symbol = " ";
 
     git_branch = {
       symbol = "";

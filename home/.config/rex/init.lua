@@ -321,6 +321,25 @@ rex.action({
   end,
 })
 
+-- Linux では Codex の /proc/<pid>/exe が読めず、組み込みルールが絶対パスを
+-- program_differs で拒否する。Aqua は作業ディレクトリごとに選ぶ版が違うため、
+-- インストール済みの実体だけを許可する。起動後の追加は rex-codex-resume が再読込する。
+local codex_root = os.getenv("HOME") .. "/.local/share/aquaproj-aqua/pkgs/github_release/github.com/openai/codex/"
+local codex_paths = {}
+for _, entry in ipairs(rex.fs.exists(codex_root) and rex.fs.list(codex_root) or {}) do
+  if entry.name:match("^rust%-v%d+%.%d+%.%d+$") then
+    local path = codex_root .. entry.name .. "/codex-package-x86_64-unknown-linux-musl.tar.gz/bin/codex"
+    if rex.fs.exists(path) and rex.fs.realpath(path) == path then
+      table.insert(codex_paths, path)
+    end
+  end
+end
+if #codex_paths > 0 then
+  rex.set("resume.trust.codex-aqua", {
+    command = { codex_paths, "resume", rex.match.uuid },
+  })
+end
+
 -- 再起動で nvim を戻す。nvim が OSC 7577 で報告する session (nvim/lua/config/program_resume.lua) を
 -- 起動時に -S で実行する。-S は任意の Vim script を走らせるので、nvim 自身が書く場所に限る。
 rex.set("resume.trust.nvim", {
