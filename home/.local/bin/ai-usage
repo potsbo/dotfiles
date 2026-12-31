@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 
 # Claude と Codex の週の上限に、今のペースで足りるかを starship に出す。
-#   ✳ 4%/63%  ⬡ 2%/1%   =  使用量 / 週の経過。左が右より小さければ足りる。
+#   ✳ 5%(1d15h)  ⬡ 6%(6d2h)   =  週の使用量 (リセットまでの残り時間)
 #
-# 「なくなるまでの時間」にしないのは、使用率で割るので使用量が少ないときと週の序盤に
+# 「今のペースでなくなるまでの時間」を出さないのは、使用率で割るので使用量が少ないときと週の序盤に
 # 値が暴れるから。
 #
 # 値は手元のログからではなく公式 CLI 経由でサーバーに聞く。知りたいのはアカウント全体の
@@ -57,10 +57,18 @@ if [[ -z $(find "$cache" -mmin -30 2>/dev/null) ]]; then
 fi
 
 now=$(date +%s)
-week=$((7 * 24 * 60 * 60))
 out=''
 while read -r icon used reset; do
-  ((now < reset)) || continue
-  out+="${out:+  }$icon $used%/$(((now - reset + week) * 100 / week))%"
+  left=$((reset - now))
+  ((left > 0)) || continue
+  d=$((left / 86400)) h=$((left % 86400 / 3600)) m=$((left % 3600 / 60))
+  if ((d > 0)); then
+    left="${d}d${h}h"
+  elif ((h > 0)); then
+    left="${h}h"
+  else
+    left="${m}m"
+  fi
+  out+="${out:+  }$icon $used%($left)"
 done <"$cache"
 printf '%s' "$out"
