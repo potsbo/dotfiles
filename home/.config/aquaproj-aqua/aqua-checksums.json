@@ -391,23 +391,23 @@
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/ducaale/xh/v0.26.3/xh-v0.26.3-aarch64-apple-darwin.tar.gz",
-      "checksum": "50D61BD755942752B054297A1612EC191654F137F8939673CDA83C686CB5B0F2",
+      "id": "github_release/github.com/ducaale/xh/v0.26.4/xh-v0.26.4-aarch64-apple-darwin.tar.gz",
+      "checksum": "1547EC794126A1A81F17EEB3210026A4F01C31C1605CD180B0C6964568869D68",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/ducaale/xh/v0.26.3/xh-v0.26.3-aarch64-unknown-linux-musl.tar.gz",
-      "checksum": "A45D8CB6C234C6850F9FC2395FC3544AB7691FB511237F00179AEDBA1BCD525E",
+      "id": "github_release/github.com/ducaale/xh/v0.26.4/xh-v0.26.4-aarch64-unknown-linux-musl.tar.gz",
+      "checksum": "E6F00C36412C53E41D066A334751B62FF74A63801CA0AFA451423D52E4E2DD01",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/ducaale/xh/v0.26.3/xh-v0.26.3-x86_64-apple-darwin.tar.gz",
-      "checksum": "B1C07E42238485BDCBED0982766F58B4DAA631F0A33870100054EF5FBB4A3C4B",
+      "id": "github_release/github.com/ducaale/xh/v0.26.4/xh-v0.26.4-x86_64-apple-darwin.tar.gz",
+      "checksum": "633979708BDA3379A0947C222EFFA39308BAE0F0BB6815579C7B4FFDC5929531",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/ducaale/xh/v0.26.3/xh-v0.26.3-x86_64-unknown-linux-musl.tar.gz",
-      "checksum": "CBBF53BD76007D57D95E4BED8BA7FB3B7FCEC22AF4BDFC1FF119CD5DE351E74F",
+      "id": "github_release/github.com/ducaale/xh/v0.26.4/xh-v0.26.4-x86_64-unknown-linux-musl.tar.gz",
+      "checksum": "9C5A7E80B07585C74A4447F6729946C14CABCC23ACDCF7106CA305E812B56BC9",
       "algorithm": "sha256"
     },
     {
