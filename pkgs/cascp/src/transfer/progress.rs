@@ -51,8 +51,10 @@ impl Drop for Progress {
 }
 
 /// rsync --info=progress2 --no-h の 1 行から転送済みバイト数を取る。
+/// rsync 3.5.2 は --no-h でも数値の後ろに `B` を付ける。付けない版もあるので両方読む。
 fn progress_bytes(line: &str) -> Option<u64> {
-    line.split_whitespace().next()?.parse().ok()
+    let bytes = line.split_whitespace().next()?;
+    bytes.strip_suffix('B').unwrap_or(bytes).parse().ok()
 }
 
 fn render(bytes: u64, total: u64, elapsed: Duration) -> String {
@@ -84,6 +86,10 @@ mod tests {
         assert_eq!(
             progress_bytes("    171855818  12%    4.65MB/s    0:00:35 (xfr#2661, to-chk=1/2)"),
             Some(171855818)
+        );
+        assert_eq!(
+            progress_bytes("       24000000B 100% 5131070B/s    0:00:04 (xfr#400, to-chk=0/400)"),
+            Some(24000000)
         );
         assert_eq!(progress_bytes("sending incremental file list"), None);
         assert_eq!(progress_bytes(""), None);
