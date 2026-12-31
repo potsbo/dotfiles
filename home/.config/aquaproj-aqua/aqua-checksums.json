@@ -526,23 +526,23 @@
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/google-antigravity/antigravity-cli/1.6.6/agy_cli_linux_arm64.tar.gz",
-      "checksum": "5B29EA903B311672F3FC9CD36F53869A4CD8FE61CC31F4682394BF80425E9CDD",
+      "id": "github_release/github.com/google-antigravity/antigravity-cli/1.6.7/agy_cli_linux_arm64.tar.gz",
+      "checksum": "64E6B4A11B351E6B9A7BDD17763671CC0ED1BB49A439C2D0395D6057981B1200",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/google-antigravity/antigravity-cli/1.6.6/agy_cli_linux_x64.tar.gz",
-      "checksum": "8A08C31C539213DEA27050F72FC2CB040C22C98C7AD16A21D3C392B6FD76A163",
+      "id": "github_release/github.com/google-antigravity/antigravity-cli/1.6.7/agy_cli_linux_x64.tar.gz",
+      "checksum": "5B977614001CCB9463753B89073C78AD2A38CB1F28F411512F9F1764E8D7F597",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/google-antigravity/antigravity-cli/1.6.6/agy_cli_mac_arm64.tar.gz",
-      "checksum": "1FD3AF21A26EEA3B43843E65047CC7BE3D8FE6B4ABB937EE561184BCB1745C8A",
+      "id": "github_release/github.com/google-antigravity/antigravity-cli/1.6.7/agy_cli_mac_arm64.tar.gz",
+      "checksum": "B73EC87EA168DEEA833C903494DFB0DB6B5CBF8C0611F9525CCAABD604D801B8",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/google-antigravity/antigravity-cli/1.6.6/agy_cli_mac_x64.tar.gz",
-      "checksum": "8E247DBA19AFEB5A7E2939E4EA731F95647787F956A3C4A35FFE104E2AE0BBBE",
+      "id": "github_release/github.com/google-antigravity/antigravity-cli/1.6.7/agy_cli_mac_x64.tar.gz",
+      "checksum": "B3849CE9DB530A0191DA8C5FF6C4A4C58E2A31BB1FE3631DBA3AF107AC4C8DD5",
       "algorithm": "sha256"
     },
     {
