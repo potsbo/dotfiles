@@ -16,12 +16,16 @@
       "([](fg:accent bg:red)\${custom.directory_no_git})"
       "[ ](fg:red)"
       "$cmd_duration"
+      # 色付きのものは 1 行目に揃え、入力行 (right_format) には色なしの使用量だけを置く。
+      "$fill"
+      "[](fg:accent)"
+      "$time"
       "$line_break"
       "$jobs"
       "$character"
     ];
 
-    right_format = "\${custom.ai_usage}[](fg:accent)$time";
+    right_format = "\${custom.ai_usage}";
 
     palette = "monokai";
 
@@ -80,9 +84,11 @@
         shell = [ "sh" ];
         command = "ai-usage";
         when = true;
-        format = "$output ";
+        format = "$output";
       };
     };
+
+    fill.symbol = " ";
 
     git_branch = {
       symbol = "";
