@@ -84,7 +84,7 @@ packages:
   - name: alexrlocke/neorex@v0.3.4
     registry: local
   - name: agavra/tuicr@v0.32.0
-  - name: DeepanshuMishraa/leaf@v0.22.3
+  - name: DeepanshuMishraa/leaf@v0.22.4
     registry: local
   - name: zzjcool/krd@v0.3.0
     registry: local
